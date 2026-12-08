@@ -48,6 +48,11 @@ a{color:inherit}
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
 @media(max-width:560px){.fields{grid-template-columns:minmax(0,1fr)}}
 .full{grid-column:1/-1}
+.lk{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lkres{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px}
+.lkres h4{margin:0 0 8px;font-size:15px}.lkres dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0}.lkres dt{color:var(--muted)}.lkres dd{margin:0;font-weight:600}
+.lkres p{margin:8px 0 0;color:var(--muted);font-size:13px}
+.auto{border-color:#7fb37a!important;background:#f3faf1!important}
 .links{display:flex;flex-wrap:wrap;gap:6px}.links a{font-size:13.5px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;color:var(--acc2)}.links a:hover{border-color:var(--acc)}.links a::after{content:" ↗"}
 label.f{display:grid;gap:6px;font-size:14.5px;font-weight:600;align-content:start}
 .hint{font-size:12.5px;color:var(--muted);font-weight:400;line-height:1.5}
@@ -119,7 +124,9 @@ select:focus,.u input:focus,input.t:focus{border-color:var(--acc);outline:none}
     <p class="sub">토지이음(eum.go.kr)과 건축물대장에서 확인할 수 있어요.</p>
     <div class="fields">
       <label class="f full">주소 (선택)<input class="t" name="addr" placeholder="예) 역삼동 812-9">
-        <span class="hint">건축물대장에 적힌 지번 주소가 가장 정확해요. 아래 사이트에서 확인하고 채워 주세요.</span></label>
+        <span class="hint">지번·도로명·건물명 모두 돼요. 지번 주소가 가장 정확해요.</span></label>
+      <div class="full lk"><button class="btn sm dark" type="button" id="lkBtn">주소로 자동 채우기</button><span id="lkMsg" class="hint" role="status">건축물대장·용도지역을 불러와 아래 칸을 채워 드려요.</span></div>
+      <div class="full lkres" id="lkRes" hidden></div>
       <div class="full links"><a href="https://www.eum.go.kr/" target="_blank" rel="noopener">토지이음 (용도지역·지구단위)</a><a href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=15000000098" target="_blank" rel="noopener">정부24 건축물대장</a><a href="https://cloud.eais.go.kr/" target="_blank" rel="noopener">세움터 (배치도·현황도)</a><a href="https://eeis.schoolkeepa.or.kr/gis/gis.do" target="_blank" rel="noopener">교육환경 GIS</a></div>
       <label class="f">용도지역
         <select name="zone"><option value="">모름</option><option value="com">상업지역</option><option value="semi">준주거지역</option><option value="g1">제1종 일반주거지역</option><option value="g2">제2종 일반주거지역</option><option value="g3">제3종 일반주거지역</option><option value="ind">준공업지역</option><option value="green">자연녹지지역</option><option value="excl">전용주거지역·그 외</option></select></label>
@@ -459,6 +466,57 @@ select:focus,.u input:focus,input.t:focus{border-color:var(--acc);outline:none}
   document.getElementById('print').addEventListener('click', () => window.print());
   document.getElementById('demo').addEventListener('click', () => { F.reset(); const d = { addr: '서울 ○○구 예시동 123-4 (예시)', zone: 'g2', plan: 'none', redev: 'n', viol: 'n', cur: 'biz', appr: '2003-06-10', area: '231', gfa: '480', floors: '4', top: '2', rooms: '12', roadW: '6', roadF: '5', tz: 'y', gap: '1.2', win: 'y', winD: '2', edu: 'rel', schoolD: '150', acad: 'n', septic: 'own', cap: '20', room: 'y', park: '1', pcap: 'n', stairs: '1' };
     for (const [k, val] of Object.entries(d)) F.elements[k].value = val; render(); document.getElementById('vd').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  // ───── 주소 자동 조회 ─────
+  const API = 'https://script.google.com/macros/s/AKfycbyigxgYHAkV4UcliKuH1AeEQPhGcWMjutIHCQRQkJlXZFbDlU_CHr71et-ukdU9fBvP/exec';
+  const esc = x => String(x ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function zoneOf(names) {
+    const t = names.join(' ');
+    if (/제1종일반주거/.test(t)) return 'g1'; if (/제2종일반주거/.test(t)) return 'g2'; if (/제3종일반주거/.test(t)) return 'g3';
+    if (/준주거/.test(t)) return 'semi'; if (/상업지역/.test(t)) return 'com'; if (/준공업/.test(t)) return 'ind'; if (/자연녹지/.test(t)) return 'green';
+    if (/전용주거|녹지지역|공업지역|관리지역|농림|보전/.test(t)) return 'excl'; return '';
+  }
+  function setF(name, val) { const el = F.elements[name]; if (!el || val === '' || val == null) return; el.value = val; el.classList.add('auto'); }
+  document.getElementById('lkBtn').addEventListener('click', async () => {
+    const q = F.addr.value.trim(), msg = document.getElementById('lkMsg'), box = document.getElementById('lkRes'), btn = document.getElementById('lkBtn');
+    if (q.length < 3) { msg.textContent = '주소를 먼저 넣어 주세요.'; F.addr.focus(); return; }
+    btn.disabled = true; msg.textContent = '불러오는 중이에요… (5~10초)'; box.hidden = true;
+    let d; try { d = await (await fetch(API + '?action=lookup&q=' + encodeURIComponent(q))).json(); } catch (e) { d = { ok: false, error: '연결이 원활하지 않아요. 잠시 후 다시 시도해 주세요.' }; }
+    btn.disabled = false;
+    if (!d.ok) { msg.textContent = d.error || '조회하지 못했어요.'; return; }
+    F.querySelectorAll('.auto').forEach(el => el.classList.remove('auto'));
+    const bs = (d.buildings || []).slice().sort((a, b) => (b.main === '주건축물') - (a.main === '주건축물') || b.totArea - a.totArea), b = bs[0];
+    const names = [...(d.zoneMap || []), ...(d.jijigu || []).map(j => j.name)];
+    setF('zone', zoneOf(names));
+    setF('plan', names.some(n => /지구단위계획/.test(n)) ? '' : 'none');
+    setF('redev', names.some(n => /정비구역|재정비촉진|재개발|재건축/.test(n)) ? 'y' : 'n');
+    if (names.some(n => /절대보호/.test(n))) setF('edu', 'abs'); else if (names.some(n => /상대보호|교육환경보호/.test(n))) setF('edu', 'rel');
+    if (b) {
+      const pu = b.purpose || '';
+      setF('cur', /주택/.test(pu) ? 'home' : /근린|업무/.test(pu) ? 'biz' : /음식/.test(pu) ? 'food' : 'etc');
+      if (/^\d{8}$/.test(b.approved)) setF('appr', `${b.approved.slice(0, 4)}-${b.approved.slice(4, 6)}-${b.approved.slice(6, 8)}`);
+      if (b.totArea) setF('gfa', Math.round(b.totArea * 100) / 100);
+      if (b.floors) setF('floors', b.floors);
+      if (b.height) setF('height', b.height);
+      setF('park', b.parking);
+    }
+    const sp = (d.septic || [])[0];
+    if (sp) { setF('septic', /하수|직결|직관/.test(sp.mode || '') ? 'direct' : 'own'); if (sp.capa) setF('cap', sp.capa); }
+    render();
+    const fl = (d.floorsInfo || []).filter(f => f.gb !== '옥탑').map(f => `${f.flr} ${f.etc || f.purpose} ${f.area}㎡`);
+    box.innerHTML = `<h4>📍 ${esc(d.address)} <small style="color:var(--muted);font-weight:500">(${esc(d.via)}로 찾음)</small></h4><dl>
+      <dt>용도지역·지구</dt><dd>${esc(names.join(', ') || '확인 안 됨')}</dd>
+      ${b ? `<dt>주용도</dt><dd>${esc(b.purpose)}${b.etcPurpose ? ' (' + esc(b.etcPurpose) + ')' : ''}</dd>
+      <dt>규모</dt><dd>지상 ${b.floors}층 / 지하 ${b.basement}층 · 연면적 ${b.totArea}㎡ (약 ${Math.round(b.totArea / 3.3058)}평)${b.height ? ' · 높이 ' + b.height + 'm' : ''}</dd>
+      <dt>사용승인일</dt><dd>${esc(b.approved.replace(/(\d{4})(\d{2})(\d{2})/, '$1.$2.$3'))}</dd>
+      <dt>구조</dt><dd>${esc(b.structure)}</dd>
+      <dt>주차·승강기</dt><dd>주차 ${b.parking}대 · 승강기 ${b.elevators}대</dd>` : `<dt>건축물대장</dt><dd>${esc(d.bldErr || '건축물을 찾지 못했어요 (나대지·집합건물일 수 있어요)')}</dd>`}
+      ${sp ? `<dt>정화조</dt><dd>${esc(sp.mode)}${sp.capa ? ' · ' + sp.capa + '인용' : ''}</dd>` : ''}
+      ${fl.length ? `<dt>층별 용도</dt><dd>${esc(fl.slice(0, 8).join(' / '))}${fl.length > 8 ? ' …' : ''}</dd>` : ''}
+      </dl><p>초록 테두리 칸이 자동으로 채워졌어요. 공공데이터 기준이라 실제와 다를 수 있으니 건축물대장 원본·현장과 꼭 맞춰 보세요. 지구단위계획 불허용도, 이격거리, 도로 폭, 학교 보호구역은 직접 확인이 필요해요.</p>`;
+    box.hidden = false;
+    msg.textContent = (d.candidates || []).length > 1 ? `비슷한 주소가 여러 개예요. 맞는지 확인하세요: ${d.candidates.slice(0, 3).join(' · ')}` : '불러왔어요. 아래 칸을 확인해 주세요.';
+  });
+  F.addEventListener('input', e => e.target.classList && e.target.classList.remove('auto'));
   F.addEventListener('input', render); F.addEventListener('change', render);
   document.getElementById('reset').addEventListener('click', () => { F.reset(); try { localStorage.removeItem(KEY); } catch (e) {} render(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   document.getElementById('copy').addEventListener('click', async e => {
