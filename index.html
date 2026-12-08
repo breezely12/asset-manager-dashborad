@@ -952,7 +952,7 @@
     try {
       db = await window.claude?.use?.("db"); const user = await window.claude?.use?.("user");
       if (!db) return;
-      uid = await user?.id?.(); isAdmin = (await user?.isOwner?.()) ?? false;
+      uid = await user?.id?.(); isAdmin = ((await user?.isOwner?.()) ?? false) || ((await user?.canEdit?.()) ?? false);
       const slow = setTimeout(() => warn("데이터를 불러오는 데 시간이 걸리고 있어요. 견적 계산은 그대로 쓸 수 있어요."), 10000);
       db.doc("config/settings").onSnapshot(s => { if (s.exists) cfg = { ...cfg, ...s.data() }; drawCfg(); drawDoc(); }, () => {});
       if (uid) db.doc("orders/" + uid).onSnapshot(s => { clearTimeout(slow); warn(""); mine = (s.exists && s.data()?.list) || {}; drawMine(); }, () => { clearTimeout(slow); });
