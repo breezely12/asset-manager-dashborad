@@ -35,6 +35,7 @@ a{color:inherit}
 .hero{padding:clamp(36px,5vw,64px) 0 clamp(20px,3vw,32px)}
 .hero h1{font-size:clamp(32px,4.6vw,50px);line-height:1.15;letter-spacing:-.03em;margin:10px 0 12px;text-wrap:balance}
 .hero p{color:var(--muted);margin:0;max-width:42em;font-size:17px}
+.badges{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.badges li{font-size:14px;font-weight:700;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:5px 12px}.badges li::before{content:"✓ ";color:var(--ok)}
 .eyebrow{display:inline-block;font-size:14px;font-weight:700;color:var(--acc2);background:var(--cat);padding:6px 12px;border-radius:99px}
 
 .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:clamp(20px,3vw,36px);align-items:start}
@@ -47,6 +48,7 @@ a{color:inherit}
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
 @media(max-width:560px){.fields{grid-template-columns:minmax(0,1fr)}}
 .full{grid-column:1/-1}
+.links{display:flex;flex-wrap:wrap;gap:6px}.links a{font-size:13.5px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;color:var(--acc2)}.links a:hover{border-color:var(--acc)}.links a::after{content:" ↗"}
 label.f{display:grid;gap:6px;font-size:14.5px;font-weight:600;align-content:start}
 .hint{font-size:12.5px;color:var(--muted);font-weight:400;line-height:1.5}
 select,.u input,input.t{width:100%;height:48px;border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:0 12px;font:600 16px/1 inherit;font-family:inherit;color:var(--ink)}
@@ -64,6 +66,8 @@ select:focus,.u input:focus,input.t:focus{border-color:var(--acc);outline:none}
 .verdict p{margin:0;font-size:15px;opacity:.92}
 .counts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .counts em{font-style:normal;font-size:13.5px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.16)}
+.gates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}.gate{background:rgba(255,255,255,.12);border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.35}.gate b{display:block;font-size:13.5px}.gate span{font-weight:800}.gate.no span{color:#ffb4a6}.gate.warn span{color:#ffd88a}.gate.ok span{color:#b8e0b0}.gate small{display:block;opacity:.75;font-size:12px}
+.basis{display:block;margin-top:6px;font-size:12.5px;color:var(--acc2)}
 .items{display:grid;gap:8px}
 .it{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--ask);border-radius:12px;padding:12px 14px}
 .it.no{border-left-color:var(--no)}.it.warn{border-left-color:#d08a1c}.it.ok{border-left-color:var(--ok)}.it.info{border-left-color:var(--acc)}
@@ -83,11 +87,13 @@ select:focus,.u input:focus,input.t:focus{border-color:var(--acc);outline:none}
 .check li::before{content:"☐";color:var(--acc2)}
 .note{margin:24px 0 0;display:grid;gap:6px;font-size:14.5px;color:var(--muted);padding:0;list-style:none}
 .note li{padding-left:14px;position:relative}.note li::before{content:"※";position:absolute;left:-2px;font-size:12px;top:2px}
+.faq{display:grid;gap:8px}.faq details{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px}.faq summary{cursor:pointer;font-weight:700}.faq p{margin:8px 0 0;color:var(--muted);font-size:15px}
 .cta{margin:clamp(36px,5vw,56px) 0 80px;background:var(--cat);border-radius:18px;padding:clamp(22px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:center}
 .cta h2{margin:0 0 4px;font-size:clamp(20px,2.4vw,24px)}
 .cta p{margin:0;color:var(--muted)}
 .cta .btns{display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:760px){.cta{grid-template-columns:minmax(0,1fr)}}
+@media print{.top,.hero .badges,#demo,.tools,.cta,footer,.more .cols{display:none!important}body{background:#fff;font-size:13px}.wrap{grid-template-columns:1fr 1fr}.res{position:static;max-height:none;overflow:visible}.card,.it{break-inside:avoid}.verdict{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -100,6 +106,8 @@ select:focus,.u input:focus,input.t:focus{border-color:var(--acc);outline:none}
   <span class="eyebrow">호스텔(관광숙박업) 매물 판별기</span>
   <h1>이 매물, 호스텔이<br>될까요?</h1>
   <p>호스텔 용도변경은 10곳 중 9곳이 이격거리·도로·보호구역 같은 조건에서 막힙니다. 건축물대장, 토지이음, 현장에서 확인한 내용을 넣으면 항목별로 통과·주의·불가를 바로 보여 드려요. 모르는 칸은 비워 두면 "확인 필요"로 표시됩니다.</p>
+  <ul class="badges"><li>무료</li><li>회원가입 없음</li><li>입력하는 즉시 결과</li><li>항목별 근거 법령</li></ul>
+  <button class="btn sm" type="button" id="demo" style="margin-top:14px">예시 매물로 채워 보기</button>
 </div></section>
 
 <main class="in">
@@ -110,12 +118,16 @@ select:focus,.u input:focus,input.t:focus{border-color:var(--acc);outline:none}
     <h2><span>1</span>땅과 건물</h2>
     <p class="sub">토지이음(eum.go.kr)과 건축물대장에서 확인할 수 있어요.</p>
     <div class="fields">
-      <label class="f full">주소 (선택)<input class="t" name="addr" placeholder="예) 역삼동 812-9"></label>
+      <label class="f full">주소 (선택)<input class="t" name="addr" placeholder="예) 역삼동 812-9">
+        <span class="hint">건축물대장에 적힌 지번 주소가 가장 정확해요. 아래 사이트에서 확인하고 채워 주세요.</span></label>
+      <div class="full links"><a href="https://www.eum.go.kr/" target="_blank" rel="noopener">토지이음 (용도지역·지구단위)</a><a href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=15000000098" target="_blank" rel="noopener">정부24 건축물대장</a><a href="https://cloud.eais.go.kr/" target="_blank" rel="noopener">세움터 (배치도·현황도)</a><a href="https://eeis.schoolkeepa.or.kr/gis/gis.do" target="_blank" rel="noopener">교육환경 GIS</a></div>
       <label class="f">용도지역
         <select name="zone"><option value="">모름</option><option value="com">상업지역</option><option value="semi">준주거지역</option><option value="g1">제1종 일반주거지역</option><option value="g2">제2종 일반주거지역</option><option value="g3">제3종 일반주거지역</option><option value="ind">준공업지역</option><option value="green">자연녹지지역</option><option value="excl">전용주거지역·그 외</option></select></label>
       <label class="f">지구단위계획구역
         <select name="plan"><option value="">모름</option><option value="none">해당 없음</option><option value="allow">해당, 숙박 불허 아님</option><option value="ban">해당, 숙박시설 불허용도</option></select>
         <span class="hint">결정도서의 '불허용도'에 숙박시설이 있는지</span></label>
+      <label class="f">정비구역 (재개발·재건축)
+        <select name="redev"><option value="">모름</option><option value="n">해당 없음</option><option value="y">정비구역·예정구역</option></select></label>
       <label class="f">위반건축물
         <select name="viol"><option value="">모름</option><option value="n">아님</option><option value="y">위반건축물 표시 있음</option></select></label>
       <label class="f">현재 용도·현황
@@ -174,6 +186,7 @@ select:focus,.u input:focus,input.t:focus{border-color:var(--acc);outline:none}
     <div class="fields">
       <label class="f">보호구역
         <select name="edu"><option value="">모름</option><option value="n">해당 없음</option><option value="rel">상대보호구역 (학교 경계 200m 이내)</option><option value="abs">절대보호구역 (정문 50m 이내)</option></select></label>
+      <label class="f">학교 경계까지 거리<div class="u"><input name="schoolD" inputmode="decimal" placeholder="상대보호일 때"><span>m</span></div></label>
       <label class="f">같은 건물에 청소년 학원
         <select name="acad"><option value="">모름</option><option value="n">없음</option><option value="y">있음</option></select></label>
     </div>
@@ -199,8 +212,8 @@ select:focus,.u input:focus,input.t:focus{border-color:var(--acc);outline:none}
 </form>
 
 <aside class="res" aria-live="polite" aria-label="판별 결과">
-  <div class="verdict" id="vd"><span>판별 결과</span><b id="vdT">-</b><p id="vdP"></p><div class="counts" id="vdC"></div></div>
-  <div class="tools"><button class="btn sm" type="button" id="copy">결과 복사</button><button class="btn sm" type="button" id="reset">처음부터</button></div>
+  <div class="verdict" id="vd"><span>판별 결과</span><b id="vdT">-</b><p id="vdP"></p><div class="gates" id="gates"></div><div class="counts" id="vdC"></div></div>
+  <div class="tools"><button class="btn sm dark" type="button" id="toCoach">이 결과로 상담받기</button><button class="btn sm" type="button" id="copy">결과 복사</button><button class="btn sm" type="button" id="print">인쇄 / PDF</button><button class="btn sm" type="button" id="reset">처음부터</button></div>
   <div class="items" id="items"></div>
 </aside>
 </div>
@@ -231,6 +244,20 @@ select:focus,.u input:focus,input.t:focus{border-color:var(--acc);outline:none}
   </ul>
 </section>
 
+<section class="more" aria-labelledby="faqH">
+  <h2 id="faqH">자주 묻는 질문</h2>
+  <div class="faq">
+    <details><summary>판별 결과가 "가능"이면 바로 계약해도 되나요?</summary><p>아니요. 넣은 정보로 하는 1차 판별입니다. 조례·지구단위계획·실제 현황이 우선하고, 이격거리는 현장 실측과 배치도로, 교육환경은 심의로 확정돼요. 계약 전에 구청·소방서 사전 협의를 꼭 거치세요.</p></details>
+    <details><summary>주거지역인데 호스텔이 정말 되나요?</summary><p>주거지역은 원칙적으로 숙박시설이 안 되지만, 관광진흥법상 호스텔은 일반주거·준주거·준공업·자연녹지에서 예외로 검토할 수 있어요. 대신 도로(폭 8m 도로에 4m 접도, 관광특구 20실 이하는 4m·4m)와 이격거리 조건을 통과해야 합니다.</p></details>
+    <details><summary>가장 많이 막히는 조건은 뭔가요?</summary><p>대지 안의 공지(이격거리)입니다. 주거지역은 옆·뒷건물과 1m(바닥면적 1,000㎡ 이상은 1.5m) 이상 떨어져야 해서 10곳 중 9곳이 여기서 막혀요. 2007년 5월 29일 이전 사용승인 건물은 당시 기준에 적법했다면 특례를 받을 수 있습니다.</p></details>
+    <details><summary>창문 때문에 안 된다고 나와요.</summary><p>일반주거지역은 인접대지를 볼 수 있는 창이 있으면 건물 높이가 창~경계 거리의 2배를 넘을 수 없어요. 창 폐쇄, 불투명 고정창, 자동탈착식 가림막으로 풀 수 있는 경우가 많으니 구청·소방서와 협의 후 시공하세요.</p></details>
+    <details><summary>학교 근처인데 방법이 없나요?</summary><p>정문 50m 이내 절대보호구역은 불가능해요. 경계 200m 이내 상대보호구역은 교육환경보호위원회 심의를 통과하면 가능하고, 정부24에서 해제심의를 신청합니다. 심의는 계약보다 먼저 받으세요.</p></details>
+    <details><summary>스프링클러는 꼭 달아야 하나요?</summary><p>숙박 바닥면적 300㎡ 미만은 의무가 아니지만, 300~600㎡는 간이 스프링클러, 600㎡ 이상은 스프링클러가 의무예요. 기존 배관이 없으면 비용이 커서 면적 계획 단계에서 같이 봐야 합니다.</p></details>
+  </div>
+  <h3 style="margin:24px 0 8px;font-size:17px">확인할 곳</h3>
+  <p style="margin:0;color:var(--muted);font-size:14.5px">토지이음(용도지역·지구단위계획·정비구역) · 정부24/세움터(건축물대장·배치도·건축현황도) · 교육환경정보시스템 GIS(보호구역) · 구청 건축과·하수과(정화조) · 관할 소방서(사전 협의) · 교육청(해제심의)</p>
+</section>
+
 <section class="cta">
   <div>
     <h2>"주의"나 "확인 필요"가 많다면</h2>
@@ -253,7 +280,7 @@ select:focus,.u input:focus,input.t:focus{border-color:var(--acc);outline:none}
   const r1 = x => Math.round(x * 10) / 10;
 
   function judge(v) {
-    const out = [], add = (s, t, p) => out.push({ s, t, p });
+    const out = [], add = (s, t, p) => out.push({ s, t, p, b: BASIS[t] || '', g: GATE[t] || '현장' });
     const zone = v.zone, res = /^g[123]$/.test(zone), nonCom = zone && zone !== 'com' && zone !== 'excl';
     const area = n(v.area), gfa = n(v.gfa) ?? area, floors = n(v.floors), top = n(v.top), rooms = n(v.rooms);
 
@@ -271,6 +298,10 @@ select:focus,.u input:focus,input.t:focus{border-color:var(--acc);outline:none}
     else if (v.plan === 'none' || v.plan === 'allow') add('ok', '지구단위계획', v.plan === 'none' ? '지구단위계획구역이 아닙니다.' : '구역 안이지만 숙박시설이 불허용도가 아닙니다. 지구단위계획 규정이 조례보다 우선이니 다른 조건도 함께 보세요.');
     else add('ask', '지구단위계획', '토지이음에서 지구단위계획구역 여부와 결정도서의 불허용도를 확인하세요.');
 
+    if (v.redev === 'y') add('warn', '정비구역', '재개발·재건축 정비구역(예정 포함)은 행위 제한이 있고 사업이 진행되면 영업 기간이 짧아질 수 있습니다. 구청에 행위허가 가능 여부를 확인하세요.');
+    else if (v.redev === 'n') add('ok', '정비구역', '정비구역에 해당하지 않습니다.');
+    else add('ask', '정비구역', '토지이용계획에서 정비구역·정비예정구역 여부를 확인하세요.');
+
     // 위반
     if (v.viol === 'y') add('no', '위반건축물', '위반건축물은 위반 사항을 해소하기 전에는 용도변경이 안 됩니다.');
     else if (v.viol === 'n') add('ok', '위반건축물', '위반건축물 표시가 없습니다.');
@@ -279,8 +310,9 @@ select:focus,.u input:focus,input.t:focus{border-color:var(--acc);outline:none}
     // 1. 도로
     const W = n(v.roadW), Fr = n(v.roadF);
     if (zone === 'semi') add('ok', '도로 조건', '준주거지역은 관광진흥법상 도로 접면 요건을 적용받지 않습니다.');
+    else if (Fr === 0) add('no', '도로 조건', '도로에 접하지 않은 맹지라 숙박시설로 쓸 수 없습니다.');
     else if (W == null || Fr == null) add('ask', '도로 조건', '도로 폭과 접도 길이를 넣어 주세요. 주거지역 원칙은 폭 8m 이상 도로에 4m 이상 접해야 합니다.');
-    else if (zone === 'com') add(W >= 4 && Fr >= 2 ? 'ok' : 'warn', '도로 조건', W >= 4 && Fr >= 2 ? `폭 ${W}m 도로에 ${Fr}m 접해 건축법 기본 접도(폭 4m·2m 이상)를 충족합니다.` : '상업지역도 건축법상 폭 4m 이상 도로에 2m 이상 접해야 합니다. 구청에 확인하세요.');
+    else if (zone === 'com' || zone === 'green') add(W >= 4 && Fr >= 2 ? 'ok' : 'warn', '도로 조건', W >= 4 && Fr >= 2 ? `폭 ${W}m 도로에 ${Fr}m 접해 건축법 접도 기준(폭 4m·2m 이상)을 충족합니다.` + (zone === 'green' ? ' 자연녹지는 관광진흥법 8m·4m 규정 대신 이 기준을 봅니다.' : '') : (zone === 'green' ? '자연녹지는 8m·4m 규정 대신 ' : '상업지역도 ') + '건축법상 폭 4m 이상 도로에 2m 이상 접해야 합니다. 구청에 확인하세요.');
     else if (W >= 8 && Fr >= 4) add('ok', '도로 조건', `폭 ${W}m 도로에 ${Fr}m 접해 원칙(도8접4)을 충족합니다.`);
     else if (W >= 4 && Fr >= 4) {
       if (v.tz === 'n') add('no', '도로 조건', `폭 ${W}m 도로라 원칙(폭 8m)에 못 미치고, 관광특구 특례 지역도 아닙니다.`);
@@ -315,7 +347,7 @@ select:focus,.u input:focus,input.t:focus{border-color:var(--acc);outline:none}
 
     // 4. 교육환경
     if (v.edu === 'abs') add('no', '교육환경보호구역', '절대보호구역(학교 정문 50m 이내)은 숙박시설 인허가가 불가능합니다.');
-    else if (v.edu === 'rel') add('warn', '교육환경보호구역', '상대보호구역은 교육환경보호위원회 심의를 통과해야 합니다. 정부24에서 해제심의를 신청하고, 반드시 계약 전에 받으세요. 주변에 호텔·호스텔이 있으면 통과 가능성이 높아요.');
+    else if (v.edu === 'rel') add('warn', '교육환경보호구역', `상대보호구역${n(v.schoolD) != null ? ` (학교 경계에서 ${n(v.schoolD)}m)` : ''}은 교육환경보호위원회 심의를 통과해야 합니다. 정부24에서 해제심의를 신청하고, 반드시 계약 전에 받으세요. 심의에서는 학교 반대편인지, 주 통학로와 떨어져 있는지, 건물 출입구 방향, 주변 숙박·유해시설, 학생 접근성을 봅니다. 주변에 호텔·호스텔이 이미 있으면 통과 가능성이 높아요.`);
     else if (v.edu === 'n') add('ok', '교육환경보호구역', '보호구역에 해당하지 않습니다.');
     else add('ask', '교육환경보호구역', '교육환경정보시스템 GIS에서 절대(정문 50m)·상대(경계 200m) 보호구역 여부를 확인하세요.');
     if (v.acad === 'y') {
@@ -327,6 +359,9 @@ select:focus,.u input:focus,input.t:focus{border-color:var(--acc);outline:none}
     if (floors == null && gfa == null) add('ask', '구조 안전', '층수와 연면적을 넣으면 구조안전 확인 대상인지 알려 드려요.');
     else if ((floors ?? 0) >= 2 || (gfa ?? 0) >= 200) add('warn', '구조 안전', '2층 이상이거나 연면적 200㎡ 이상이라 구조기술사의 구조안전 확인 대상입니다. 보강 공사가 필요하면 500~2,000만 원이 더 듭니다.');
     else add('ok', '구조 안전', '구조안전 확인 대상 규모가 아닙니다.');
+
+    if (appr) { const age = new Date().getFullYear() - appr.getFullYear();
+      if (age >= 30) add('warn', '건물 연식', `사용승인 ${age}년 된 건물입니다. 오래된 건물은 구조 보강이 필요하다고 나올 가능성이 높으니 구조기술사 검토 비용을 미리 잡으세요.`); }
 
     // 5. 소방
     if (area == null) add('ask', '스프링클러', '호스텔 바닥면적 합계를 넣어 주세요.');
@@ -389,6 +424,17 @@ select:focus,.u input:focus,input.t:focus{border-color:var(--acc);outline:none}
     return out;
   }
 
+  const BASIS = {
+    '용도지역': '국토계획법 제76조 · 관광진흥법 제16조 제5항', '높이 제한': '국토계획법 시행령 (제1종 일반주거 4층 이하)', '지구단위계획': '지구단위계획 결정도서 (불허용도)',
+    '정비구역': '도시 및 주거환경정비법', '위반건축물': '건축법 제79조 · 건축물대장', '도로 조건': '관광진흥법 시행령 제13조 · 건축법 제44조',
+    '대지 안의 공지 (이격)': '서울시 건축조례 제30조 (대지 안의 공지)', '개구부 이격 (창·문)': '관광진흥법 시행령 제13조 (관광숙박시설 높이 기준)', '정북방향 일조권': '건축법 제61조',
+    '교육환경보호구역': '교육환경보호법 제8조·제9조', '같은 건물 학원': '교육환경보호법 시행규칙', '구조 안전': '건축법 제48조 (구조안전 확인)', '건물 연식': '건축법 제48조 · 건축물대장 사용승인일',
+    '스프링클러': '소방시설법 시행령 · 다중이용업소법', '피난 시설': '건축법 시행령 제34조·제35조 · 소방시설법 (피난기구)', '주차': '주차장법 시행령 제6조 · 서울시 주차장 조례',
+    '정화조': '하수도법 시행규칙 (업종별 오수발생량)', '문화·정보교류실': '관광진흥법 시행령 (호스텔업 등록기준)', '발코니 원상복구': '건축법 (발코니 등 구조변경)', '임대인 세금': '지방세법 (재산세)', '근저당': '임대차 안전 기준'
+  };
+  const GATE = { '용도지역': '서류', '높이 제한': '서류', '지구단위계획': '서류', '정비구역': '서류', '위반건축물': '서류', '교육환경보호구역': '서류', '근저당': '서류',
+    '스프링클러': '설계·협의', '피난 시설': '설계·협의', '문화·정보교류실': '설계·협의', '발코니 원상복구': '설계·협의', '임대인 세금': '설계·협의' };
+  const GATES = [['서류', '1차 서류 검토', '건축물대장·토지이음'], ['현장', '2차 현장 확인', '실측·배치도·정화조'], ['설계·협의', '3차 설계·협의', '소방·구청 사전 협의']];
   const order = { no: 0, warn: 1, ask: 2, ok: 3, info: 4 };
   let last = [];
   function render() {
@@ -398,18 +444,26 @@ select:focus,.u input:focus,input.t:focus{border-color:var(--acc);outline:none}
     const list = judge(v).sort((a, b) => order[a.s] - order[b.s]); last = list;
     const c = s => list.filter(x => x.s === s).length, no = c('no'), warn = c('warn'), ask = c('ask'), ok = c('ok');
     const vd = document.getElementById('vd'); vd.className = 'verdict ' + (no ? 'no' : warn || ask ? 'warn' : 'ok');
-    document.getElementById('vdT').textContent = no ? '호스텔 어려움' : (warn || ask) ? '조건부 가능 — 확인 필요' : '호스텔 가능성 높음';
+    const gs = GATES.map(([k, name, sub]) => { const l = list.filter(x => x.g === k); const st = l.some(x => x.s === 'no') ? 'no' : l.some(x => x.s === 'warn' || x.s === 'ask') ? 'warn' : 'ok'; return { k, name, sub, st, l }; });
+    const firstBad = gs.find(g => g.st !== 'ok');
+    document.getElementById('vdT').textContent = no ? '호스텔 어려움' : !firstBad ? '호스텔 가능성 높음' : gs[0].st === 'ok' ? `서류 검토 통과 — ${firstBad.name.slice(3)} 필요` : '조건부 가능 — 서류 확인 필요';
+    document.getElementById('gates').innerHTML = gs.map(g => `<div class="gate ${g.st}"><b>${g.name}</b><span>${g.st === 'no' ? '막힘' : g.st === 'warn' ? '확인 중' : '통과'}</span><small>${g.sub}</small></div>`).join('');
     document.getElementById('vdP').textContent = no ? `막히는 조건이 ${no}개 있어요. 해결할 수 없는 조건이면 다른 매물을 보는 게 빠릅니다.` : (warn || ask) ? '막히는 조건은 없지만 확인하거나 해결해야 할 항목이 있어요. 계약 전에 구청·소방서·교육청 협의로 확정하세요.' : '넣은 정보 기준으로는 막히는 조건이 없어요. 구청·소방서 사전 협의로 확정하세요.';
     document.getElementById('vdC').innerHTML = [['불가', no], ['주의', warn], ['확인 필요', ask], ['통과', ok]].map(([k, x]) => `<em>${k} ${x}</em>`).join('');
-    document.getElementById('items').innerHTML = list.map(x => `<article class="it ${x.s}"><header><h3>${x.t}</h3><span class="tag">${LABEL[x.s]}</span></header><p>${x.p}</p></article>`).join('');
+    document.getElementById('items').innerHTML = list.map(x => `<article class="it ${x.s}"><header><h3>${x.t}</h3><span class="tag">${LABEL[x.s]}</span></header><p>${x.p}</p>${x.b ? `<small class="basis">근거 · ${x.b}</small>` : ''}</article>`).join('');
     try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {}
   }
 
+  const summary = () => { const addr = F.addr.value.trim(); return `[호스텔 매물 판별] ${addr}\n결과: ${document.getElementById('vdT').textContent}\n\n` + last.filter(x => x.s !== 'info').map(x => `· [${LABEL[x.s]}] ${x.t} — ${x.p}`).join('\n') + '\n\nhrun.kr/hostel.html'; };
+  document.getElementById('toCoach').addEventListener('click', () => { try { localStorage.setItem('hrun-hostel-prefill', JSON.stringify({ addr: F.addr.value.trim(), text: '호스텔 용도변경 가능 여부를 상담받고 싶어요.\n\n' + summary() })); } catch (e) {} location.href = 'coach.html'; });
+  document.getElementById('print').addEventListener('click', () => window.print());
+  document.getElementById('demo').addEventListener('click', () => { F.reset(); const d = { addr: '서울 ○○구 예시동 123-4 (예시)', zone: 'g2', plan: 'none', redev: 'n', viol: 'n', cur: 'biz', appr: '2003-06-10', area: '231', gfa: '480', floors: '4', top: '2', rooms: '12', roadW: '6', roadF: '5', tz: 'y', gap: '1.2', win: 'y', winD: '2', edu: 'rel', schoolD: '150', acad: 'n', septic: 'own', cap: '20', room: 'y', park: '1', pcap: 'n', stairs: '1' };
+    for (const [k, val] of Object.entries(d)) F.elements[k].value = val; render(); document.getElementById('vd').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   F.addEventListener('input', render); F.addEventListener('change', render);
   document.getElementById('reset').addEventListener('click', () => { F.reset(); try { localStorage.removeItem(KEY); } catch (e) {} render(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   document.getElementById('copy').addEventListener('click', async e => {
     const addr = F.addr.value.trim();
-    const txt = `[호스텔 매물 판별] ${addr || ''}\n결과: ${document.getElementById('vdT').textContent}\n\n` + last.map(x => `· [${LABEL[x.s]}] ${x.t} — ${x.p}`).join('\n') + '\n\nhrun.kr/hostel.html';
+    const txt = summary();
     try { await navigator.clipboard.writeText(txt); e.target.textContent = '복사했어요'; } catch (err) { e.target.textContent = '복사 실패'; }
     setTimeout(() => e.target.textContent = '결과 복사', 1800);
   });

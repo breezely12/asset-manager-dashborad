@@ -329,6 +329,13 @@ textarea{min-height:110px;resize:vertical}
     }
     $("#saved").textContent = "작성하던 내용을 불러왔어요.";
   }
+  function prefill() {
+    let p; try { p = JSON.parse(localStorage.getItem("hrun-hostel-prefill") || "null"); localStorage.removeItem("hrun-hostel-prefill"); } catch { p = null; }
+    if (!p || !p.text) return;
+    const now = f.elements.now; now.value = (now.value ? now.value + "\n\n" : "") + p.text;
+    if (p.addr && f.elements.place && !f.elements.place.value) f.elements.place.value = p.addr;
+    $("#saved").textContent = "호스텔 판별 결과를 상담 내용에 넣어 뒀어요.";
+  }
   let t; f.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(collect())); $("#saved").textContent = "작성 중인 내용은 이 기기에 임시 저장돼요."; } catch {} }, 400); syncEtc(); syncPrice(); });
   function syncEtc() { const etc = f.querySelector('input[name=stage][value="기타"]').checked; $("#stageEtc").hidden = !etc; }
 
@@ -402,7 +409,7 @@ textarea{min-height:110px;resize:vertical}
     try { await navigator.clipboard.writeText("신한은행 140-015-426832 (주)에이치런"); e.target.textContent = "복사했어요 ✓"; } catch { e.target.textContent = "길게 눌러 복사해 주세요"; }
   });
 
-  restore(); syncEtc(); syncPrice(); show(0); window.scrollTo(0, 0);
+  restore(); prefill(); syncEtc(); syncPrice(); show(0); window.scrollTo(0, 0);
 }
 </script>
 </body>
