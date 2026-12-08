@@ -43,7 +43,7 @@ a{color:inherit}
 <body>
 <header class="top"><div class="in">
   <a class="logo" href="./"><i>H</i>에이치런</a>
-  <nav aria-label="메뉴"><a href="./#service">컨설팅 소개</a><a href="quote.html">견적 계산</a></nav>
+  <nav aria-label="메뉴"><a href="coach.html">1:1 코칭</a><a href="quote.html">견적 계산</a></nav>
 </div></header>
 
 <style>
@@ -97,6 +97,7 @@ a{color:inherit}
     <ul class="notes">
       <li>잔금 시기는 숙소 현장 진단과 세부 운영 계획을 확정한 뒤 안내드려요.</li>
       <li>숙소의 면적, 구조, 현장 조건에 따라 컨설팅 비용은 일부 조정될 수 있어요.</li>
+      <li>먼저 짧게 상담받아 보고 싶다면 <a href="coach.html">1:1 코칭(줌 1시간)</a>도 있어요.</li>
     </ul>
     <dl class="extra">
       <dt>인테리어 감리</dt><dd id="feeSuper">공사 진행 시 별도</dd>
@@ -146,6 +147,7 @@ a{color:inherit}
 .formcard{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--ink);border-radius:4px 4px 18px 18px;padding:24px clamp(18px,3vw,30px) 28px;position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto}
 @media(max-width:980px){.formcard{position:static;max-height:none;overflow:visible}}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 20px;padding:0;list-style:none}
+.steps[hidden]{display:none}
 .steps li{border-top:4px solid var(--line);padding-top:7px;font-size:13px;color:var(--muted);font-weight:600}
 .steps li.on{border-color:var(--pt);color:var(--ink)}
 .steps li.done{border-color:var(--acc)}
