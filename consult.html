@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>컨설팅 신청 | 에이치런</title>
+<meta name="description" content="에이치런 외국인관광 도시민박업 1:1 컨설팅 신청서. 3개월간 매물 계약부터 허가, 셋업, OTA 등록과 운영까지 함께 준비합니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="에이치런">
+<meta property="og:title" content="에이치런 컨설팅 신청">
+<meta property="og:description" content="3개월 1:1 밀착 코칭으로 숙소 오픈과 수익화를 함께 준비합니다.">
+<meta property="og:url" content="https://hrun.kr/consult.html">
+<meta name="theme-color" content="#f6f2ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f2925'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' font-size='30' fill='%23f6f2ec' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* VOICE: 정중하고 투명한 계약 전 안내. 비용·조건을 숨김없이 먼저 보여 줌.
+   IDEA: 상담 접수 서류철 — 왼쪽은 프로그램 안내서, 오른쪽은 단계별 신청서.
+   PICTURE: 신청서 자체(4단계 진행 막대와 큰 입력란).
+   COLOUR and TYPE: 홈페이지와 같은 베이지 종이·잉크 브라운·테라코타 포인트, Pretendard.
+   LAYOUT: 900px 이상 안내(좌)+신청서(우, 고정), 그 아래로는 안내 → 신청서 한 줄. */
+:root{--bg:#f6f2ec;--paper:#fffdf9;--cat:#efe6dc;--ink:#2f2925;--muted:#7a6c5f;--line:#e4dbd0;--acc:#a8876a;--acc2:#7d6249;--pt:#c2683f;--warn:#b3261e;--ok:#2f5a32}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Pretendard","Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:keep-all}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.in{max-width:1180px;margin:0 auto;padding:0 max(20px,4vw)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:10px;font:700 16px/1 inherit;font-family:inherit;text-decoration:none;border:1.5px solid var(--ink);cursor:pointer;background:transparent;color:var(--ink)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.top{position:sticky;top:0;z-index:10;background:rgba(246,242,236,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none}
+.logo i{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--ink);color:var(--bg);font-style:normal;font-size:17px}
+.top nav{margin-left:auto;display:flex;gap:4px}
+.top nav a{text-decoration:none;font-size:15px;padding:8px 12px;border-radius:8px;color:var(--muted)}
+.top nav a:hover{background:var(--cat);color:var(--ink)}
+@media(max-width:560px){.top nav a:first-child{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="./"><i>H</i>에이치런</a>
+  <nav aria-label="메뉴"><a href="./#service">컨설팅 소개</a><a href="quote.html">견적 계산</a></nav>
+</div></header>
+
+<style>
+.hero{padding:clamp(36px,5vw,64px) 0 clamp(20px,3vw,32px)}
+.hero h1{font-size:clamp(32px,4.6vw,50px);line-height:1.15;letter-spacing:-.03em;margin:10px 0 12px;text-wrap:balance}
+.hero p{color:var(--muted);margin:0;max-width:40em;font-size:17px}
+.eyebrow{display:inline-block;font-size:14px;font-weight:700;color:var(--acc2);background:var(--cat);padding:6px 12px;border-radius:99px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:clamp(24px,4vw,48px);align-items:start;padding-bottom:80px}
+@media(max-width:980px){.wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero"><div class="in">
+  <span class="eyebrow">외국인관광 도시민박업 1:1 컨설팅</span>
+  <h1>3개월 동안, 숙소 오픈까지<br>옆에서 함께 준비합니다</h1>
+  <p>계약 특약부터 허가 서류, 가구·소품 셋업, OTA 등록과 운영까지. 아래 안내를 먼저 확인하시고 신청서를 작성해 주세요. 작성 시간은 5분 정도 걸려요.</p>
+</div></section>
+
+<div class="in wrap">
+
+<style>
+.info{display:grid;gap:18px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.box h2{font-size:21px;margin:0 0 12px;letter-spacing:-.01em}
+.price{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.price div{background:var(--bg);border-radius:12px;padding:16px}
+.price span{display:block;font-size:14px;color:var(--muted)}
+.price b{display:block;font-size:clamp(22px,2.6vw,28px);letter-spacing:-.02em;margin:2px 0}
+.price small{font-size:13.5px;color:var(--muted)}
+@media(max-width:520px){.price{grid-template-columns:minmax(0,1fr)}}
+.notes{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px;color:var(--muted)}
+.notes li{padding-left:14px;position:relative}.notes li::before{content:"※";position:absolute;left:-2px;font-size:12px;top:2px}
+.extra{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:14px 0 0;font-size:15px}
+.extra dt{font-weight:700}.extra dd{margin:0;color:var(--muted)}
+.check{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.check li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;font-size:15.5px}
+.check li::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--pt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;margin-top:2px}
+.check small{display:block;color:var(--muted);font-size:14px}
+.fit{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15.5px}
+.fit li{background:var(--bg);border-radius:10px;padding:10px 14px}
+.callout{background:var(--ink);color:#f6f2ec;border-radius:16px;padding:22px 24px}
+.callout h2{font-size:21px;margin:0 0 8px}
+.callout p{margin:0;color:#d8ccbf;font-size:15.5px}
+.warn p{font-size:15px;color:var(--muted);margin:0 0 8px}
+</style>
+<div class="info">
+  <section class="box" aria-labelledby="h-fee">
+    <h2 id="h-fee">컨설팅 비용</h2>
+    <div class="price">
+      <div><span>초기 신청 착수금</span><b>300만 원</b><small>총 컨설팅 비용에서 전액 차감</small></div>
+      <div><span>총 컨설팅 비용</span><b>예상 월매출 상당액</b><small>VAT 별도</small></div>
+    </div>
+    <ul class="notes">
+      <li>잔금 시기는 숙소 현장 진단과 세부 운영 계획을 확정한 뒤 안내드려요.</li>
+      <li>숙소의 면적, 구조, 현장 조건에 따라 컨설팅 비용은 일부 조정될 수 있어요.</li>
+    </ul>
+    <dl class="extra">
+      <dt>인테리어 감리</dt><dd id="feeSuper">공사 진행 시 별도</dd>
+      <dt>스타일링</dt><dd id="feeStyle">평당 12만 원 (별도)</dd>
+    </dl>
+  </section>
+
+  <section class="box" aria-labelledby="h-inc">
+    <h2 id="h-inc">포함 범위 · 3개월 1:1 밀착 코칭, 무제한 피드백</h2>
+    <ul class="check">
+      <li><span>계약 시 필수 특약사항 정리본<small>계약 예정자 대상. 임대차 계약에서 놓치기 쉬운 조항을 미리 점검해요.</small></span></li>
+      <li><span>외국인관광 도시민박업 허가 절차 안내와 서류 작성 지원</span></li>
+      <li><span>숙소 컨디션에 맞는 가구·소품 셋업 가이드</span></li>
+      <li><span>사업자등록 절차 안내</span></li>
+      <li><span>에어비앤비 등 OTA 등록과 운영 가이드</span></li>
+      <li><span>청소업체 운영 가이드</span></li>
+      <li><span>게스트 안내문, 자동 응답 메시지 등 템플릿 제공</span></li>
+      <li><span>목표 매출 설정과 예상 매출 시뮬레이션</span></li>
+    </ul>
+  </section>
+
+  <section class="box" aria-labelledby="h-fit">
+    <h2 id="h-fit">이런 분께 잘 맞아요</h2>
+    <ul class="fit">
+      <li>보유한 건물이나 공간의 수익성을 높이고 싶은 분</li>
+      <li>매물을 확보했거나 계약했지만 무엇부터 해야 할지 막막한 분</li>
+      <li>허가부터 사업자 등록, 운영까지 한 번에 준비하고 싶은 분</li>
+      <li>단기간에 숙소를 수익화하고 싶은 예비 사업자</li>
+      <li>시간이 부족해 오픈 준비를 체계적으로 도와줄 사람이 필요한 직장인</li>
+    </ul>
+  </section>
+
+  <section class="callout">
+    <h2>같은 숙소도, 기획에 따라 매출이 달라져요</h2>
+    <p>어떻게 세팅하고 운영하느냐에 따라 매출 차이는 크게 벌어집니다. 숙소 상황에 맞는 수익 모델을 함께 설계하고, 운영 흐름까지 피드백해 드려요.</p>
+  </section>
+
+  <section class="box warn" aria-labelledby="h-warn">
+    <h2 id="h-warn">꼭 확인해 주세요</h2>
+    <p>이 프로그램은 강의가 아니라 실행 중심의 1:1 컨설팅이에요.</p>
+    <p>투자와 계약에 관한 최종 결정과 책임은 신청자 본인에게 있으며, 에이치런은 방향과 전략 수립을 안내해 드립니다.</p>
+    <p>제공되는 정보는 최신 기준을 반영하지만, 인허가·세무 등 행정 절차는 반드시 관할 기관에서 다시 확인해 주세요.</p>
+  </section>
+</div>
+
+<style>
+.formcard{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--ink);border-radius:4px 4px 18px 18px;padding:24px clamp(18px,3vw,30px) 28px;position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto}
+@media(max-width:980px){.formcard{position:static;max-height:none;overflow:visible}}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 20px;padding:0;list-style:none}
+.steps li{border-top:4px solid var(--line);padding-top:7px;font-size:13px;color:var(--muted);font-weight:600}
+.steps li.on{border-color:var(--pt);color:var(--ink)}
+.steps li.done{border-color:var(--acc)}
+.formcard h2{font-size:23px;margin:0 0 4px;letter-spacing:-.02em}
+.formcard .sub{color:var(--muted);font-size:15px;margin:0 0 18px}
+.fld{margin-bottom:16px}
+.fld>label,.fld>.lb{display:block;font-weight:700;font-size:15.5px;margin-bottom:6px}
+.fld .req{color:var(--pt);margin-left:2px}
+.fld .hint{display:block;font-weight:400;font-size:13.5px;color:var(--muted);margin-top:2px}
+input[type=text],input[type=tel],input[type=email],input[type=number],textarea{width:100%;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font:inherit;font-size:16px;color:var(--ink);background:#fff}
+textarea{min-height:110px;resize:vertical}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.row4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.row2{grid-template-columns:minmax(0,1fr)}.row4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.unit{position:relative}.unit input{padding-right:52px}.unit span{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-size:15.5px}
+.opts input{width:18px;height:18px;accent-color:var(--acc2);margin:0}
+.opts label:has(input:checked){border-color:var(--ink);background:var(--cat);font-weight:700}
+.opts.col{flex-direction:column}.opts.col label{width:100%}
+.err{color:var(--warn);font-size:14px;margin-top:6px;min-height:0}
+.invalid input,.invalid textarea{border-color:var(--warn)}
+.agree{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:14px}
+.agree summary{cursor:pointer;padding:14px 16px;font-weight:700;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.agree summary::after{content:"전문 보기";font-weight:600;font-size:13.5px;color:var(--acc2);white-space:nowrap}
+.agree details[open] summary::after{content:"접기"}
+.agree .txt{padding:0 16px 12px;font-size:14px;color:var(--muted);max-height:260px;overflow:auto}
+.agree .txt p{margin:0 0 8px}.agree .txt b{color:var(--ink)}
+.agree .ok{display:flex;align-items:flex-start;gap:10px;padding:12px 16px;border-top:1px solid var(--line);font-size:15px;cursor:pointer;background:var(--bg);border-radius:0 0 12px 12px}
+.agree .ok input{width:20px;height:20px;margin-top:3px;accent-color:var(--acc2);flex:none}
+.pay{background:var(--bg);border-radius:12px;padding:14px 16px;font-size:15px;margin-bottom:14px}
+.pay dl{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 10px;margin:8px 0 0}
+.pay dt{color:var(--muted)}.pay dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.nav{display:flex;gap:10px;margin-top:22px}.nav .btn{flex:1}
+.saved{font-size:13px;color:var(--muted);text-align:center;margin-top:10px;min-height:18px}
+.done{text-align:left}
+.done .big{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:6px 0 8px}
+.done ol{padding-left:20px;margin:12px 0 18px;display:grid;gap:10px}
+.copy{display:inline-flex;margin-left:8px;min-height:32px;padding:0 10px;font-size:13.5px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-family:inherit}
+</style>
+<section class="formcard" id="form" aria-labelledby="h-form">
+  <ol class="steps" id="steps"><li>기본 정보</li><li>숙소 정보</li><li>목표·경험</li><li>동의·결제</li></ol>
+  <form id="f" novalidate>
+    <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="web">웹사이트</label><input id="web" name="web" tabindex="-1" autocomplete="off"></div>
+
+    <fieldset class="pane" data-step="0" style="border:0;margin:0;padding:0">
+      <h2 id="h-form">기본 정보</h2><p class="sub">상담 일정 안내에 쓰여요.</p>
+      <div class="row2">
+        <div class="fld"><label for="name">성함<span class="req">*</span></label><input type="text" id="name" name="name" autocomplete="name" required><div class="err"></div></div>
+        <div class="fld"><label for="phone">연락처<span class="req">*</span></label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" required><div class="err"></div></div>
+      </div>
+      <div class="fld"><label for="email">이메일<span class="req">*</span></label><input type="email" id="email" name="email" autocomplete="email" required><div class="err"></div></div>
+      <div class="fld"><span class="lb">연령대</span><div class="opts">
+        <label><input type="radio" name="age" value="20대">20대</label><label><input type="radio" name="age" value="30대">30대</label><label><input type="radio" name="age" value="40대">40대</label><label><input type="radio" name="age" value="50대 이상">50대 이상</label>
+      </div></div>
+      <div class="fld"><label for="home">거주 지역<span class="req">*</span><span class="hint">시/구/동까지 적어 주세요. 예: 서울 송파구 잠실동</span></label><input type="text" id="home" name="home" required><div class="err"></div></div>
+      <div class="fld"><label for="nick">단톡방 닉네임<span class="hint">스터디·단톡방에서 오신 분만. "닉네임/지역" 형식으로 적어 주세요.</span></label><input type="text" id="nick" name="nick" placeholder="예: 가브리엘라/송파"></div>
+    </fieldset>
+
+    <fieldset class="pane" data-step="1" hidden style="border:0;margin:0;padding:0">
+      <h2>숙소 정보</h2><p class="sub">아직 매물이 없어도 신청할 수 있어요.</p>
+      <div class="fld"><span class="lb">지금 어느 단계인가요?<span class="req">*</span></span><div class="opts col" data-name="stage">
+        <label><input type="radio" name="stage" value="매물 찾는 중" required>매물 찾는 중 (계약 전)</label>
+        <label><input type="radio" name="stage" value="매물 확보 · 가계약금 완료">매물 확보 · 가계약금 완료</label>
+        <label><input type="radio" name="stage" value="매물 확보 · 계약 완료">매물 확보 · 계약 완료</label>
+        <label><input type="radio" name="stage" value="매물 확보 · 허가 완료">매물 확보 · 허가 완료</label>
+        <label><input type="radio" name="stage" value="매물 소유">매물 소유 (보유 건물·공간)</label>
+        <label><input type="radio" name="stage" value="기타">기타</label>
+      </div><input type="text" id="stageEtc" name="stageEtc" placeholder="기타 상황을 적어 주세요" hidden style="margin-top:8px"><div class="err"></div></div>
+      <div class="fld"><label for="place">숙소 주소 또는 원하는 위치<span class="req">*</span><span class="hint">시/구까지. 정하지 않았다면 "상관없음"이라고 적어 주세요.</span></label><input type="text" id="place" name="place" required><div class="err"></div></div>
+      <div class="fld"><span class="lb">운영 형태<span class="req">*</span></span><div class="opts" data-name="own">
+        <label><input type="radio" name="own" value="월세" required>월세</label><label><input type="radio" name="own" value="전세">전세</label><label><input type="radio" name="own" value="매매">매매</label><label><input type="radio" name="own" value="아직 모름">아직 모름</label><label><input type="radio" name="own" value="기타">기타</label>
+      </div><div class="err"></div></div>
+      <div class="fld"><span class="lb">계약 조건<span class="hint">계약했거나 보고 있는 매물이 있으면 적어 주세요.</span></span>
+        <div class="row4">
+          <div class="unit"><input type="number" id="deposit" name="deposit" inputmode="numeric" min="0" aria-label="보증금(만원)" placeholder="보증금"><span>만원</span></div>
+          <div class="unit"><input type="number" id="rent" name="rent" inputmode="numeric" min="0" aria-label="월세(만원)" placeholder="월세"><span>만원</span></div>
+          <div class="unit"><input type="number" id="rooms" name="rooms" inputmode="numeric" min="0" aria-label="방 개수" placeholder="방"><span>개</span></div>
+          <div class="unit"><input type="number" id="baths" name="baths" inputmode="numeric" min="0" aria-label="화장실 개수" placeholder="화장실"><span>개</span></div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="pane" data-step="2" hidden style="border:0;margin:0;padding:0">
+      <h2>목표와 경험</h2><p class="sub">상담 전에 미리 보고 맞춤 방향을 준비해요.</p>
+      <div class="row2">
+        <div class="fld"><label for="goal">목표 월 순수익<span class="req">*</span></label><div class="unit"><input type="number" id="goal" name="goal" inputmode="numeric" min="0" required><span>만원</span></div><div class="err"></div></div>
+        <div class="fld"><label for="budget">초기 투자 가능 금액<span class="req">*</span></label><div class="unit"><input type="number" id="budget" name="budget" inputmode="numeric" min="0" required><span>만원</span></div><div class="err"></div></div>
+      </div>
+      <div class="fld"><span class="lb">에어비앤비 이용 경험<span class="req">*</span><span class="hint">해당하는 것을 모두 골라 주세요.</span></span><div class="opts" data-name="exp" data-group="1">
+        <label><input type="checkbox" name="exp" value="여행자로 이용">여행자로 이용</label><label><input type="checkbox" name="exp" value="호스트로 운영">호스트로 운영</label><label><input type="checkbox" name="exp" value="둘 다 없음">둘 다 없음</label>
+      </div><div class="err"></div></div>
+      <div class="fld"><label for="study">공부 경험<span class="req">*</span><span class="hint">들은 강의·스터디를 모두 적어 주세요. 없으면 "없음".</span></label><textarea id="study" name="study" required style="min-height:80px"></textarea><div class="err"></div></div>
+      <div class="fld"><label for="now">현재 상황을 구체적으로 적어 주세요<span class="req">*</span><span class="hint">고민, 일정, 걱정되는 점 무엇이든 좋아요.</span></label><textarea id="now" name="now" required></textarea><div class="err"></div></div>
+    </fieldset>
+
+    <fieldset class="pane" data-step="3" hidden style="border:0;margin:0;padding:0">
+      <h2>동의와 결제 안내</h2><p class="sub">두 가지 동의가 필요해요.</p>
+      <div class="agree"><details id="agPriv">
+        <summary>개인정보 수집·이용 및 콘텐츠 활용 동의 (필수)</summary>
+        <div class="txt">
+          <p>본 컨설팅은 신청자의 숙소 운영 및 개선 사례를 당사의 홍보·마케팅 콘텐츠로 활용하는 것을 전제로 진행됩니다.</p>
+          <p><b>1. 수집하는 개인정보</b><br>성명, 연락처, 이메일, 숙소 주소 / 숙소 사진·영상, 매출 및 운영 성과 데이터 / 컨설팅 진행 과정 및 개선 사례</p>
+          <p><b>2. 수집 및 이용 목적</b><br>컨설팅 신청 및 서비스 제공 / 컨설팅 전후 성과 분석 / 유튜브, 인스타그램, 틱톡, 블로그 등 모든 SNS 및 온라인·오프라인 매체를 통한 콘텐츠 제작, 홍보 및 마케팅 활용</p>
+          <p><b>3. 콘텐츠 활용 동의</b><br>컨설팅 전후 숙소 사진, 영상, 매출 변화, 운영 개선 사례 등을 당사의 콘텐츠로 제작·게시할 수 있습니다. 제작된 콘텐츠는 당사의 홍보, 광고, 교육 및 마케팅 목적으로 활용될 수 있습니다.</p>
+          <p><b>4. 보유 및 이용 기간</b><br>개인정보는 컨설팅 종료 후 1년까지 보관합니다. 홍보·마케팅 목적의 개인정보는 별도 동의에 따라 최대 2년까지 이용할 수 있습니다.</p>
+          <p><b>5. 동의 거부 및 컨설팅 진행 조건</b><br>본 컨설팅은 콘텐츠 제작 및 홍보·마케팅 활용을 필수 계약 조건으로 합니다. 신청자는 동의를 거부할 권리가 있으나, 콘텐츠 활용 조건에 동의하지 않을 경우 당사는 컨설팅 계약을 체결하거나 서비스를 제공하지 않습니다.</p>
+        </div>
+      </details>
+        <label class="ok"><input type="checkbox" id="agree1" name="agree1">위 내용을 모두 확인했으며, 개인정보 수집·이용 및 컨설팅 사례의 콘텐츠 제작·활용에 동의합니다.</label>
+      </div>
+      <div class="agree"><details id="agRefund">
+        <summary>환불 규정 동의 (필수)</summary>
+        <div class="txt">
+          <p>본 컨설팅은 실전 중심의 1:1 맞춤 코칭 프로그램으로, 전문가 리소스와 운영 자원이 사전 투입되는 구조입니다.</p>
+          <p><b>1. 환불 기준</b><br>첫 ZOOM 오리엔테이션 미팅 전까지: 100% 전액 환불<br>ZOOM 미팅 이후 및 전문가 단톡방 개설 이후: 환불 불가<br>ZOOM 미팅과 단톡방 개설은 본격적인 컨설팅 개시로 간주되며, 실질적인 자료 제공과 커뮤니케이션이 시작됩니다.</p>
+          <p><b>2. 유의 사항</b><br>결제 수수료(카드/이체 등)는 환불액에서 제외됩니다. 개인 사정, 일정 변경, 중도 포기 등은 환불 사유로 인정되지 않습니다. 운영 측 사정으로 컨설팅이 전면 취소되는 경우 전액 환불됩니다. 환불 요청은 반드시 운영팀을 통한 공식 요청으로 접수해 주세요.</p>
+        </div>
+      </details>
+        <label class="ok"><input type="checkbox" id="agree2" name="agree2">환불 규정을 확인했으며 동의합니다.</label>
+      </div>
+      <div class="err" id="agreeErr"></div>
+      <div class="pay">
+        <b>착수금 결제 안내</b> · 계좌이체만 가능 (현금영수증 100% 발행)
+        <dl><dt>금액</dt><dd>300만 원</dd><dt>입금 계좌</dt><dd>신한은행 140-015-426832</dd><dt>예금주</dt><dd>(주)에이치런</dd></dl>
+      </div>
+      <div class="fld"><span class="lb">착수금 입금<span class="req">*</span></span><div class="opts col" data-name="paid">
+        <label><input type="radio" name="paid" value="입금 완료" required>입금했어요</label>
+        <label><input type="radio" name="paid" value="신청 후 입금 예정">신청서 제출 후 입금할게요</label>
+      </div><div class="err"></div></div>
+      <div class="fld"><span class="lb">매물 사진·동영상<span class="req">*</span><span class="hint">매물이 있다면 카카오톡 채널로 보내 주세요.</span></span><div class="opts col" data-name="media">
+        <label><input type="radio" name="media" value="카톡으로 보냄" required>카카오톡으로 보냈어요</label>
+        <label><input type="radio" name="media" value="신청 후 보낼 예정">신청 후 보낼게요</label>
+        <label><input type="radio" name="media" value="아직 매물 없음">아직 매물이 없어요</label>
+      </div><div class="err"></div></div>
+    </fieldset>
+
+    <div class="nav"><button type="button" class="btn" id="prev" hidden>이전</button><button type="button" class="btn dark" id="next">다음</button></div>
+    <p class="saved" id="saved" aria-live="polite"></p>
+  </form>
+
+  <div class="done" id="done" hidden>
+    <span class="eyebrow">신청 완료</span>
+    <p class="big">신청서가 접수됐어요</p>
+    <p style="margin:0;color:var(--muted)" id="doneTxt"></p>
+    <ol>
+      <li id="stepPay"><b>착수금 300만 원 입금</b><br>신한은행 140-015-426832 (주)에이치런 <button type="button" class="copy" id="cpAcct">계좌 복사</button></li>
+      <li><b>카카오톡 채널로 메시지 남기기</b><br>입금자명과 함께 남겨 주세요. 매물 사진·동영상도 여기로 보내 주시면 돼요.</li>
+      <li><b>ZOOM 오리엔테이션 일정 안내</b><br>확인 후 연락처로 안내드려요.</li>
+    </ol>
+    <a class="btn dark" href="http://pf.kakao.com/_xcbxmNn/chat" target="_blank" rel="noopener" style="width:100%">카카오톡 채널로 메시지 보내기</a>
+    <p class="saved">카카오톡 채널: pf.kakao.com/_xcbxmNn</p>
+  </div>
+</section>
+</div>
+
+<footer style="border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--muted)"><div class="in">
+  <p style="margin:0 0 4px"><b style="color:var(--ink)">주식회사 에이치런 (H RUN)</b> · 대표 안진영 · 사업자등록번호 472-88-03194</p>
+  <p style="margin:0">충청북도 청주시 청원구 오동로 132 (오동동) · <a href="mailto:ria@hrun.kr">ria@hrun.kr</a> · 카카오톡 채널 <a href="http://pf.kakao.com/_xcbxmNn/chat" target="_blank" rel="noopener">에이치런</a></p>
+</div></footer>
+
+<script>
+{
+  const SHEET_URL = "https://script.google.com/macros/s/AKfycbyigxgYHAkV4UcliKuH1AeEQPhGcWMjutIHCQRQkJlXZFbDlU_CHr71et-ukdU9fBvP/exec";
+  const KEY = "hrun-consult-draft";
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const f = $("#f"), panes = $$(".pane"), dots = $$("#steps li");
+  let step = 0;
+
+  // 임시 저장 / 불러오기
+  function collect() {
+    const d = {};
+    for (const el of f.elements) {
+      if (!el.name || el.name === "web") continue;
+      if (el.type === "radio") { if (el.checked) d[el.name] = el.value; }
+      else if (el.type === "checkbox") { if (el.name === "exp") { (d.exp ??= []); if (el.checked) d.exp.push(el.value); } else d[el.name] = el.checked; }
+      else d[el.name] = el.value.trim();
+    }
+    return d;
+  }
+  function restore() {
+    let d; try { d = JSON.parse(localStorage.getItem(KEY) || "null"); } catch { d = null; }
+    if (!d) return;
+    for (const el of f.elements) {
+      if (!el.name || !(el.name in d)) continue;
+      if (el.type === "radio") el.checked = d[el.name] === el.value;
+      else if (el.type === "checkbox") el.checked = el.name === "exp" ? (d.exp || []).includes(el.value) : !!d[el.name];
+      else el.value = d[el.name] ?? "";
+    }
+    $("#saved").textContent = "작성하던 내용을 불러왔어요.";
+  }
+  let t; f.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(collect())); $("#saved").textContent = "작성 중인 내용은 이 기기에 임시 저장돼요."; } catch {} }, 400); syncEtc(); });
+  function syncEtc() { const etc = f.querySelector('input[name=stage][value="기타"]').checked; $("#stageEtc").hidden = !etc; }
+
+  // 검사
+  function setErr(box, msg) { box.classList.toggle("invalid", !!msg); const e = box.querySelector(".err"); if (e) e.textContent = msg || ""; }
+  function check(n) {
+    let first = null;
+    panes[n].querySelectorAll(".fld").forEach(box => {
+      let msg = "";
+      const inp = box.querySelector("input[required]:not([type=radio]),textarea[required]");
+      const group = box.querySelector(".opts[data-name]");
+      if (inp) {
+        const v = inp.value.trim();
+        if (!v) msg = "입력해 주세요.";
+        else if (inp.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) msg = "이메일 형식을 확인해 주세요.";
+        else if (inp.type === "tel" && v.replace(/\D/g, "").length < 9) msg = "연락처를 확인해 주세요.";
+      } else if (group) {
+        const name = group.dataset.name, req = group.dataset.group || group.querySelector("[required]");
+        const picked = f.querySelectorAll(`input[name="${name}"]:checked`).length;
+        if (req && !picked) msg = "하나 이상 골라 주세요.";
+        if (name === "stage" && f.querySelector('input[name=stage][value="기타"]').checked && !$("#stageEtc").value.trim()) msg = "기타 상황을 적어 주세요.";
+      }
+      setErr(box, msg); if (msg && !first) first = box;
+    });
+    if (n === 3) {
+      const ok = $("#agree1").checked && $("#agree2").checked;
+      $("#agreeErr").textContent = ok ? "" : "두 가지 동의에 모두 체크해 주세요.";
+      if (!$("#agree1").checked) $("#agPriv").open = true;
+      if (!$("#agree2").checked) $("#agRefund").open = true;
+      if (!ok && !first) first = $("#agreeErr");
+    }
+    if (first) { first.scrollIntoView({ behavior: "smooth", block: "center" }); (first.querySelector("input,textarea") || first).focus?.({ preventScroll: true }); }
+    return !first;
+  }
+
+  function show(n) {
+    step = n;
+    panes.forEach((p, i) => p.hidden = i !== n);
+    dots.forEach((d, i) => { d.classList.toggle("on", i === n); d.classList.toggle("done", i < n); });
+    $("#prev").hidden = n === 0;
+    $("#next").textContent = n === panes.length - 1 ? "신청서 제출" : "다음";
+    $("#form").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  $("#prev").onclick = () => show(step - 1);
+  $("#next").onclick = async () => {
+    if (!check(step)) return;
+    if (step < panes.length - 1) return show(step + 1);
+    const d = collect();
+    if (f.web.value) return finish(d);
+    const btn = $("#next"); btn.disabled = true; btn.textContent = "보내는 중…";
+    const body = { kind: "consult", id: "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ...d,
+      stage: d.stage === "기타" ? "기타: " + (d.stageEtc || "") : d.stage, exp: (d.exp || []).join(", "), page: location.href };
+    try {
+      await fetch(SHEET_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) });
+      try { localStorage.removeItem(KEY); } catch {}
+      finish(d);
+    } catch {
+      btn.disabled = false; btn.textContent = "신청서 제출";
+      $("#saved").textContent = "전송하지 못했어요. 잠시 후 다시 눌러 주시거나 카카오톡 채널로 문의해 주세요.";
+    }
+  };
+  function finish(d) {
+    f.hidden = true; $("#steps").hidden = true; $("#done").hidden = false;
+    $("#doneTxt").textContent = `${d.name || ""}님, 신청해 주셔서 감사해요. 아래 순서로 진행돼요.`;
+    if (d.paid === "입금 완료") $("#stepPay").innerHTML = "<b>착수금 입금 완료</b><br>입금 확인 후 연락드릴게요.";
+    $("#form").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  $("#done").addEventListener("click", async e => {
+    if (e.target.id !== "cpAcct") return;
+    try { await navigator.clipboard.writeText("신한은행 140-015-426832 (주)에이치런"); e.target.textContent = "복사했어요 ✓"; } catch { e.target.textContent = "길게 눌러 복사해 주세요"; }
+  });
+
+  restore(); syncEtc(); show(0); window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
