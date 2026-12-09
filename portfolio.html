@@ -36,6 +36,8 @@ a{color:inherit}
 .eyebrow{display:inline-block;font-size:14px;font-weight:700;color:var(--acc2);background:var(--cat);padding:6px 12px;border-radius:99px}
 .hero h1{font-size:clamp(32px,4.6vw,50px);line-height:1.15;letter-spacing:-.03em;margin:10px 0 12px;text-wrap:balance}
 .hero p{color:var(--muted);margin:0;max-width:40em;font-size:17px}
+.credit{margin:16px 0 0!important;font-size:14.5px!important;color:var(--acc2)!important;letter-spacing:.01em}
+.credit b{color:var(--ink)}
 .stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:22px 0 0;padding:0;list-style:none}
 .stats b{display:block;font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;line-height:1.2}
 .stats span{font-size:14px;color:var(--muted)}
@@ -110,6 +112,7 @@ dialog::backdrop{background:rgba(30,26,23,.5)}
   <h1>에이치런이 함께 만든 숙소</h1>
   <p>매물 분석부터 시공 컨설팅, 마감 선정, 가구·소품 세팅까지 오프라인으로 함께한 숙소들이에요. 사진을 눌러 공사 전후를 비교해 보세요.</p>
   <ul class="stats" id="stats"></ul>
+  <p class="credit">Designed by <b>730 studio</b> · 스타일링 협업</p>
 </div></section>
 
 <main class="in">
@@ -165,7 +168,7 @@ dialog::backdrop{background:rgba(30,26,23,.5)}
       <div class="dtop"><button class="x" type="button" data-close aria-label="닫기">×</button><b>${roomsLabel(p.rooms)} · ${esc(p.style)}</b>
         <div class="nav"><button type="button" data-go="-1">‹ 이전</button><button type="button" data-go="1">다음 ›</button></div></div>
       <div class="dhead"><div><span class="eyebrow">${roomsLabel(p.rooms)} · ${esc(p.style)}</span><h2 id="dTitle">${esc(p.title)}</h2><div class="tags">${p.tags.map(t => '#' + esc(t)).join(' ')}</div></div>
-        <div class="scope"><b>작업 범위</b><ul>${p.scope.map(s => `<li>${esc(s)}</li>`).join('')}<li>마감 선정부터 가구·소품 세팅까지 오프라인 진행</li></ul></div></div>
+        <div class="scope"><b>작업 범위</b><ul>${p.scope.map(s => `<li>${esc(s)}</li>`).join('')}<li>마감 선정부터 가구·소품 세팅까지 오프라인 진행</li></ul><p style="margin:10px 0 0;font-size:13.5px;color:var(--acc2)">Designed by <b style="color:var(--ink)">730 studio</b></p></div></div>
       ${p.before.length ? `<section class="sec before"><h3><span>BEFORE</span>공사 전</h3><div class="bef">${p.before.map((t, k) => `<button type="button" data-lb="b${k}"><img src="${img(t, 600)}" alt="공사 전 ${k + 1}" loading="lazy"></button>`).join('')}</div></section>` : ''}
       <section class="sec"><h3><span>AFTER</span>완성</h3><div class="gal">${p.after.map((t, k) => `<button type="button" data-lb="a${k}"><img src="${img(t, 900)}" alt="완성 사진 ${k + 1}" loading="lazy"></button>`).join('')}</div></section>
       <section class="cta" style="margin-bottom:0"><div><h2>이런 숙소, 같이 만들어 볼까요?</h2><p>매물 단계부터 오픈까지 에이치런이 함께해요.</p></div><div class="btns"><a class="btn dark" href="consult.html">컨설팅 신청</a></div></section>`;
