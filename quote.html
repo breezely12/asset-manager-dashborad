@@ -6,13 +6,13 @@
 <meta name="theme-color" content="#f6f2ec">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="에이치런 견적계산서">
+<meta name="apple-mobile-web-app-title" content="매트리스·침구 주문">
 <meta name="format-detection" content="telephone=no">
-<title>매트리스·침구 견적계산서 | 에이치런</title>
+<title>매트리스·침구 주문 | 에이치런</title>
 <meta name="description" content="숙소용 매트리스·파운데이션과 호텔식 침구·타올 수량을 넣으면 견적이 바로 계산되고, 정식 견적서로 받아 발주 신청까지 할 수 있습니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="에이치런">
-<meta property="og:title" content="에이치런 매트리스·침구 견적계산서">
+<meta property="og:title" content="에이치런 매트리스·침구 주문">
 <meta property="og:image" content="https://hrun.kr/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -157,7 +157,7 @@
     <li><button type="button" aria-expanded="false">창업 지원</button>
       <ul class="sub">
         <li><a href="buylist.html">호스트 물품 구매리스트<small>욕실·주방·청소 필수품 체크</small></a></li>
-        <li><a href="quote.html">매트리스·침구 견적<small>수량 넣으면 견적·발주 신청</small></a></li>
+        <li><a href="quote.html">매트리스·침구 주문<small>수량 넣으면 견적 확인·주문 신청</small></a></li>
       </ul></li>
     <li><a href="./#contact">문의</a></li>
     <li class="gm-cta"><a href="consult.html">컨설팅 신청</a></li>
@@ -167,7 +167,7 @@
 <div class="wrap">
   <div class="head">
     <div>
-      <h1 id="ttl">에이치런 견적계산서</h1>
+      <h1 id="ttl">매트리스·침구 주문</h1>
       <div class="bar"></div>
     </div>
     <button class="btn hidden" id="swap">관리자 화면으로</button>
@@ -994,9 +994,9 @@
   function setView(v) {
     view = v; const a = v === "admin";
     $("admin").classList.toggle("hidden", !a); $("host").classList.toggle("hidden", a); document.body.classList.toggle("adm", a);
-    $("ttl").textContent = a ? "에이치런 발주 현황" : "에이치런 견적계산서";
+    $("ttl").textContent = a ? "에이치런 발주 현황" : "매트리스·침구 주문";
     $("subt").textContent = a ? "견적 신청 → 컨펌 → 발주 메일 → 배송완료까지 한눈에 봐요." : "단위: 원 · 수량을 입력하면 견적이 바로 계산되고, 아래 견적서가 함께 채워집니다 · 두 탭의 품목이 한 견적으로 합산됩니다";
-    $("swap").textContent = a ? "견적계산서 보기" : "관리자 화면으로";
+    $("swap").textContent = a ? "주문 화면 보기" : "관리자 화면으로";
   }
   $("swap").onclick = () => setView(view === "admin" ? "host" : "admin");
   const warn = m => { $("warn").textContent = m; $("warn").classList.toggle("hidden", !m); };
