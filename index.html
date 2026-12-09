@@ -42,6 +42,8 @@ h2{font-size:clamp(28px,3.6vw,40px);line-height:1.2;letter-spacing:-.02em;margin
 .lead{color:var(--muted);max-width:62ch;margin:0}
 section{padding:clamp(56px,8vw,104px) 0}
 </style>
+<link rel="stylesheet" href="gnav.css">
+<script src="gnav.js" defer></script>
 </head>
 <body>
 
@@ -56,12 +58,27 @@ section{padding:clamp(56px,8vw,104px) 0}
 .nav a.cta{background:var(--ink);color:#fff;font-weight:700}
 @media(max-width:640px){.nav a:not(.cta){display:none}}
 </style>
-<header class="top"><div class="in">
-  <a class="logo" href="./"><i>H</i>에이치런</a>
-  <nav class="nav" aria-label="주요 메뉴">
-    <a href="#about">회사 소개</a><a href="#service">컨설팅</a><a href="portfolio.html">포트폴리오</a><a href="buylist.html">구매리스트</a><a href="#bedding">매트리스·침구</a><a href="revenue.html">예상 매출</a><a href="quote.html">견적 계산</a><a href="#contact">문의</a>
-    <a class="cta" href="consult.html">컨설팅 신청</a>
-  </nav>
+<header class="gnav"><div class="gi">
+  <a class="glogo" href="./"><i>H</i>에이치런</a>
+  <button class="gham" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="gm"><span></span><span></span><span></span></button>
+  <ul class="gm" id="gm">
+    <li><a href="#about">회사 소개</a></li>
+    <li><a href="#service">컨설팅</a></li>
+    <li><a href="portfolio.html">포트폴리오</a></li>
+    <li><button type="button" aria-expanded="false">사업성 분석</button>
+      <ul class="sub">
+        <li><a href="revenue.html">예상 매출<small>요금·예약률로 월 순수익·회수 기간</small></a></li>
+        <li><a href="hostel.html">호스텔 매물 판별<small>주소로 용도지역·건축물대장 확인</small></a></li>
+      </ul></li>
+    <li><button type="button" aria-expanded="false">창업 지원</button>
+      <ul class="sub">
+        <li><a href="buylist.html">호스트 물품 구매리스트<small>욕실·주방·청소 필수품 체크</small></a></li>
+        <li><a href="quote.html">매트리스·침구 견적<small>수량 넣으면 견적·발주 신청</small></a></li>
+      </ul></li>
+    <li><a href="#contact">문의</a></li>
+    <li class="gm-cta"><a href="consult.html">컨설팅 신청</a></li>
+  </ul>
+  <a class="gcta" href="consult.html">컨설팅 신청</a>
 </div></header>
 
 <style>
