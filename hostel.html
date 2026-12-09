@@ -343,6 +343,7 @@ select:focus,.u input:focus,input.t:focus{border-color:var(--acc);outline:none}
     else add('ask', '위반건축물', '건축물대장에서 위반건축물 표시를 확인하세요.');
 
     // 1. 도로
+    if (typeof LAND !== 'undefined' && LAND && /세로.*불/.test(LAND.road || '')) add('warn', '도로 (차량 통행)', `토지특성상 이 땅은 "${LAND.road}" — 폭 8m 미만이고 차량 통행이 어려운 도로에 접해 있어요. 숙박시설은 소방차 진입로가 중요하니 실제 도로 폭과 건축법상 도로 지정 여부를 구청·소방서에 먼저 확인하세요.`);
     const W = n(v.roadW), Fr = n(v.roadF);
     if (zone === 'semi') add('ok', '도로 조건', '준주거지역은 관광진흥법상 도로 접면 요건을 적용받지 않습니다.');
     else if (Fr === 0) add('no', '도로 조건', '도로에 접하지 않은 맹지라 숙박시설로 쓸 수 없습니다.');
@@ -461,7 +462,7 @@ select:focus,.u input:focus,input.t:focus{border-color:var(--acc);outline:none}
 
   const BASIS = {
     '용도지역': '국토계획법 제76조 · 관광진흥법 제16조 제5항', '높이 제한': '국토계획법 시행령 (제1종 일반주거 4층 이하)', '지구단위계획': '지구단위계획 결정도서 (불허용도)',
-    '정비구역': '도시 및 주거환경정비법', '위반건축물': '건축법 제79조 · 건축물대장', '도로 조건': '관광진흥법 시행령 제13조 · 건축법 제44조',
+    '정비구역': '도시 및 주거환경정비법', '위반건축물': '건축법 제79조 · 건축물대장', '도로 조건': '관광진흥법 시행령 제13조 · 건축법 제44조', '도로 (차량 통행)': '건축법 제44조 · 소방기본법 (소방차 진입)',
     '대지 안의 공지 (이격)': '서울시 건축조례 제30조 (대지 안의 공지)', '개구부 이격 (창·문)': '관광진흥법 시행령 제13조 (관광숙박시설 높이 기준)', '정북방향 일조권': '건축법 제61조',
     '교육환경보호구역': '교육환경보호법 제8조·제9조', '같은 건물 학원': '교육환경보호법 시행규칙', '구조 안전': '건축법 제48조 (구조안전 확인)', '건물 연식': '건축법 제48조 · 건축물대장 사용승인일',
     '스프링클러': '소방시설법 시행령 · 다중이용업소법', '피난 시설': '건축법 시행령 제34조·제35조 · 소방시설법 (피난기구)', '주차': '주차장법 시행령 제6조 · 서울시 주차장 조례',
@@ -503,6 +504,16 @@ select:focus,.u input:focus,input.t:focus{border-color:var(--acc);outline:none}
     if (/준주거/.test(t)) return 'semi'; if (/상업지역/.test(t)) return 'com'; if (/준공업/.test(t)) return 'ind'; if (/자연녹지/.test(t)) return 'green';
     if (/전용주거|녹지지역|공업지역|관리지역|농림|보전/.test(t)) return 'excl'; return '';
   }
+  var LAND = null;
+  function roadNote(r) {
+    if (/맹지/.test(r)) return '— 도로에 닿지 않은 땅이에요.';
+    if (/광대/.test(r)) return '— 폭 25m 이상 도로';
+    if (/중로/.test(r)) return '— 폭 12~25m 도로';
+    if (/소로/.test(r)) return '— 폭 8~12m 도로';
+    if (/세로.*불/.test(r)) return '— 폭 8m 미만, 차량 통행이 어려운 도로';
+    if (/세로/.test(r)) return '— 폭 8m 미만, 차량 통행 가능한 도로 (정확한 폭은 실측)';
+    return '';
+  }
   function setF(name, val) { const el = F.elements[name]; if (!el || val === '' || val == null) return; el.value = val; el.classList.add('auto'); }
   document.getElementById('lkBtn').addEventListener('click', async () => {
     const q = F.addr.value.trim(), msg = document.getElementById('lkMsg'), box = document.getElementById('lkRes'), btn = document.getElementById('lkBtn');
@@ -518,6 +529,12 @@ select:focus,.u input:focus,input.t:focus{border-color:var(--acc);outline:none}
     setF('plan', names.some(n => /지구단위계획/.test(n)) ? '' : 'none');
     setF('redev', names.some(n => /정비구역|재정비촉진|재개발|재건축/.test(n)) ? 'y' : 'n');
     if (names.some(n => /절대보호/.test(n))) setF('edu', 'abs'); else if (names.some(n => /상대보호|교육환경보호/.test(n))) setF('edu', 'rel');
+    LAND = d.land || null;
+    const rd = (LAND && LAND.road) || '';
+    if (/맹지/.test(rd)) setF('roadF', 0);
+    else if (/광대/.test(rd)) setF('roadW', 25);
+    else if (/중로/.test(rd)) setF('roadW', 12);
+    else if (/소로/.test(rd)) setF('roadW', 8);
     const sc = d.schools, near = sc && sc[0];
     if (sc && !names.some(n => /보호구역/.test(n))) {
       if (near && near.dist <= 200) { setF('edu', 'rel'); setF('schoolD', near.dist); }
@@ -544,15 +561,16 @@ select:focus,.u input:focus,input.t:focus{border-color:var(--acc);outline:none}
       <dt>구조</dt><dd>${esc(b.structure)}</dd>
       <dt>주차·승강기</dt><dd>주차 ${b.parking}대 · 승강기 ${b.elevators}대</dd>` : `<dt>건축물대장</dt><dd>${esc(d.bldErr || '건축물을 찾지 못했어요 (나대지·집합건물일 수 있어요)')}</dd>`}
       ${sp ? `<dt>정화조</dt><dd>${esc(sp.mode)}${sp.capa ? ' · ' + sp.capa + '인용' : ''}</dd>` : ''}
+      ${LAND && LAND.road ? `<dt>도로 접면</dt><dd><b>${esc(LAND.road)}</b> ${esc(roadNote(LAND.road))}<br><small>${esc(LAND.year)}년 토지특성 기준${LAND.shape ? ' · 모양 ' + esc(LAND.shape) : ''}${LAND.height ? ' · 지형 ' + esc(LAND.height) : ''}. 공시지가 조사용 분류라 건축법상 도로 여부·실제 폭은 지적도·현장에서 확인하세요.</small></dd>` : ''}
       ${sc ? `<dt>반경 300m 학교</dt><dd>${sc.length ? sc.map(x => `<span class="${x.dist <= 60 ? 'sc-no' : x.dist <= 200 ? 'sc-warn' : ''}">${esc(x.name)} ${x.dist}m</span>`).join(' · ') : '없음 (초·중·고 기준)'}${near && near.dist <= 60 ? '<br><b class="sc-no">학교와 매우 가까워요. 절대보호구역(정문 50m)일 수 있어요.</b>' : ''}<br><small>학교 건물 위치까지의 직선거리예요. 법 기준(정문·학교 경계)과 수십 m 다를 수 있고 유치원은 빠져 있어요. 최종 확인은 <a href="https://eeis.schoolkeepa.or.kr/gis/gis.do" target="_blank" rel="noopener">교육환경 GIS</a>에서 하세요.</small></dd>` : ''}
       ${fl.length ? `<dt>층별 용도</dt><dd>${esc(fl.slice(0, 8).join(' / '))}${fl.length > 8 ? ' …' : ''}</dd>` : ''}
-      </dl><p>초록 테두리 칸이 자동으로 채워졌어요. 공공데이터 기준이라 실제와 다를 수 있으니 건축물대장 원본·현장과 꼭 맞춰 보세요. 지구단위계획 불허용도, 이격거리, 도로 폭은 직접 확인이 필요하고, 학교 거리는 예비 판정이에요.</p>`;
+      </dl><p>초록 테두리 칸이 자동으로 채워졌어요. 공공데이터 기준이라 실제와 다를 수 있으니 건축물대장 원본·현장과 꼭 맞춰 보세요. 지구단위계획 불허용도, 이격거리, 접도 길이는 직접 확인이 필요하고, 도로 폭·학교 거리는 예비 판정이에요.</p>`;
     box.hidden = false;
     msg.textContent = (d.candidates || []).length > 1 ? `비슷한 주소가 여러 개예요. 맞는지 확인하세요: ${d.candidates.slice(0, 3).join(' · ')}` : '불러왔어요. 아래 칸을 확인해 주세요.';
   });
   F.addEventListener('input', e => e.target.classList && e.target.classList.remove('auto'));
   F.addEventListener('input', render); F.addEventListener('change', render);
-  document.getElementById('reset').addEventListener('click', () => { F.reset(); try { localStorage.removeItem(KEY); } catch (e) {} render(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  document.getElementById('reset').addEventListener('click', () => { F.reset(); LAND = null; try { localStorage.removeItem(KEY); } catch (e) {} render(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   document.getElementById('copy').addEventListener('click', async e => {
     const addr = F.addr.value.trim();
     const txt = summary();
