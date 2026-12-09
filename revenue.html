@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>예상 매출 계산기 | 에이치런</title>
-<meta name="description" content="에어비앤비 숙소의 1박 요금과 예약률, 월세·보증금·세팅 비용을 넣으면 월 매출, 순수익, 손익분기 개월 수를 바로 계산합니다.">
+<meta name="description" content="에어비앤비 숙소의 1박 요금과 예약률, 월세·세팅 비용을 넣으면 월 매출, 순수익, 손익분기 개월 수를 바로 계산합니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="에이치런">
 <meta property="og:title" content="에이치런 숙소 예상 매출 계산기">
@@ -115,13 +115,13 @@ table.m td.on button{outline:2px solid var(--pt);background:#fbeee6}
 <body>
 <header class="top"><div class="in">
   <a class="logo" href="./"><i>H</i>에이치런</a>
-  <nav aria-label="메뉴"><a href="hostel.html">호스텔 판별</a><a href="coach.html">1:1 코칭</a><a href="consult.html">3개월 컨설팅</a><a href="quote.html">견적 계산</a></nav>
+  <nav aria-label="메뉴"><a href="hostel.html">호스텔 판별</a><a href="coach.html">1:1 코칭</a><a href="consult.html">컨설팅</a><a href="quote.html">견적 계산</a></nav>
 </div></header>
 
 <section class="hero"><div class="in">
   <span class="eyebrow">숙소 예상 매출 계산기</span>
   <h1>이 숙소, 한 달에<br>얼마 남을까요?</h1>
-  <p>1박 요금과 예약률, 월세·보증금·세팅 비용을 넣으면 월 매출과 순수익, 들어간 돈을 몇 개월 만에 회수하는지 바로 보여 드려요. 매물 계약 전에 먼저 돌려 보세요.</p>
+  <p>1박 요금과 예약률, 월세·세팅 비용을 넣으면 월 매출과 순수익, 들어간 돈을 몇 개월 만에 회수하는지 바로 보여 드려요. 매물 계약 전에 먼저 돌려 보세요.</p>
 </div></section>
 
 <main class="in">
@@ -155,9 +155,6 @@ table.m td.on button{outline:2px solid var(--pt);background:#fbeee6}
         <label class="f">월세
           <div class="money"><input id="rent" inputmode="numeric" value="3,000,000"><span>원</span></div>
         </label>
-        <label class="f">보증금
-          <div class="money"><input id="dep" inputmode="numeric" value="40,000,000"><span>원</span></div>
-        </label>
         <label class="f">세팅 비용
           <div class="money"><input id="setup" inputmode="numeric" value="20,000,000"><span>원</span></div>
           <span class="hint">인테리어·가구·가전·침구 등</span>
@@ -182,8 +179,8 @@ table.m td.on button{outline:2px solid var(--pt);background:#fbeee6}
       <div class="row"><span id="netY"></span><span id="margin"></span></div>
     </div>
     <div class="kpi">
-      <div><span>투자금 회수</span><b id="bep">-</b><small>보증금 + 세팅 비용 기준</small></div>
-      <div><span>세팅 비용만 회수</span><b id="bepS">-</b><small>보증금은 돌려받는다고 볼 때</small></div>
+      <div><span>투자금 회수</span><b id="bep">-</b><small>세팅 비용 기준</small></div>
+      <div><span>연 수익률</span><b id="roi">-</b><small>1년 순수익 ÷ 세팅 비용</small></div>
     </div>
     <div class="box">
       <div class="legend"><span><em style="background:#c9b8a6"></em>월세</span><span><em style="background:#a8876a"></em>청소·공과금·소모품</span><span><em style="background:#2f5a32"></em>순수익</span></div>
@@ -195,7 +192,7 @@ table.m td.on button{outline:2px solid var(--pt);background:#fbeee6}
 
 <section class="mx" aria-labelledby="mxH">
   <h2 id="mxH">요금 × 예약률 한눈에 비교</h2>
-  <p class="sub">위에 넣은 월세·보증금·세팅 비용으로 계산했어요. 칸을 누르면 그 조건으로 위 계산이 바뀝니다.</p>
+  <p class="sub">위에 넣은 월세·세팅 비용으로 계산했어요. 칸을 누르면 그 조건으로 위 계산이 바뀝니다.</p>
   <div class="tw"><table class="m"><thead id="mxHead"></thead><tbody id="mxBody"></tbody></table></div>
   <ul class="note">
     <li>월 매출 = 1박 요금 × 30일 × 예약률. 청소비·공과금·소모품은 매출 대비 비율로 잡았습니다.</li>
@@ -209,7 +206,7 @@ table.m td.on button{outline:2px solid var(--pt);background:#fbeee6}
     <h2>이 숫자, 내 매물에서도 나올까요?</h2>
     <p>요금과 예약률을 어떻게 잡아야 할지 모르겠다면 매물 정보를 들고 상담받아 보세요.</p>
   </div>
-  <div class="btns"><a class="btn dark" href="coach.html">1:1 코칭 신청</a><a class="btn" href="consult.html">3개월 컨설팅</a></div>
+  <div class="btns"><a class="btn dark" href="coach.html">1:1 코칭 신청</a><a class="btn" href="consult.html">컨설팅</a></div>
 </section>
 </main>
 
@@ -229,15 +226,15 @@ table.m td.on button{outline:2px solid var(--pt);background:#fbeee6}
   const pct = v => (Math.round(v * 10) / 10) + '%';
   const months = m => { if (!isFinite(m) || m <= 0) return '회수 불가'; const y = Math.floor(m / 12), r = m - y * 12;
     return (Math.round(m * 10) / 10) + '개월' + (y ? ` (${y}년${Math.round(r) ? ' ' + Math.round(r) + '개월' : ''})` : ''); };
-  const moneyIds = ['adr', 'rent', 'dep', 'setup'];
+  const moneyIds = ['adr', 'rent', 'setup'];
 
   function calc(adr, occ, o) {
     const rev = adr * 30 * occ / 100;
     const clean = rev * o.rc / 100, util = rev * o.ru / 100, sup = rev * o.rs / 100;
     const net = rev - o.rent - clean - util - sup;
-    return { rev, clean, util, sup, net, bep: (o.dep + o.setup) / net, bepS: o.setup / net };
+    return { rev, clean, util, sup, net, bep: o.setup / net, roi: o.setup > 0 ? net * 12 / o.setup * 100 : null };
   }
-  function opts() { return { rent: num($('rent')), dep: num($('dep')), setup: num($('setup')), rc: num($('rClean')), ru: num($('rUtil')), rs: num($('rSup')) }; }
+  function opts() { return { rent: num($('rent')), setup: num($('setup')), rc: num($('rClean')), ru: num($('rUtil')), rs: num($('rSup')) }; }
 
   function render() {
     const adr = num($('adr')), occ = +$('occ').value, pax = Math.max(1, num($('pax'))), o = opts();
@@ -248,7 +245,7 @@ table.m td.on button{outline:2px solid var(--pt);background:#fbeee6}
     $('netY').textContent = '1년 ' + man(r.net * 12);
     $('margin').textContent = r.rev > 0 ? '매출 대비 ' + pct(r.net / r.rev * 100) : '';
     const mm = m => { const t = months(m); const i = t.indexOf(' ('); return i < 0 ? t : t.slice(0, i) + '<small style="display:block;font-size:14px;font-weight:600;color:var(--muted)">' + t.slice(i + 2, -1) + '</small>'; };
-    $('bep').innerHTML = mm(r.bep); $('bepS').innerHTML = mm(r.bepS);
+    $('bep').innerHTML = mm(r.bep); $('roi').textContent = r.roi == null ? '-' : pct(r.roi);
     const p = v => r.rev > 0 ? pct(v / r.rev * 100) : '-';
     $('cost').innerHTML = `
       <tr class="rev"><td>월 총매출</td><td>100%</td><td>${won(r.rev)}</td></tr>
@@ -288,7 +285,7 @@ table.m td.on button{outline:2px solid var(--pt);background:#fbeee6}
 
   try { const s = JSON.parse(localStorage.getItem('hrun-revenue') || 'null');
     if (s) { $('adr').value = (+s.adr || 300000).toLocaleString('ko-KR'); $('occ').value = s.occ || 60; $('pax').value = s.pax || 4;
-      $('rent').value = (+s.rent).toLocaleString('ko-KR'); $('dep').value = (+s.dep).toLocaleString('ko-KR'); $('setup').value = (+s.setup).toLocaleString('ko-KR');
+      $('rent').value = (+s.rent).toLocaleString('ko-KR'); $('setup').value = (+s.setup).toLocaleString('ko-KR');
       $('rClean').value = s.rc; $('rUtil').value = s.ru; $('rSup').value = s.rs; } } catch (e) {}
   render();
 }

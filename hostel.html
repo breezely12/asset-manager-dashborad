@@ -104,7 +104,7 @@ select:focus,.u input:focus,input.t:focus{border-color:var(--acc);outline:none}
 <body>
 <header class="top"><div class="in">
   <a class="logo" href="./"><i>H</i>에이치런</a>
-  <nav aria-label="메뉴"><a href="revenue.html">예상 매출</a><a href="coach.html">1:1 코칭</a><a href="consult.html">3개월 컨설팅</a></nav>
+  <nav aria-label="메뉴"><a href="revenue.html">예상 매출</a><a href="coach.html">1:1 코칭</a><a href="consult.html">컨설팅</a></nav>
 </div></header>
 
 <section class="hero"><div class="in">
@@ -503,7 +503,7 @@ select:focus,.u input:focus,input.t:focus{border-color:var(--acc);outline:none}
     if (sp) { setF('septic', /하수|직결|직관/.test(sp.mode || '') ? 'direct' : 'own'); if (sp.capa) setF('cap', sp.capa); }
     render();
     const fl = (d.floorsInfo || []).filter(f => f.gb !== '옥탑').map(f => `${f.flr} ${f.etc || f.purpose} ${f.area}㎡`);
-    box.innerHTML = `<h4>📍 ${esc(d.address)} <small style="color:var(--muted);font-weight:500">(${esc(d.via)}로 찾음)</small></h4><dl>
+    box.innerHTML = `<h4>📍 ${esc(d.address)} <small style="color:var(--muted);font-weight:500">(${esc(d.via)}${d.via === '도로명' ? '으로' : '로'} 찾음)</small></h4><dl>
       <dt>용도지역·지구</dt><dd>${esc(names.join(', ') || '확인 안 됨')}</dd>
       ${b ? `<dt>주용도</dt><dd>${esc(b.purpose)}${b.etcPurpose ? ' (' + esc(b.etcPurpose) + ')' : ''}</dd>
       <dt>규모</dt><dd>지상 ${b.floors}층 / 지하 ${b.basement}층 · 연면적 ${b.totArea}㎡ (약 ${Math.round(b.totArea / 3.3058)}평)${b.height ? ' · 높이 ' + b.height + 'm' : ''}</dd>
