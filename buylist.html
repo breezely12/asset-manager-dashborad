@@ -8,6 +8,13 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="에이치런">
 <meta property="og:title" content="에이치런 호스트 물품 구매리스트">
+<meta property="og:image" content="https://hrun.kr/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="에이치런 — 매물부터 오픈까지, 숙소를 같이 만듭니다">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hrun.kr/og.png">
 <meta property="og:description" content="숙소 오픈 전 욕실·주방·청소 물품, 빠짐없이 체크하세요.">
 <meta property="og:url" content="https://hrun.kr/buylist.html">
 <meta name="theme-color" content="#f6f2ec">
@@ -122,28 +129,41 @@ body.hideDone .it.done{display:none}
     { id: 'guest', name: '게스트 제공용', groups: [
       ['기타', [['헤트라스 프리미엄 대용량 디퓨저','eyTl5i'],['나드 피톤치드 스프레이 실내 탈취제 본품, 500ml','dLadn3'],['유닉스 헤어드라이기 1800W','ey0XF0']]]] }
   ];
+  const API = 'https://script.google.com/macros/s/AKfycbyigxgYHAkV4UcliKuH1AeEQPhGcWMjutIHCQRQkJlXZFbDlU_CHr71et-ukdU9fBvP/exec';
+  const TIPS = { '주방': '프라이팬·냄비 같은 주방용품은 소모품으로 보고 가성비 제품으로 사요. 원하면 내구성 좋은 고가 제품으로 바꿔도 괜찮아요.' };
+  const IDS = { '욕실': 'bath', '주방': 'kitchen', '청소': 'clean', '게스트 제공용': 'guest' };
   const KEY = 'hrun-buylist', esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const codeOf = u => String(u).replace(/^https:\/\/link\.coupang\.com\/a\//, '');
   let done; try { done = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) { done = new Set(); }
-  const all = C.flatMap(c => c.groups.flatMap(g => g[1].map(x => x[1])));
-  document.getElementById('tabs').innerHTML = C.map(c => `<a href="#${c.id}">${c.name}</a>`).join('');
-  document.getElementById('main').innerHTML = C.map(c => {
-    const n = c.groups.reduce((a, g) => a + g[1].length, 0);
-    return `<section class="cat" id="${c.id}"><header><h2>${c.name}</h2><span class="cnt" data-cnt="${c.id}"></span></header>${c.tip ? `<p class="tip">💡 ${esc(c.tip)}</p>` : ''}` +
-      c.groups.map(([g, items]) => `<div class="grp ${g === '선택' ? 'opt' : ''}">${g === '기타' ? '게스트에게 제공' : g + ' 구매'}</div><div class="list">` +
-        items.map(([nm, code]) => `<label class="it${done.has(code) ? ' done' : ''}" data-c="${c.id}"><input type="checkbox" value="${code}"${done.has(code) ? ' checked' : ''}><span class="nm">${esc(nm)}</span><a href="https://link.coupang.com/a/${code}" target="_blank" rel="sponsored noopener">쿠팡 보기</a></label>`).join('') + '</div>').join('') + '</section>';
-  }).join('');
+  let CATS = [], all = [];
+  // 시트 목록(평면) → 분류별 묶음
+  function group(items) {
+    const order = ['욕실', '주방', '청소', '게스트 제공용'], m = new Map();
+    items.forEach(x => { const c = x.cat || '기타'; if (!m.has(c)) m.set(c, new Map()); const g = m.get(c); if (!g.has(x.kind)) g.set(x.kind, []); g.get(x.kind).push([x.name, codeOf(x.url)]); });
+    const ks = ['필수', '선택', '기타'];
+    return [...m.keys()].sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99)).map((c, i) => ({ id: IDS[c] || 'c' + i, name: c, tip: TIPS[c], groups: [...m.get(c).entries()].sort((a, b) => ks.indexOf(a[0]) - ks.indexOf(b[0])) }));
+  }
+  function render(cats) {
+    CATS = cats; all = cats.flatMap(c => c.groups.flatMap(g => g[1].map(x => x[1])));
+    document.getElementById('tabs').innerHTML = cats.map(c => `<a href="#${c.id}">${esc(c.name)}</a>`).join('');
+    document.getElementById('main').innerHTML = cats.map(c => `<section class="cat" id="${c.id}"><header><h2>${esc(c.name)}</h2><span class="cnt" data-cnt="${c.id}"></span></header>${c.tip ? `<p class="tip">💡 ${esc(c.tip)}</p>` : ''}` +
+      c.groups.map(([g, items]) => `<div class="grp ${g === '선택' ? 'opt' : ''}">${g === '기타' ? '게스트에게 제공' : esc(g) + ' 구매'}</div><div class="list">` +
+        items.map(([nm, code]) => `<label class="it${done.has(code) ? ' done' : ''}"><input type="checkbox" value="${esc(code)}"${done.has(code) ? ' checked' : ''}><span class="nm">${esc(nm)}</span><a href="https://link.coupang.com/a/${encodeURIComponent(code)}" target="_blank" rel="sponsored noopener">쿠팡 보기</a></label>`).join('') + '</div>').join('') + '</section>').join('');
+    sync();
+  }
   function sync() {
     const n = all.filter(c => done.has(c)).length;
-    document.getElementById('pBar').style.width = (n / all.length * 100) + '%';
+    document.getElementById('pBar').style.width = (all.length ? n / all.length * 100 : 0) + '%';
     document.getElementById('pTxt').textContent = `구매 ${n} / ${all.length}`;
-    C.forEach(c => { const codes = c.groups.flatMap(g => g[1].map(x => x[1])); document.querySelector(`[data-cnt="${c.id}"]`).textContent = `${codes.filter(x => done.has(x)).length} / ${codes.length} 구매`; });
+    CATS.forEach(c => { const codes = c.groups.flatMap(g => g[1].map(x => x[1])); const el = document.querySelector(`[data-cnt="${c.id}"]`); if (el) el.textContent = `${codes.filter(x => done.has(x)).length} / ${codes.length} 구매`; });
     try { localStorage.setItem(KEY, JSON.stringify([...done])); } catch (e) {}
   }
   document.getElementById('main').addEventListener('change', e => { const i = e.target; if (i.type !== 'checkbox') return; i.checked ? done.add(i.value) : done.delete(i.value); i.closest('.it').classList.toggle('done', i.checked); sync(); });
-  document.getElementById('main').addEventListener('click', e => { if (e.target.closest('a')) e.stopPropagation(); });
   document.getElementById('hide').addEventListener('change', e => document.body.classList.toggle('hideDone', e.target.checked));
   document.getElementById('reset').addEventListener('click', () => { done.clear(); document.querySelectorAll('.it').forEach(l => { l.classList.remove('done'); l.querySelector('input').checked = false; }); sync(); });
-  sync();
+  // 먼저 내장 목록으로 그리고, 시트 목록이 오면 바꿔 그림
+  render(C);
+  fetch(API + '?action=buylist').then(r => r.json()).then(d => { if (d && d.ok && d.items && d.items.length) render(group(d.items)); }).catch(() => {});
 }
 </script>
 </body>
