@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>포트폴리오 | 에이치런</title>
+<meta name="description" content="에이치런이 기획·시공 컨설팅·스타일링까지 함께한 에어비앤비 숙소들. 투룸부터 7룸 대형 숙소까지 Before & After로 확인하세요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="에이치런">
+<meta property="og:title" content="에이치런 숙소 포트폴리오">
+<meta property="og:description" content="투룸부터 7룸 대형 숙소까지, 에이치런이 함께 만든 숙소의 Before & After.">
+<meta property="og:url" content="https://hrun.kr/portfolio.html">
+<meta name="theme-color" content="#f6f2ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f2925'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' font-size='30' fill='%23f6f2ec' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#f6f2ec;--paper:#fffdf9;--cat:#efe6dc;--ink:#2f2925;--muted:#7a6c5f;--line:#e4dbd0;--acc:#a8876a;--acc2:#7d6249;--pt:#c2683f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Pretendard","Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:keep-all}
+body.lock{overflow:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.in{max-width:1180px;margin:0 auto;padding:0 max(20px,4vw)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:10px;font-weight:700;font-size:16px;font-family:inherit;text-decoration:none;border:1.5px solid var(--ink);cursor:pointer;background:transparent;color:var(--ink)}
+.btn.dark{background:var(--ink);color:#fff}
+.top{position:sticky;top:0;z-index:10;background:rgba(246,242,236,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none}
+.logo i{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--ink);color:var(--bg);font-style:normal;font-size:17px}
+.top nav{margin-left:auto;display:flex;gap:4px}
+.top nav a{text-decoration:none;font-size:15px;padding:8px 12px;border-radius:8px;color:var(--muted)}
+.top nav a:hover{background:var(--cat);color:var(--ink)}
+@media(max-width:560px){.top nav a:not(:last-child){display:none}}
+
+.hero{padding:clamp(36px,5vw,64px) 0 clamp(18px,3vw,28px)}
+.eyebrow{display:inline-block;font-size:14px;font-weight:700;color:var(--acc2);background:var(--cat);padding:6px 12px;border-radius:99px}
+.hero h1{font-size:clamp(32px,4.6vw,50px);line-height:1.15;letter-spacing:-.03em;margin:10px 0 12px;text-wrap:balance}
+.hero p{color:var(--muted);margin:0;max-width:40em;font-size:17px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:22px 0 0;padding:0;list-style:none}
+.stats b{display:block;font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;line-height:1.2}
+.stats span{font-size:14px;color:var(--muted)}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 22px}
+.filters button{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:8px 14px;font:600 14.5px inherit;font-family:inherit;color:var(--muted);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);padding-bottom:20px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{all:unset;cursor:pointer;display:block;border-radius:16px;overflow:hidden;background:var(--paper);border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(47,41,37,.12)}
+.card:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.card .ph{aspect-ratio:4/5;background:var(--cat);overflow:hidden;position:relative}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.card:hover img{transform:scale(1.04)}
+.card .rm{position:absolute;left:12px;top:12px;background:rgba(255,253,249,.92);border-radius:99px;padding:4px 10px;font-size:13px;font-weight:800}
+.card .bd{padding:14px 16px 16px}
+.card .meta{font-size:13.5px;color:var(--acc2);font-weight:700}
+.card h2{font-size:17.5px;line-height:1.4;margin:4px 0 8px;letter-spacing:-.01em}
+.tags{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:13px;color:var(--muted)}
+
+.cta{margin:clamp(32px,5vw,56px) 0 80px;background:var(--cat);border-radius:18px;padding:clamp(22px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:center}
+.cta h2{margin:0 0 4px;font-size:clamp(20px,2.4vw,24px)}
+.cta p{margin:0;color:var(--muted)}
+.cta .btns{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:760px){.cta{grid-template-columns:minmax(0,1fr)}}
+
+/* 상세 */
+dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(30,26,23,.5)}
+.dv{max-width:1080px;margin:0 auto;padding:0 max(18px,4vw) 60px}
+.dtop{position:sticky;top:0;z-index:2;background:rgba(246,242,236,.95);backdrop-filter:blur(8px);display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.dtop .x{all:unset;cursor:pointer;width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font-size:24px}
+.dtop .x:hover{background:var(--cat)}
+.dtop .nav{margin-left:auto;display:flex;gap:6px}
+.dtop .nav button{all:unset;cursor:pointer;padding:8px 12px;border-radius:8px;border:1px solid var(--line);font-size:14px;font-weight:600;background:var(--paper)}
+.dhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:20px 32px;align-items:end;padding:26px 0 20px}
+@media(max-width:760px){.dhead{grid-template-columns:minmax(0,1fr)}}
+.dhead h2{font-size:clamp(26px,3.4vw,36px);line-height:1.25;letter-spacing:-.02em;margin:6px 0 10px}
+.scope{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:15px}
+.scope b{display:block;font-size:13.5px;color:var(--acc2);margin-bottom:4px}
+.scope ul{margin:0;padding-left:18px}
+.sec{margin-top:26px}
+.sec h3{font-size:16px;margin:0 0 10px;display:flex;gap:8px;align-items:center}
+.sec h3 span{font-size:12.5px;font-weight:800;letter-spacing:.06em;padding:3px 9px;border-radius:99px;background:var(--ink);color:#fff}
+.sec.before h3 span{background:var(--cat);color:var(--acc2)}
+.gal{columns:3 260px;column-gap:12px}
+.gal button{all:unset;cursor:zoom-in;display:block;margin:0 0 12px;break-inside:avoid;border-radius:12px;overflow:hidden;background:var(--cat)}
+.gal img{width:100%;display:block}
+.bef{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.bef{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bef button{all:unset;cursor:zoom-in;display:block;border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:var(--cat)}
+.bef img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85)}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(20,17,15,.94);display:grid;place-items:center}
+.lb[hidden]{display:none}
+.lb img{max-width:94vw;max-height:86vh;border-radius:8px}
+.lb button{all:unset;cursor:pointer;position:absolute;color:#fff;font-size:30px;width:56px;height:56px;display:grid;place-items:center;border-radius:12px}
+.lb button:hover{background:rgba(255,255,255,.1)}
+.lb .c{top:12px;right:12px}.lb .p{left:8px;top:50%;transform:translateY(-50%)}.lb .n{right:8px;top:50%;transform:translateY(-50%)}
+.lb .cnt{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#cfc6bd;font-size:14px}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="./"><i>H</i>에이치런</a>
+  <nav aria-label="메뉴"><a href="./#service">컨설팅</a><a href="revenue.html">예상 매출</a><a href="consult.html">컨설팅 신청</a></nav>
+</div></header>
+
+<section class="hero"><div class="in">
+  <span class="eyebrow">포트폴리오</span>
+  <h1>에이치런이 함께 만든 숙소</h1>
+  <p>매물 분석부터 시공 컨설팅, 마감 선정, 가구·소품 세팅까지 오프라인으로 함께한 숙소들이에요. 사진을 눌러 공사 전후를 비교해 보세요.</p>
+  <ul class="stats" id="stats"></ul>
+</div></section>
+
+<main class="in">
+  <div class="filters" role="group" aria-label="룸 수로 보기" id="filters"></div>
+  <div class="grid" id="grid"></div>
+
+  <section class="cta">
+    <div>
+      <h2>우리 매물도 이렇게 바뀔 수 있을까요?</h2>
+      <p>매물 사진과 평면도를 보내 주시면 컨셉과 예산을 같이 잡아 드려요.</p>
+    </div>
+    <div class="btns"><a class="btn dark" href="consult.html">컨설팅 신청</a><a class="btn" href="coach.html">1:1 코칭</a></div>
+  </section>
+</main>
+
+<footer style="border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--muted)"><div class="in">
+  <p style="margin:0 0 4px"><b style="color:var(--ink)">주식회사 에이치런 (H RUN)</b> · 대표 안진영 · 사업자등록번호 472-88-03194</p>
+  <p style="margin:0">충청북도 청주시 청원구 오동로 132 (오동동) · <a href="mailto:ria@hrun.kr">ria@hrun.kr</a> · 카카오톡 채널 <a href="http://pf.kakao.com/_xcbxmNn/chat" target="_blank" rel="noopener">에이치런</a></p>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="dTitle"><div class="dv" id="dv"></div></dialog>
+<div class="lb" id="lb" hidden role="dialog" aria-label="사진 크게 보기"><img id="lbImg" alt=""><button class="c" type="button" aria-label="닫기">×</button><button class="p" type="button" aria-label="이전 사진">‹</button><button class="n" type="button" aria-label="다음 사진">›</button><div class="cnt" id="lbCnt"></div></div>
+
+<script>
+{
+  const DATA = [{"rooms":4,"style":"모던","title":"호텔 같은 분위기의 프리미엄 12인 숙소","tags":["대형숙소","최대12인","프리미엄"],"scope":["12인 이상 신규 숙소 (스타일링 + 시공 컨설팅)"],"cover":["3666c185-f859-4e50-ab5c-c3a5c1054fac","%E1%84%8C%E1%85%A6%E1%84%86%E1%85%A9%E1%86%A8_%E1%84%8B%E1%85%A5%E1%86%B9%E1%84%82%E1%85%B3%E1%86%AB_%E1%84%83%E1%85%B5%E1%84%8C%E1%85%A1%E1%84%8B%E1%85%B5%E1%86%AB_%282%29.png","2d257033-43aa-803f-a2a4-c7f80b8710eb"],"before":[["e7e60624-f0d4-4b16-a808-488d8625eecf","image.png","2d257033-43aa-80c0-adb2-d7846c77a72e"],["918fd1ec-6515-4a8c-a7c3-5620d8a69074","image.png","2d257033-43aa-8047-a7d2-ff60df05bfb5"],["f152ddac-dea8-4451-83bf-0cea0913506e","image.png","2d257033-43aa-8080-87a5-d4fe508639bb"]],"after":[["f1701f1f-57fb-419a-99fb-4301eecab544","f6ee8dd1-38b9-4d9c-81ba-0f37ffb5ec98.avif","2d257033-43aa-8199-a801-fc4996537e6d"],["713d6b3d-b17f-42c5-9f61-f5ad8ae69849","0fd765a3-985a-40e7-8a40-0d3f83529c65.avif","2d257033-43aa-814b-a91a-e2d43f225866"],["a8ae2dab-e87c-470a-8c79-1129eae072fb","baf2433d-d238-41d9-9ee6-e71b508f0997.avif","2d257033-43aa-81b1-856b-c1cac50352f3"],["812592e2-c23d-4138-a77a-befb7fc1e61e","69f6ebe6-e78f-4a49-9905-f71960d1f4ea.avif","2d257033-43aa-81ae-9a09-f6df9fc67289"],["0ba60506-0ef5-4726-93fd-41d2c3796fc5","99f0a856-8681-41bf-a813-6f7407781f2e.avif","2d257033-43aa-8149-8afe-dd859856c8c7"],["f7f9982f-6d2b-4fa4-8b64-cf34ed281f74","4012e8c5-0eae-423c-8ff0-3f13f16c5c0a.avif","2d257033-43aa-814e-8898-ef2f3e16fa35"],["f2d11b26-73ea-477e-a80d-c9f8c6cabedd","5539bb0f-5000-48b2-a64d-c53c60d28be4.avif","2d257033-43aa-8112-9e76-f47e02512f4b"],["80a32d1c-6a28-4627-9e39-e651cfbf0ea0","6271bb03-2292-4720-a643-0c0db05fe5ba.jpeg","2d257033-43aa-80bc-a0b5-d7c3c68f86ea"],["af238dc4-e6cc-44fc-b098-fedf7a2c7f27","d8b518ff-5415-4247-b3ab-08ae5a149224.avif","2d257033-43aa-802a-86b6-f67bc51b20f5"],["4a08fbcd-4419-4158-a8f6-68f300f597f8","e06a549a-0911-4388-be83-d420b6e7ef3a.avif","2d257033-43aa-8057-928e-d8e2b7390ba7"]]},{"rooms":4,"style":"앤틱 & 모던","title":"한국적인 마감과 현대적인 스타일링의 조화","tags":["대형숙소","구옥인테리어","12인"],"scope":["12인 신규 숙소 (스타일링 + 시공 컨설팅)"],"cover":["264f2c28-983e-428d-b738-022a1944918e","19.png","3b057033-43aa-80bb-adbf-d9fc4cf10125"],"before":[["47c37324-51e1-4825-921f-7e56704b66a4","IMG_3834.jpg","3b057033-43aa-80cc-b6c0-e2342340aa40"],["002e2b64-6327-48c6-9190-60c1617825fd","IMG_3831.jpg","3b057033-43aa-8056-92e1-cb6f1402b5ab"],["8b017fdc-0c3d-4a40-8d33-39f0ddb3c2fa","IMG_3838.jpg","3b057033-43aa-8093-b355-fcf7332b35ce"]],"after":[["9448abdf-ff90-473b-8658-20e166d9b663","image.png","3b057033-43aa-8062-8bdd-c7e4418f1835"],["adeb5928-d30f-46ca-829d-b0bbe1970bb8","image.png","3b057033-43aa-80bb-8554-f2543b9976b1"],["d7b38e3e-c33a-441c-946e-681f4864865c","image.png","3b057033-43aa-80e0-81cb-d1c8b63e6039"],["22dc11da-796c-4a0a-8bdb-99a9f46f73a1","image.png","3b057033-43aa-803c-b7b3-d387e7cce40d"],["1aa217b3-d0a7-4e7a-9c41-f22e6cbfd836","image.png","3b057033-43aa-808f-9e81-efb5043d1505"],["8c65b279-75f2-4399-a0d3-9b627e748483","image.png","3b057033-43aa-8021-b0af-c57f2a9c1428"],["ec9de964-1031-43df-b431-f5f74f326fb1","image.png","3b057033-43aa-8076-a564-f8db0d69d830"],["7301d8b3-ea2a-421a-8e74-ed17dad0c15b","image.png","3b057033-43aa-805a-b2f7-e88fb6567c64"],["91ed754c-05d8-42d1-b85d-9892ea6be0b6","image.png","3b057033-43aa-8049-b987-c4950c29f718"],["b766ac92-b1da-4228-913c-15f59b6b5f30","image.png","3b057033-43aa-80fa-8b07-cec0cb565355"]]},{"rooms":3,"style":"내추럴 & 모던","title":"구옥이 가진 매력을 살린 한국적인 멋","tags":["대형숙소","모던한옥","10인이상"],"scope":["10인 이상 신규 숙소 (스타일링 + 시공 컨설팅)"],"cover":["9bef91bd-554c-4ebb-8f91-9cf999424105","8.png","29257033-43aa-8023-8ec4-e7768729e217"],"before":[["4f3d55f6-d5bf-4dc7-9053-54b8919a1f15","KakaoTalk_Photo_2025-09-05-17-50-53_001.jpeg","29257033-43aa-8129-a510-f9879d074b7d"],["7a663a4b-0715-4925-b331-e2d250bfeb37","KakaoTalk_Photo_2025-09-05-17-50-53_003.jpeg","29257033-43aa-811d-8d93-cd217c284be6"],["b6827e39-233f-4c43-8503-d0092d2d6066","KakaoTalk_Photo_2025-09-05-17-51-00_012.jpeg","29257033-43aa-81a8-b2f4-f6f06917ea10"]],"after":[["04106486-7cb8-44f7-9579-084ad3db1f92","image.png","29257033-43aa-808b-b014-da4dfcefe7ce"],["6fd13170-20a0-43f5-810b-aa36991103da","image.png","29257033-43aa-8049-9c22-d26e518653a1"],["7688962f-c6c5-430e-b0b2-7227c870967e","image.png","29257033-43aa-80ab-9226-ec89edc21b58"],["d4353f02-9cc2-4748-b84d-cb783c32f7d9","image.png","29257033-43aa-80bf-8f74-e5dc7794555d"],["ab7b2e59-b1f5-4717-a4f1-9acb9381b550","image.png","29257033-43aa-80b2-85df-d6a65e5cdd5e"],["363a9706-a5d4-45de-9f09-a8c31c9f1629","image.png","29257033-43aa-806d-9cf3-f1bc557fc5e9"],["9dae9494-6d7f-4c37-ae8f-c9ad7688d9f4","image.png","29257033-43aa-8038-b56a-d73de408f746"],["8c3aa5e9-450e-4bcb-b4e4-39ffc551a178","image.png","29257033-43aa-80a1-8e7c-e89e4273c849"],["80c997a6-d4a5-439c-abcc-491b6c8bb38a","image.png","29257033-43aa-8001-b47e-fa39866dd9dc"],["2a8428aa-0dfd-450a-8742-cc5d1f74cbc2","image.png","29257033-43aa-8043-8b9d-f35c20683f9e"]]},{"rooms":5,"style":"모던","title":"허물어져 가던 공간을 호텔 같은 대형 숙소로","tags":["대형숙소","전체시공"],"scope":["대형 신규 숙소 (스타일링 + 시공 컨설팅)"],"cover":["643775c1-0c4c-4289-a08d-c43bcc074779","730_%E1%84%89%E1%85%B3%E1%84%90%E1%85%B2%E1%84%83%E1%85%B5%E1%84%8B%E1%85%A9_%E1%84%91%E1%85%A9%E1%84%90%E1%85%B3%E1%84%91%E1%85%A9%E1%86%AF%E1%84%85%E1%85%B5%E1%84%8B%E1%85%A9_%284%29.png","3b057033-43aa-8054-874b-d9c87525e387"],"before":[["4387c0b5-45aa-4614-b003-eb334dc9bca7","IMG_3026.jpg","3b057033-43aa-80fa-ba24-eabf98fc20c2"],["4d222b36-c927-4b64-bf41-4ae0ec4f77ff","IMG_3023.jpg","3b057033-43aa-8032-804d-e996b9f91c49"],["0df18b0a-68e2-45d7-8a2f-80c36eee4cee","IMG_3022.jpg","3b057033-43aa-8088-b5be-e7661465b526"]],"after":[["753b253b-8847-4604-b8e3-4f05ddf0394b","image.png","3b057033-43aa-802b-b444-d0ababa20883"],["effe5db0-3f4c-4c9e-935d-3e3cde5384b4","image.png","3b057033-43aa-809a-bbb9-ddf4e5e7ffc3"],["f1898aac-1483-46d7-a1d8-9a0d048a9d5c","image.png","3b057033-43aa-80f7-b3ee-f59caef6b094"],["c075660d-1443-434c-b6e3-880fc5686e09","image.png","3b057033-43aa-809b-8d11-f5c7a489a03e"],["e80a1a04-e84e-4a0b-b7f3-f6f37de0731f","image.png","3b057033-43aa-80bc-9c55-f0f651a3deeb"],["aafa0b47-9399-4907-bc72-104947f3ee48","image.png","3b057033-43aa-8047-bd07-ebe7d7dfcefa"],["d23c227e-f739-49ba-8e20-369c19012c17","image.png","3b057033-43aa-80e3-9094-f621f7b03c58"],["cfd7c0e8-0ed2-4dee-ae7e-275b0caec3d5","image.png","3b057033-43aa-808b-94c6-e48cb9e1ae34"],["cb852c89-4bd0-4730-bbf6-e5e7771beadd","image.png","3b057033-43aa-80c4-870a-c86bb5c73907"],["294fe1f9-9507-4d51-ac4b-1d7463ec45bd","image.png","3b057033-43aa-80dc-8d24-c8b7ca1458e1"]]},{"rooms":4,"style":"내추럴 빈티지","title":"최소한의 시공으로 완성한 깔끔한 우드톤 공간","tags":["우드톤","최대12인","최소시공"],"scope":["12인 신규 숙소 (스타일링 + 시공 컨설팅)"],"cover":["1495ec9e-ce8f-4973-8eac-1d4954b48a41","730_%E1%84%89%E1%85%B3%E1%84%90%E1%85%B2%E1%84%83%E1%85%B5%E1%84%8B%E1%85%A9_%E1%84%91%E1%85%A9%E1%84%90%E1%85%B3%E1%84%91%E1%85%A9%E1%86%AF%E1%84%85%E1%85%B5%E1%84%8B%E1%85%A9_%283%29.png","3b057033-43aa-8062-a5b1-cfc554aef41d"],"before":[["0fc3725a-b30a-431d-ab4a-1b24d6d0f949","IMG_2819.jpg","3b057033-43aa-80b3-8b8b-d905c1afdb88"],["42052f38-6890-4fd6-8ee6-ab94d21ffadf","IMG_2816.jpg","3b057033-43aa-80aa-a31e-e0125d04cb2d"],["1d2f12db-72a0-4e48-a286-8e1330f96074","IMG_2802_2.jpg","3b057033-43aa-802a-8a37-d451822e6bd8"]],"after":[["0d25d4fa-fd5a-4684-9625-f388b5a92f63","image.png","3b057033-43aa-8049-ad29-c784957fdc59"],["b38a1fa0-576e-44f9-84fd-83385ed27eff","image.png","3b057033-43aa-80eb-8de3-e0b81a14591f"],["62d82c49-f30e-4896-bc0d-98f4ef9fde76","image.png","3b057033-43aa-800b-b1a2-e6091b2955fa"],["4c1c868a-ed32-4360-9fe4-d89f900c83d8","image.png","3b057033-43aa-80ec-89f6-d6ec14ba911d"],["22241048-86f4-44e0-979d-05f7002568f4","image.png","3b057033-43aa-80fe-8d1f-f8d10002f360"],["196adeee-95e9-4a45-9460-c9dafbd772d3","image.png","3b057033-43aa-80c9-b15e-cc745e149acc"],["1743c52b-a8bd-4a5a-9ef6-23c65356b225","image.png","3b057033-43aa-8039-b45a-ce21d8603f5c"],["199b7237-dbb9-4f72-91a5-8474e75908f1","image.png","3b057033-43aa-80fe-9fce-f43353e78819"],["a6a4d482-a205-4415-962a-5993e24cedc7","image.png","3b057033-43aa-8028-b53d-fcb03f81d591"],["90b4d51c-1db5-4428-bb1f-d89867a45e49","image.png","3b057033-43aa-8081-a4d3-e10b25f15846"]]},{"rooms":7,"style":"내추럴 & 모던","title":"10명 이상 머무는 침실부터 다이닝룸까지","tags":["우드톤","최대12인","고급숙소"],"scope":["10인 이상 신규 숙소 (스타일링 + 시공 컨설팅)"],"cover":["f5bea5a4-e322-4180-bf0f-1e2976e79dc8","%E1%84%92%E1%85%A1%E1%84%85%E1%85%A1%E1%86%BC%E1%84%8B%E1%85%A2_%E1%84%8A%E1%85%A5%E1%86%B7%E1%84%82%E1%85%A6%E1%84%8B%E1%85%B5%E1%86%AF.png","34657033-43aa-80f5-a505-ecea93ea1bcd"],"before":[["04478a16-7139-4b88-911f-f5caf6c4898f","KakaoTalk_Photo_2025-06-11-02-57-54_005.jpeg","27f57033-43aa-807d-b897-eb3e552f07e5"],["2f9508fb-9643-4425-98ad-2a3c004805c6","KakaoTalk_Photo_2025-06-11-02-56-25_001.jpeg","27f57033-43aa-807b-8a9f-de6344ab23d8"],["7e3d6ce5-bf8f-40a1-9792-a03cf7b25db8","KakaoTalk_Photo_2025-06-11-02-56-51_002.jpeg","27f57033-43aa-803f-a135-f70ef17b4498"]],"after":[["7affced5-5984-4d4e-896a-b12b5d409412","image.png","27f57033-43aa-80b3-8c2f-cb337fc70c0e"],["bc3e5451-8402-442d-badc-855bbdca4823","image.png","27f57033-43aa-804c-8f8f-cf11c1d32991"],["c048d02a-1a14-4f00-9c8c-56470ec5c77a","image.png","27f57033-43aa-8056-8077-e81cf0a33d23"],["39b0b07c-0c67-40cf-a4ea-07646ffadcc1","image.png","27f57033-43aa-805d-bd22-e9e92ebc42f5"],["da3aedfa-a5ea-43c9-873e-7ac60843c83a","image.png","27f57033-43aa-804a-a9ca-c73d33c7c71b"],["8783546d-3e96-4bb2-9fa7-28ac8f50aeb6","image.png","27f57033-43aa-8012-a38e-ea78ff345639"],["bb8379c0-4c8a-4a68-ad03-ea89d043a86b","image.png","27f57033-43aa-8049-bee0-e4d3451919a7"],["337f40f9-2cf3-45aa-a7c1-eada95f07777","image.png","27f57033-43aa-80dd-aba7-f05f6086ebe5"],["51ad0a67-7434-4aee-b725-8c226599e4ba","image.png","27f57033-43aa-8042-8678-e0b760e453b0"],["25a67342-5493-4af0-90e6-decf2988cd51","image.png","27f57033-43aa-8064-b654-c35cfb76c9f8"]]},{"rooms":3,"style":"내추럴 & 모던","title":"블랙으로 연출한 차분한 무드","tags":["블랙인테리어","최소시공","8인"],"scope":["8인 신규 숙소 (스타일링 + 시공 컨설팅)"],"cover":["2b37c799-9794-46af-acae-830fe6682073","%E1%84%82%E1%85%A1%E1%84%80%E1%85%A1%E1%86%B7%E1%84%82%E1%85%B5%E1%86%B7_%E1%84%8A%E1%85%A5%E1%86%B7%E1%84%82%E1%85%A6%E1%84%8B%E1%85%B5%E1%86%AF.png","3b057033-43aa-800f-94b4-c6b1ba3d0ea9"],"before":[["072686c2-5850-4035-8b26-4fc1bfb903c3","image.png","3b057033-43aa-8023-b5bf-e8eb30d23702"],["c09cd0fd-fc1a-49d7-87f4-db0ee2266564","image.png","3b057033-43aa-8030-b26b-f389f907915c"],["298c71b3-f78c-4dc0-8648-4cd1ce6080a8","image.png","3b057033-43aa-80ce-a2f6-d3e39c02c928"]],"after":[["5e03580b-517f-4b9c-8c3a-2f478b8c4ea5","image.png","3b057033-43aa-808d-86da-d935cf6282a6"],["bf888222-2018-4880-9e26-22f244b7b766","image.png","3b057033-43aa-8053-b8c4-ce7366c3723a"],["9ee0ec18-0e0d-45ee-be17-4b73c4e11998","image.png","3b057033-43aa-800c-9418-c93abafb1b17"],["b4dd15f2-f395-4393-9602-77b3ecb53864","image.png","3b057033-43aa-805c-974b-fb63f3568373"],["7a615e18-ac09-41cb-9b97-1c1707ced130","image.png","3b057033-43aa-80fb-a63f-fbc90910fc5b"],["185cbe44-424c-47b2-8f4c-64eb866df729","image.png","3b057033-43aa-80f9-a6ce-fe56a01889d0"],["bdc21624-0316-4b68-8d4c-63b8455d1a5e","image.png","3b057033-43aa-8081-8a93-c5743564ec6d"],["1944f229-ea08-455b-a2b9-0d018d309684","image.png","3b057033-43aa-8071-8e27-cad4e4a3c59d"],["5b97c9b2-0b94-4d82-a66e-c92fc2a04c71","image.png","3b057033-43aa-800e-8470-f48c6c886ebe"],["1ce5008e-a523-4fe4-9650-edd68e06284d","image.png","3b057033-43aa-800d-8b46-ea223443cc95"]]},{"rooms":3,"style":"모던","title":"비어 있던 공간을 모던한 우드톤 프리미엄 숙소로","tags":["대형숙소","프리미엄","10인"],"scope":["10인 신규 숙소 (스타일링 + 시공 컨설팅)"],"cover":["36260232-35d1-4725-8f5a-3aafad2675e1","20.png","3b057033-43aa-805f-bfe0-dbbd3e8cd7cc"],"before":[["ba8e2037-89bc-49df-90e0-5023dc3f82ae","IMG_3393.jpg","3b057033-43aa-80bd-9c03-d27e01b0da55"],["e70e5a46-8f35-451d-9032-2ba1e940062e","IMG_3399.jpg","3b057033-43aa-803e-9b13-ec4b141a3ed9"],["0bf543ba-4f00-4548-b1ab-63b486d7c880","IMG_3398.jpg","3b057033-43aa-803e-8bf1-ce8495ef5dba"]],"after":[["221f7b4f-0b04-472d-8796-0b3b7b50704e","image.png","3b057033-43aa-805b-a2d0-fa097036b5a7"],["da2545a8-5357-4248-bd90-b08abdced0f7","image.png","3b057033-43aa-80a5-acd8-d68c58d185be"],["cec668e4-077e-4b71-8ec1-d8b49530795d","image.png","3b057033-43aa-801e-9318-f5a1b4d1ca7d"],["5309509c-fabc-4309-be05-2712d1b991b5","image.png","3b057033-43aa-8023-ba78-d0e5586bb7cb"],["0fe2fb9a-a750-4d07-b181-8956ded24ec0","image.png","3b057033-43aa-8090-876d-cab1ffb8d648"],["cb250144-1c0a-4004-b269-dad9ad8e2448","image.png","3b057033-43aa-804a-b7b2-fba679e8cf44"],["26f34460-3476-4ec4-a3ed-11f6cc997b11","image.png","3b057033-43aa-80c8-acb8-ce2e42b3f4f8"],["3d58528e-bffc-4693-8684-069aed25e144","image.png","3b057033-43aa-806d-898a-d0edd1fe3a3c"],["c627f562-2976-428e-8fdf-ff1b96e368cf","image.png","3b057033-43aa-80df-879a-cc5b74ea5935"],["4b3b8cff-a50e-4e28-bb16-f5adb842c2ca","image.png","3b057033-43aa-80e4-993c-ee462c36b89d"]]},{"rooms":2,"style":"내추럴 & 모던","title":"원룸을 아늑하고 프라이빗한 투룸 하우스로","tags":["투룸","도면설계","4인"],"scope":["원룸 → 투룸 설계 및 스타일링"],"cover":["50811f07-5a6a-48ae-837a-de5b176cb289","730_%E1%84%89%E1%85%B3%E1%84%90%E1%85%B2%E1%84%83%E1%85%B5%E1%84%8B%E1%85%A9_%E1%84%91%E1%85%A9%E1%84%90%E1%85%B3%E1%84%91%E1%85%A9%E1%86%AF%E1%84%85%E1%85%B5%E1%84%8B%E1%85%A9_%285%29.png","42557033-43aa-8053-8513-f6f9c87446fb"],"before":[],"after":[["fa74f195-dd0e-455c-9bf3-90bb2907da37","97aef0be-c964-4c46-a2d4-8027c4a50b8d.jpeg","42557033-43aa-80f7-99f3-e5823d2c7436"],["204894fb-e06b-4548-92fe-09a467d21d56","9bc67e37-b152-4b0b-93ba-4eb81de16ef1.avif","42557033-43aa-80fb-979a-fe524e8ae49c"],["26460d65-3c77-4619-adae-1932a68ca434","e38fbb9e-8e87-4071-83ed-f53eec008ef6.avif","42557033-43aa-80c2-a2e6-e6e307e1567f"],["dc90b9b9-8fc9-46b2-b736-8b7b51d3c7c5","0f69e948-1e01-45df-a0a7-d4519884b410.avif","42557033-43aa-8043-8038-dfb80f3ea5bd"],["e9239c8f-d240-4236-950f-c8b6328fa89f","76f2fc8a-524a-407b-aa57-187991963b2e.avif","42557033-43aa-80e9-a284-c45c86c28a02"],["dabd4408-e337-4cfc-baa4-1b80a600e7ce","9fc8bdc1-fe46-4a09-9364-bd50e74328f8.avif","42557033-43aa-8018-942e-cc7b06d3f0e0"],["fa23d8ee-580b-4d52-b343-3cd90d7117ab","c6826031-9f50-45c7-8189-9645bbdec9ee.avif","42557033-43aa-8069-aa59-f6100765c961"]]},{"rooms":2,"style":"모던 & 빈티지","title":"빈티지와 독특한 마감으로 만든 유니크한 공간","tags":["투룸","제작가구","컨셉스타일링"],"scope":["투룸 6인 신규 숙소 (스타일링 + 시공 컨설팅 + 가구 제작)"],"cover":["588f1ddb-fd8d-489c-854f-213711a10483","%E1%84%8C%E1%85%A6%E1%84%86%E1%85%A9%E1%86%A8_%E1%84%8B%E1%85%A5%E1%86%B9%E1%84%82%E1%85%B3%E1%86%AB_%E1%84%83%E1%85%B5%E1%84%8C%E1%85%A1%E1%84%8B%E1%85%B5%E1%86%AB_%284%29.png","2d257033-43aa-8041-a14d-ce365ba46759"],"before":[["306cc0c4-3b10-4b95-a989-3ff8398f15ec","image.png","2d257033-43aa-80bf-aa44-dd6c6b8f7bad"],["a9e2976d-3b1e-4879-98c9-989ff9ab195d","image.png","2d257033-43aa-80ff-9902-cb07aafe4839"]],"after":[["9717aea7-fe38-4312-b8cb-b8bf1cb7669e","2ad1e5a3-3156-4da3-aa2b-b4686d61693e.jpeg","2d257033-43aa-8011-9bcd-dde06a9ddee7"],["64a05ad3-0c09-4981-a12b-1025ae1c88b5","40790226-fde3-42bc-8fcd-acb035a37266.avif","2d257033-43aa-807f-9da1-e8bebcfed4bc"],["d7e8fea1-56de-47f6-8fa4-5cf876f6b1c9","85804360-9a09-4be6-8f3e-f4d638e9f30d.jpeg","2d257033-43aa-808b-988d-edb14a872b79"],["733ca6d2-f203-4087-89f7-a7cee3daa742","2b998369-def1-4aee-88ef-d5b400c8e0bf.jpeg","2d257033-43aa-8091-ac48-d7b341fdd7fb"],["429518dc-7711-4a22-bc81-21094cd1882b","154eebf1-d3a9-4219-9803-de1ba0414257.jpeg","2d257033-43aa-8042-a80e-f14f3f5b5dce"],["2a11a81c-33d7-4167-8506-155084e750ef","d08c71e7-1e3d-4cd1-8608-851e29047892.jpeg","2d257033-43aa-806e-9a9b-deb7d5fb42c0"],["e7cbdaa5-14d8-49df-b7aa-11de35284a04","090973e2-d46d-4a65-9b8a-93b17cd6657d.avif","2d257033-43aa-8030-a738-cefdefc1f87a"],["6c76bcd3-e23f-486d-ac1c-b1d361108568","0f3bb2a4-f5fc-4f29-80c8-81a7be6d70ca.jpeg","2d257033-43aa-80d1-883b-f1289922a04f"],["651ac164-7f2c-44de-be56-f9ccc649df95","ed4f3cb0-fabb-4dd3-a562-942d96206fbc.jpeg","2d257033-43aa-80ac-a556-eaa791492c70"],["3dbf9796-5569-4aab-aefb-0b23d80100c5","3fe9088f-df41-4e5d-8ac4-c7ce73b417df.jpeg","2d257033-43aa-8045-a14d-d9092ffa5080"]]},{"rooms":2,"style":"내추럴 & 모던","title":"작은 투룸을 일본 호텔 분위기의 숙소로","tags":["투룸","미니호텔","제작가구"],"scope":["투룸 5인 신규 숙소 (스타일링 + 시공 컨설팅 + 가구 제작)"],"cover":["99a2daeb-71f2-4b24-a32e-b41bb23b3c6a","%E1%84%8C%E1%85%A6%E1%84%86%E1%85%A9%E1%86%A8_%E1%84%8B%E1%85%A5%E1%86%B9%E1%84%82%E1%85%B3%E1%86%AB_%E1%84%83%E1%85%B5%E1%84%8C%E1%85%A1%E1%84%8B%E1%85%B5%E1%86%AB_%283%29.png","2d257033-43aa-8017-9a00-e019ff785473"],"before":[["e40ab2ca-27d9-4a86-9755-5bff348a4fd7","image.png","2d257033-43aa-8099-96a6-cf9133199897"],["48cb72c2-6ae7-4183-9e97-1b245174dcb5","image.png","2d257033-43aa-8058-8eac-da0d81328ebd"]],"after":[["a1404252-4a7e-4f86-8a3f-3c83f2e31698","cc92ee39-f3db-4ccd-8432-99312ffa9d64.avif","2d257033-43aa-80cf-9eae-d0bc38563d9d"],["d3d78e57-5f26-4408-ba2f-2a7fd92fbffb","cd34dcb5-eb36-439f-bcf4-b0c956e504f6.avif","2d257033-43aa-802f-a3b8-d45de4d7fa7b"],["72283751-88e4-4c9a-b6fa-6261fbc9e444","3fbbcd37-c434-4f9b-bc76-13e05bf07f63.avif","2d257033-43aa-80b7-b736-f2d8e4ed78d1"],["e3cd5b46-c8b7-44a2-8dd2-ab42850c50b3","c1b0b67c-ac52-474a-b042-e60dbbe3a223.avif","2d257033-43aa-8090-afb3-de2a97a4353b"],["8c6751b3-003e-407f-9c6c-0928db2abeff","045ec17d-6fa5-4edf-bbbb-2664a97197e9.avif","2d257033-43aa-80b8-add7-d8f485c40180"],["afe57796-7ebd-480b-8cd7-c41b627570e7","234cc167-81fa-4e37-aa13-eb691b10c7b6.avif","2d257033-43aa-803a-8772-ce82c451c5a4"],["6bb7cf72-2439-4dca-8b75-990036468e90","c4d2dc0e-27f3-4448-904e-84d2379bbd7d.avif","2d257033-43aa-80d4-a913-df1a1b2a9297"],["3e80b7be-9287-4f8e-8e63-32597e2c3d0c","dc7abd3b-25fd-49f3-ad39-c7ecd29f87c2.avif","2d257033-43aa-801f-b3de-dc454df4edbf"],["1788735c-86ef-44c8-94c4-cee7a7398d9a","528d0691-213a-4af9-a79f-7b1b1ed83cf0.avif","2d257033-43aa-8063-af57-cfd092a1edd6"],["5f1fee97-3fe9-4314-b197-b4b82c8d622d","a7d66e39-d1bb-49cc-b8f0-5b28a0243fa1.avif","2d257033-43aa-80f2-9cd9-cf4cf22b5853"]]},{"rooms":3,"style":"앤틱 & 레트로","title":"레트로한 마감과 과감한 컬러로 만든 구옥 숙소","tags":["구옥","레트로무드","목재"],"scope":["구옥 신규 숙소 (스타일링 + 시공 컨설팅)"],"cover":["ee114fb2-eb0c-41d1-be64-d9c859c60193","%E1%84%8C%E1%85%A6%E1%84%86%E1%85%A9%E1%86%A8_%E1%84%8B%E1%85%A5%E1%86%B9%E1%84%82%E1%85%B3%E1%86%AB_%E1%84%83%E1%85%B5%E1%84%8C%E1%85%A1%E1%84%8B%E1%85%B5%E1%86%AB_%283%29.png","27f57033-43aa-80d7-a4c2-f8f67761bceb"],"before":[["24a87538-48e9-448d-b5ac-eeab2602cf2e","IMG_7611CD4492C8-1.jpeg","27f57033-43aa-80f0-b9bb-c210bb8eb9a9"],["343425dc-476b-4015-8324-7391d732b236","IMG_5058.jpg","27f57033-43aa-80c0-892d-e480a812582f"],["2569a6af-e94f-471c-954f-74de909c8ecd","IMG_5057.jpg","27f57033-43aa-805e-961f-d97c971f0fec"]],"after":[["2fee3c54-47ab-48c2-b2fc-a6bc90717f8c","image.png","27f57033-43aa-807e-a007-df9cb76e1489"],["18bb488d-e4a9-4425-9a70-5f1e419720ae","image.png","27f57033-43aa-807a-be2a-c71b571d2383"],["285389c8-e272-4774-aa26-f73ecb69f9a3","image.png","27f57033-43aa-801c-8373-f0b1ce51928d"],["0716ab1b-5990-4728-b9c7-76eb12d00066","image.png","27f57033-43aa-80e4-a88c-f913ef7c3f18"],["fb5778f6-9147-4e80-8cee-b947cc5c1673","image.png","27f57033-43aa-806f-8a76-e9ec8ec5a9ab"],["76c53147-4cae-42ff-8fd4-541fec9f8370","image.png","27f57033-43aa-807a-950a-d24fbab177c7"],["edc8a854-3d12-4143-83ba-25db35a72745","image.png","27f57033-43aa-8004-82df-db969b5bee0c"],["88ff6902-08a3-49db-8edc-3461a24a6a86","image.png","27f57033-43aa-8075-b336-f7871beb1a96"],["b304cf24-80a8-4169-88c1-a4382618aba9","image.png","27f57033-43aa-80fd-b26a-e801948265fb"],["86992ffc-b3c4-48c9-b579-c4773b18d368","image.png","27f57033-43aa-80ac-ac8b-f05b03245e24"]]},{"rooms":3,"style":"모던 & 빈티지","title":"그린과 레드의 빈티지한 조합","tags":["대학가","8인이상","빈티지"],"scope":["신규 숙소 (스타일링 + 시공 컨설팅)"],"cover":["3379c1b8-2075-40e7-92ba-4227e898b843","7.png","3b057033-43aa-80f8-9d29-e63d32b7dc61"],"before":[],"after":[["51592e47-b505-4e70-ab29-ef94033b5ccd","image.png","29257033-43aa-805c-b68c-e923d99c876d"],["2d54c10f-8619-410b-b498-76843cf2cec4","image.png","29257033-43aa-80ca-9e80-f532a41405e4"],["98fac363-1a61-464b-96e7-f47e19bc5f94","image.png","29257033-43aa-800d-b148-ed11cfa448f8"],["1e38a427-17b8-4553-9fda-951338a0535e","image.png","29257033-43aa-8048-a91f-da07ff04598b"],["49bfe540-fcb9-4183-994f-af0f39bbe19a","image.png","29257033-43aa-800e-84ad-d5bd1526c586"],["a0ba4d04-7d12-4336-8a62-6a3711756589","image.png","29257033-43aa-80a7-b859-e0da64bbba4b"],["02bf69e1-52b6-4115-beb6-42d5ade20486","image.png","29257033-43aa-80ae-8cda-ed84239f3def"],["a8aa02e4-2ec9-4178-968e-f835ed5873ad","image.png","29257033-43aa-8008-9a91-d67dfc5eb00d"],["674e021a-3ed7-4a3b-9c80-957e160a0e2d","image.png","29257033-43aa-80e8-852a-eb8ecc2cd550"],["da7fc553-6628-44f8-ab87-909f7328a809","image.png","29257033-43aa-8050-9209-dd36d9d35c8a"]]},{"rooms":3,"style":"앤틱 & 모던","title":"기존 월넛 마감에 블랙을 더해 고급스럽게","tags":["월넛","8인이상","모던"],"scope":["10인 신규 숙소 (스타일링 + 시공 컨설팅)"],"cover":["799c9830-ab84-40ea-a88c-186125698e4f","18.png","27f57033-43aa-8003-8497-d1e7bd1e8310"],"before":[["b24d650e-6a34-4221-bab5-8327f9db4126","image.png","3b057033-43aa-800d-8c6f-d4fab9001b3a"],["d79eedb8-cf84-43fc-ac00-03d30af13e2e","image.png","3b057033-43aa-80ba-8429-e60983d64538"],["94b4c477-b6fe-46f0-9fb9-d266d88fa580","image.png","3b057033-43aa-80b2-ab8f-ed1315f86c73"]],"after":[["e4c0b410-c429-4c8b-bc95-1342cbfb3870","image.png","3b057033-43aa-80cc-be9a-e335c68505e9"],["221556de-987b-4574-9788-e7d218edaf53","image.png","3b057033-43aa-80dc-b037-fd550b2f8d73"],["ee4fab0c-d8c3-42cc-9944-8dc623cd2f5c","image.png","3b057033-43aa-80ac-a18d-fd7e7afde255"],["eea664d0-c26a-4b48-aa42-459476f7ca03","image.png","3b057033-43aa-8029-82db-ede297091d92"],["a73c57d0-de92-428b-8503-591ecff66fc2","image.png","3b057033-43aa-8086-a282-ca91d45735d5"],["5627a678-91f4-432c-bd42-693d3300335a","image.png","3b057033-43aa-8001-8036-dee771f0b9fc"],["0036dbb8-bfad-4bac-8ac6-6984b69716b6","image.png","3b057033-43aa-8048-b005-ec30d7b38890"],["726114c3-1569-4abb-9b12-0d89a1f8d7be","image.png","3b057033-43aa-8032-aa99-f2eb49ebfc10"],["60ae1c03-c610-4021-b67f-6a39b2c1afdd","image.png","3b057033-43aa-808b-8bcb-eafc9a512410"],["24854226-3843-4ed4-9385-7d85931a6721","image.png","3b057033-43aa-8007-882c-ec434967a08a"]]},{"rooms":3,"style":"모던 & 빈티지","title":"패턴 벽지로 완성한 빈티지 무드","tags":["빈티지","그린톤","스트라이프"],"scope":["신규 숙소 (스타일링 + 시공 컨설팅)"],"cover":["43b21633-282a-4ff2-92c0-ef797d6ef414","730_%E1%84%89%E1%85%B3%E1%84%90%E1%85%B2%E1%84%83%E1%85%B5%E1%84%8B%E1%85%A9_%E1%84%91%E1%85%A9%E1%84%90%E1%85%B3%E1%84%91%E1%85%A9%E1%86%AF%E1%84%85%E1%85%B5%E1%84%8B%E1%85%A9_%281%29.png","27f57033-43aa-802a-b68e-fcc23e706943"],"before":[],"after":[["56e9fa65-a277-40c3-90c9-16a36aa41725","KakaoTalk_Photo_2025-04-08-19-09-48_024.jpeg","27f57033-43aa-8068-b6d5-e01b2f1dfb98"],["5d019165-4d3b-4e3b-b718-bc5bab7d5fc6","0b4229c6-8404-4f39-bb2b-d894e30b503c.jpeg","27f57033-43aa-80e2-91de-d9d97a39a078"],["4ceb1295-83cd-4638-a214-8ccd394a0061","ce56352e-fd98-46af-ad33-8e9f85f8a761.avif","27f57033-43aa-8090-9a7d-f323cfc48493"],["462ad381-85ba-4471-9d3a-21108df6f32f","cdb409d5-42e7-4c0f-82df-9af947d6a8b1_%281%29.avif","27f57033-43aa-80df-9ace-eecf858b1768"],["de62fb9b-97be-4360-9359-13bb0e362a44","40d27945-a8e6-4c41-b85c-af433d47b699.avif","2d257033-43aa-80aa-af0a-c623b2963618"],["f05450da-8193-4b5e-b6c8-99471b2b9c4e","66c7be70-97f0-4645-878e-fb3c9664e230.avif","27f57033-43aa-80dc-8e0e-cbf00cf55968"],["3dad358e-9111-4c82-9e35-de17b4a2bd83","97b15be6-def1-4f4f-8b65-5e11b60119c6.avif","27f57033-43aa-803f-915a-dc05150031d7"],["20f7a763-83f5-433c-a119-4b24c867f9e9","cf70cc53-e6bb-4272-9b3b-aa71c303298a.avif","2d257033-43aa-809b-92c5-d8b07bc4d12e"],["7e435d29-d5a5-4469-80d5-78e993eae628","ad55e1f6-6f49-4c84-9956-3283ae4c85f2.avif","2d257033-43aa-80d2-9479-c42d25e41836"],["41851bb7-0ca4-4a9e-9b69-d95230d2d81e","d1269c1b-458a-4a68-968f-2c31489514fb.avif","2d257033-43aa-8034-8853-c5988c9511fd"]]}];
+  const img = (t, w) => `https://oopy.lazyrockets.com/api/v2/notion/image?src=attachment%3A${t[0]}%3A${t[1]}&blockId=${t[2]}&width=${w}`;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const $ = id => document.getElementById(id);
+  const roomsLabel = n => `${n} Rooms`;
+
+  const maxR = Math.max(...DATA.map(p => p.rooms)), totalPhotos = DATA.reduce((a, p) => a + p.after.length, 0);
+  $('stats').innerHTML = `<li><b>${DATA.length}곳</b><span>오프라인 진행 숙소</span></li><li><b>2~${maxR}룸</b><span>투룸부터 대형 숙소까지</span></li><li><b>최대 12인</b><span>단체 수용 숙소 다수</span></li>`;
+
+  const F = [['all', '전체'], ['2', '투룸'], ['3', '쓰리룸'], ['4', '포룸 이상']];
+  let cur = 'all';
+  $('filters').innerHTML = F.map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${k === cur}">${l} <small>${k === 'all' ? DATA.length : DATA.filter(p => k === '4' ? p.rooms >= 4 : p.rooms === +k).length}</small></button>`).join('');
+  function draw() {
+    $('grid').innerHTML = DATA.map((p, i) => ({ p, i })).filter(({ p }) => cur === 'all' || (cur === '4' ? p.rooms >= 4 : p.rooms === +cur)).map(({ p, i }) => `
+      <button class="card" type="button" data-i="${i}" aria-label="${esc(p.title)} 자세히 보기">
+        <div class="ph"><img src="${img(p.cover, 800)}" alt="${esc(p.title)}" loading="lazy" decoding="async"><span class="rm">${roomsLabel(p.rooms)}</span></div>
+        <div class="bd"><div class="meta">${esc(p.style)}</div><h2>${esc(p.title)}</h2><div class="tags">${p.tags.map(t => '#' + esc(t)).join(' ')}</div></div>
+      </button>`).join('');
+  }
+  $('filters').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cur = b.dataset.f; $('filters').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); });
+  draw();
+
+  // 상세
+  const dlg = $('dlg'); let open = -1, lbList = [], lbI = 0;
+  function show(i) {
+    open = i; const p = DATA[i];
+    $('dv').innerHTML = `
+      <div class="dtop"><button class="x" type="button" data-close aria-label="닫기">×</button><b>${roomsLabel(p.rooms)} · ${esc(p.style)}</b>
+        <div class="nav"><button type="button" data-go="-1">‹ 이전</button><button type="button" data-go="1">다음 ›</button></div></div>
+      <div class="dhead"><div><span class="eyebrow">${roomsLabel(p.rooms)} · ${esc(p.style)}</span><h2 id="dTitle">${esc(p.title)}</h2><div class="tags">${p.tags.map(t => '#' + esc(t)).join(' ')}</div></div>
+        <div class="scope"><b>작업 범위</b><ul>${p.scope.map(s => `<li>${esc(s)}</li>`).join('')}<li>마감 선정부터 가구·소품 세팅까지 오프라인 진행</li></ul></div></div>
+      ${p.before.length ? `<section class="sec before"><h3><span>BEFORE</span>공사 전</h3><div class="bef">${p.before.map((t, k) => `<button type="button" data-lb="b${k}"><img src="${img(t, 600)}" alt="공사 전 ${k + 1}" loading="lazy"></button>`).join('')}</div></section>` : ''}
+      <section class="sec"><h3><span>AFTER</span>완성</h3><div class="gal">${p.after.map((t, k) => `<button type="button" data-lb="a${k}"><img src="${img(t, 900)}" alt="완성 사진 ${k + 1}" loading="lazy"></button>`).join('')}</div></section>
+      <section class="cta" style="margin-bottom:0"><div><h2>이런 숙소, 같이 만들어 볼까요?</h2><p>매물 단계부터 오픈까지 에이치런이 함께해요.</p></div><div class="btns"><a class="btn dark" href="consult.html">컨설팅 신청</a></div></section>`;
+    lbList = [...p.before.map(t => img(t, 1600)), ...p.after.map(t => img(t, 1600))];
+    if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; document.body.classList.add('lock');
+    try { history.replaceState(null, '', '#p' + (i + 1)); } catch (e) {}
+  }
+  function close() { dlg.close(); }
+  dlg.addEventListener('close', () => { document.body.classList.remove('lock'); open = -1; try { history.replaceState(null, '', location.pathname); } catch (e) {} });
+  $('grid').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) show(+c.dataset.i); });
+  $('dv').addEventListener('click', e => {
+    if (e.target.closest('[data-close]')) return close();
+    const g = e.target.closest('[data-go]'); if (g) return show((open + +g.dataset.go + DATA.length) % DATA.length);
+    const l = e.target.closest('[data-lb]'); if (l) { const k = l.dataset.lb; lbOpen(k[0] === 'b' ? +k.slice(1) : DATA[open].before.length + +k.slice(1)); }
+  });
+  // 라이트박스
+  const lb = $('lb');
+  function lbOpen(i) { lbI = (i + lbList.length) % lbList.length; $('lbImg').src = lbList[lbI]; $('lbCnt').textContent = `${lbI + 1} / ${lbList.length}`; lb.hidden = false; dlg.appendChild(lb); }
+  lb.addEventListener('click', e => { if (e.target.closest('.c') || e.target === lb) lb.hidden = true; else if (e.target.closest('.p')) lbOpen(lbI - 1); else if (e.target.closest('.n')) lbOpen(lbI + 1); });
+  document.addEventListener('keydown', e => {
+    if (!lb.hidden) { if (e.key === 'Escape') { e.preventDefault(); lb.hidden = true; } else if (e.key === 'ArrowLeft') lbOpen(lbI - 1); else if (e.key === 'ArrowRight') lbOpen(lbI + 1); return; }
+    if (dlg.open && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) show((open + (e.key === 'ArrowLeft' ? -1 : 1) + DATA.length) % DATA.length);
+  });
+  const m = location.hash.match(/^#p(\d+)$/); if (m && DATA[+m[1] - 1]) show(+m[1] - 1);
+}
+</script>
+</body>
+</html>
