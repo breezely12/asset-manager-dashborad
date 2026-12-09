@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>호스트 물품 구매리스트 | 에이치런</title>
+<meta name="description" content="에어비앤비 숙소 오픈 전 빠짐없이 챙겨야 할 욕실·주방·청소·게스트 제공 물품 구매리스트. 필수·선택 구분과 구매 체크 기능.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="에이치런">
+<meta property="og:title" content="에이치런 호스트 물품 구매리스트">
+<meta property="og:description" content="숙소 오픈 전 욕실·주방·청소 물품, 빠짐없이 체크하세요.">
+<meta property="og:url" content="https://hrun.kr/buylist.html">
+<meta name="theme-color" content="#f6f2ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f2925'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' font-size='30' fill='%23f6f2ec' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#f6f2ec;--paper:#fffdf9;--cat:#efe6dc;--ink:#2f2925;--muted:#7a6c5f;--line:#e4dbd0;--acc:#a8876a;--acc2:#7d6249;--pt:#c2683f;--red:#c2402b;--blue:#3c6ea8;--ok:#2f5a32}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Pretendard","Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:keep-all}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.in{max-width:1080px;margin:0 auto;padding:0 max(20px,4vw)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font-weight:700;font-size:15px;font-family:inherit;text-decoration:none;border:1.5px solid var(--ink);cursor:pointer;background:transparent;color:var(--ink)}
+.btn.dark{background:var(--ink);color:#fff}
+.top{position:sticky;top:0;z-index:10;background:rgba(246,242,236,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:16px;height:64px;max-width:1180px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none}
+.logo i{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--ink);color:var(--bg);font-style:normal;font-size:17px}
+.top nav{margin-left:auto;display:flex;gap:4px}
+.top nav a{text-decoration:none;font-size:15px;padding:8px 12px;border-radius:8px;color:var(--muted)}
+.top nav a:hover{background:var(--cat);color:var(--ink)}
+@media(max-width:560px){.top nav a:not(:last-child){display:none}}
+
+.hero{padding:clamp(36px,5vw,60px) 0 clamp(16px,2.5vw,24px)}
+.eyebrow{display:inline-block;font-size:14px;font-weight:700;color:var(--acc2);background:var(--cat);padding:6px 12px;border-radius:99px}
+.hero h1{font-size:clamp(30px,4.4vw,46px);line-height:1.15;letter-spacing:-.03em;margin:10px 0 12px}
+.hero p{color:var(--muted);margin:0;max-width:40em;font-size:17px}
+.ad{margin:16px 0 0;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--muted)}
+.ad b{color:var(--ink)}
+
+.bar{position:sticky;top:64px;z-index:5;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:8px}
+.bar .in{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.prog{flex:1 1 260px;display:flex;align-items:center;gap:12px}
+.prog .tr{flex:1;height:10px;border-radius:99px;background:var(--cat);overflow:hidden}
+.prog .tr i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.prog b{font-size:15px;white-space:nowrap}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs a{text-decoration:none;font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px;background:var(--paper);border:1px solid var(--line);color:var(--muted)}
+.tabs a:hover{color:var(--ink);border-color:var(--acc)}
+.opts{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
+.opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+
+.cat{margin:28px 0 8px;scroll-margin-top:140px}
+.cat>header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.cat h2{font-size:clamp(22px,2.6vw,28px);margin:0;letter-spacing:-.02em}
+.cat .cnt{font-size:14px;color:var(--muted)}
+.tip{background:#fbf1e6;border-radius:12px;padding:12px 14px;font-size:14.5px;color:#8a4a1c;margin:0 0 12px}
+.grp{font-size:14.5px;font-weight:800;margin:16px 0 8px;display:flex;align-items:center;gap:8px}
+.grp::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--red)}
+.grp.opt::before{background:var(--blue)}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:720px){.list{grid-template-columns:minmax(0,1fr)}}
+.it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.it.done{background:#f1f5ef;border-color:#cfe0c9}
+.it.done .nm{color:var(--muted);text-decoration:line-through}
+.it input{width:22px;height:22px;accent-color:var(--ok);margin:0;cursor:pointer}
+.nm{font-size:15px;line-height:1.45}
+.it a{white-space:nowrap;text-decoration:none;font-size:13.5px;font-weight:700;padding:7px 11px;border-radius:8px;background:var(--ink);color:#fff}
+.it a:hover{background:var(--pt)}
+body.hideDone .it.done{display:none}
+
+.cta{margin:clamp(32px,5vw,56px) 0 80px;background:var(--cat);border-radius:18px;padding:clamp(22px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:center}
+.cta h2{margin:0 0 4px;font-size:clamp(20px,2.4vw,24px)}
+.cta p{margin:0;color:var(--muted)}
+.cta .btns{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:760px){.cta{grid-template-columns:minmax(0,1fr)}}
+@media print{.top,.bar,.cta,footer,.it a{display:none!important}.it{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="./"><i>H</i>에이치런</a>
+  <nav aria-label="메뉴"><a href="portfolio.html">포트폴리오</a><a href="quote.html">매트리스·침구 견적</a><a href="consult.html">컨설팅 신청</a></nav>
+</div></header>
+
+<section class="hero"><div class="in">
+  <span class="eyebrow">호스트 물품 구매리스트 · 2026.04</span>
+  <h1>숙소 오픈 전,<br>빠짐없이 챙길 물품</h1>
+  <p>운영하면서 실제로 쓰는 제품들로 욕실·주방·청소·게스트 제공용을 정리했어요. 빨간 점은 꼭 필요한 것, 파란 점은 있으면 좋은 것이에요. 산 물건은 체크해 두면 이 기기에 저장돼요.</p>
+  <p class="ad"><b>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b> 구매하시는 가격은 똑같아요.</p>
+</div></section>
+
+<div class="bar"><div class="in">
+  <div class="prog" aria-live="polite"><div class="tr"><i id="pBar"></i></div><b id="pTxt">0 / 0</b></div>
+  <nav class="tabs" id="tabs" aria-label="분류 바로가기"></nav>
+  <div class="opts"><label><input type="checkbox" id="hide"> 산 것 숨기기</label><button class="btn" type="button" id="reset" style="min-height:34px;padding:0 10px;font-size:13px">체크 초기화</button></div>
+</div></div>
+
+<main class="in" id="main"></main>
+
+<div class="in"><section class="cta">
+  <div><h2>침구·매트리스는 따로 견적 받으세요</h2><p>숙소 규모에 맞춰 매트리스·파운데이션·침구 세트를 한 번에 계산해 드려요.</p></div>
+  <div class="btns"><a class="btn dark" href="quote.html">매트리스·침구 견적</a><a class="btn" href="consult.html">컨설팅 신청</a></div>
+</section></div>
+
+<footer style="border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--muted)"><div class="in" style="max-width:1180px">
+  <p style="margin:0 0 4px"><b style="color:var(--ink)">주식회사 에이치런 (H RUN)</b> · 대표 안진영 · 사업자등록번호 472-88-03194</p>
+  <p style="margin:0">충청북도 청주시 청원구 오동로 132 (오동동) · <a href="mailto:ria@hrun.kr">ria@hrun.kr</a> · 카카오톡 채널 <a href="http://pf.kakao.com/_xcbxmNn/chat" target="_blank" rel="noopener">에이치런</a></p>
+</div></footer>
+
+<script>
+{
+  const C = [
+    { id: 'bath', name: '욕실', groups: [
+      ['필수', [['나드 리프레쉬 퍼퓸드 샴푸 화이트머스크향, 1L, 5개','eynBKl'],['나드 트리트먼트 시그니처, 1L, 5개','eySZ5B'],['나드 바디워시 라벤더머스크, 1L, 3개','eynPfw'],['나드 포밍 핸드워시 라벤더머스크, 500ml, 4개','eynWwR'],['쿠팡베이직 네추럴 3겹 천연펄프 롤화장지 30m','eyobuZ'],['부케가르니 화장실 퍼퓸 탈취제 클린솝 본품, 8ml, 4개','dK7EjE'],['코멧 원터치 이중커버 슬림 라운드 휴지통','dK9fTe'],['월드크린 손잡이 비닐 봉투 검정, 10L, 100개','dPQJPp'],['고씨네 스마트 4in1 벽걸이형 변기솔 청소솔 세트, 화이트','dPQaQF'],['월드크린 슬림 압축 뚫어뻥','dPQdNq']]],
+      ['선택', [['나드 딥클리어 클렌징폼, 500ml, 4개','eynQUk'],['나드 아하 파하 딥 클렌징 오일, 500ml, 4개','eynVi0'],['나드 부케가르니 구취케어 펌핑 치약, 370g, 2개','eyn0H9']]]] },
+    { id: 'kitchen', name: '주방', tip: '프라이팬·냄비 같은 주방용품은 소모품으로 보고 가성비 제품으로 사요. 원하면 내구성 좋은 고가 제품으로 바꿔도 괜찮아요.', groups: [
+      ['필수', [['쿡앤쿡 인덕션 슈프림 스테인리스 3중바닥 코팅 프라이팬 세트 2개','dPRES2'],['발룬피니 인덕션 베를린 IH 3중 바닥 냄비세트 3개','dPRAHa'],['빌리빈 스테인리스 조리도구 8종 세트','dPQXBQ'],['올비아 걸이형 인덱스 도마 3종 + 거치대 세트','dPRhsd'],['코멧 사각 투명 디스펜서 500ml, 화이트','dK9qjq'],['트리오 베이킹소다를 담은 주방세제, 2.1L, 2개','eyowGu'],['코멧 싱크대 배수구 거름망','dPQ1SC'],['생활공작소 일회용 수세미','dPRjOR'],['코멧 빨아쓰는 데일리 행주, 34x34cm, 100개','dPQ2LM'],['생활공식 초강력 냉장고 탈취제 본품, 300g, 6개','dPQ4bQ'],['라이프란스 베이직 투톤 무광 도자기 머그컵 360ml','dPRb2t'],['루미낙 쏘 와인잔, 350ml, 2개','dPQ79w'],['라온누리 심플라인 수저세트','dPRPR2'],['라온누리 올스텐 심플라인 디너포크, 6개','dPRPva'],['코멧 홈 심플 4인조 도자기 식기 세트 24p','ey0lAL'],['BLUNIZ 실리콘 냄비 받침, 노르딕 컬러 3종','ey0pjp'],['리파인드바이미앤주 실리콘 냄비 손잡이, 연갈색, 2개','ey0GpN']]],
+      ['선택', [['금깨비 와인 따개 스크류 오프너, 블랙','dPRkQ2'],['애스크제이 스톤아일랜드 하이볼 글라스, 6개','dPRgdj'],['크리넥스 천연펄프 안심 클래식 롤키친타올, 150매, 4개','ey0BQM'],['모노먼트 원목 키친타올걸이, 2개','ey0NtD']]]] },
+    { id: 'clean', name: '청소', groups: [
+      ['필수', [['카처 건습식 업소용청소기 WD2 Plus','dK9izX'],['코멧 사선컷팅 테이프 클리너 핸들 + 거치대 + 리필 7개','dK9oNx'],['진캐어 사선컷팅 테이프클리너 롱핸들 8단 + 리필 7개','eyTcjk'],['코멧 오리지널 아기물티슈 캡형','dK9vg2'],['코멧 다용도 물티슈 케이스 대형, 아이보리','eyTgFs'],['코멧 다용도 밀대걸레 + 극세사 걸레 3개입','eyTj5w'],['코멧 튼튼한 분체스틸 2단 건조대','dPQGTR'],['네이쳐리빙 원터치 휴지통 20L','dPQVLe'],['코멧 다용도 데일리 분리수거함 3p','dPQQCC'],['리벤스 분리수거함 비닐봉투, 80L, 200개','dPQSBo'],['홈스타 유리용 세정제, 500ml, 2개','ey0IRg'],['탐사 파워워시 액체세제 본품, 2.5L, 4개','ey1fpG'],['피죤 레귤러 섬유유연제 핑크로즈 본품, 3.1L, 4개','ey1iUg']]]] },
+    { id: 'guest', name: '게스트 제공용', groups: [
+      ['기타', [['헤트라스 프리미엄 대용량 디퓨저','eyTl5i'],['나드 피톤치드 스프레이 실내 탈취제 본품, 500ml','dLadn3'],['유닉스 헤어드라이기 1800W','ey0XF0']]]] }
+  ];
+  const KEY = 'hrun-buylist', esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let done; try { done = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) { done = new Set(); }
+  const all = C.flatMap(c => c.groups.flatMap(g => g[1].map(x => x[1])));
+  document.getElementById('tabs').innerHTML = C.map(c => `<a href="#${c.id}">${c.name}</a>`).join('');
+  document.getElementById('main').innerHTML = C.map(c => {
+    const n = c.groups.reduce((a, g) => a + g[1].length, 0);
+    return `<section class="cat" id="${c.id}"><header><h2>${c.name}</h2><span class="cnt" data-cnt="${c.id}"></span></header>${c.tip ? `<p class="tip">💡 ${esc(c.tip)}</p>` : ''}` +
+      c.groups.map(([g, items]) => `<div class="grp ${g === '선택' ? 'opt' : ''}">${g === '기타' ? '게스트에게 제공' : g + ' 구매'}</div><div class="list">` +
+        items.map(([nm, code]) => `<label class="it${done.has(code) ? ' done' : ''}" data-c="${c.id}"><input type="checkbox" value="${code}"${done.has(code) ? ' checked' : ''}><span class="nm">${esc(nm)}</span><a href="https://link.coupang.com/a/${code}" target="_blank" rel="sponsored noopener">쿠팡 보기</a></label>`).join('') + '</div>').join('') + '</section>';
+  }).join('');
+  function sync() {
+    const n = all.filter(c => done.has(c)).length;
+    document.getElementById('pBar').style.width = (n / all.length * 100) + '%';
+    document.getElementById('pTxt').textContent = `구매 ${n} / ${all.length}`;
+    C.forEach(c => { const codes = c.groups.flatMap(g => g[1].map(x => x[1])); document.querySelector(`[data-cnt="${c.id}"]`).textContent = `${codes.filter(x => done.has(x)).length} / ${codes.length} 구매`; });
+    try { localStorage.setItem(KEY, JSON.stringify([...done])); } catch (e) {}
+  }
+  document.getElementById('main').addEventListener('change', e => { const i = e.target; if (i.type !== 'checkbox') return; i.checked ? done.add(i.value) : done.delete(i.value); i.closest('.it').classList.toggle('done', i.checked); sync(); });
+  document.getElementById('main').addEventListener('click', e => { if (e.target.closest('a')) e.stopPropagation(); });
+  document.getElementById('hide').addEventListener('change', e => document.body.classList.toggle('hideDone', e.target.checked));
+  document.getElementById('reset').addEventListener('click', () => { done.clear(); document.querySelectorAll('.it').forEach(l => { l.classList.remove('done'); l.querySelector('input').checked = false; }); sync(); });
+  sync();
+}
+</script>
+</body>
+</html>
