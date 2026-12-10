@@ -173,7 +173,7 @@
     </div>
     <button class="btn hidden" id="swap">관리자 화면으로</button>
   </div>
-  <p class="sub" id="subt">단위: 원 · 수량을 입력하면 견적이 바로 계산되고, 아래 견적서가 함께 채워집니다 · 두 탭의 품목이 한 견적으로 합산됩니다</p>
+  <p class="sub" id="subt">단위: 원 · 수량을 입력하면 견적이 바로 계산됩니다 · 두 탭의 품목이 한 견적으로 합산됩니다</p>
   <p class="warnbox hidden" id="warn"></p>
 
 <main id="host">
@@ -299,7 +299,7 @@
       .quote h3 { font-size: 22px; }
     }
   </style>
-  <div class="docrow">
+  <div class="docrow" style="display:none" aria-hidden="true">
     <section>
       <div class="quote" id="quote"></div>
       <p class="small" style="margin-top:8px">위 견적서는 입력한 숙소 정보와 수량으로 바로 채워집니다. ‘이미지 저장’으로 같은 양식을 이미지로 받을 수 있어요.</p>
@@ -371,7 +371,7 @@
 </main>
 <footer style="margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.7">
   <b style="color:var(--ink)">주식회사 에이치런 (H RUN)</b> · 대표 안진영 · 사업자등록번호 472-88-03194<br>
-  충청북도 청주시 청원구 오동로 132 (오동동) · <a href="mailto:ria@hrun.kr" style="color:var(--accent-dark)">ria@hrun.kr</a>
+  충청북도 청주시 청원구 오동로 132 (오동동) · <a href="mailto:ria@hrun.kr" style="color:var(--accent-dark)">ria@hrun.kr</a> · <a href="admin.html" style="color:var(--muted)">관리자</a>
 </footer>
 </div>
 
@@ -848,7 +848,7 @@
       drawMine();
       dlg(`<div class="sheet-head"><b>발주 신청이 접수됐어요</b><button data-close aria-label="닫기">✕</button></div>
         <p style="margin:0 0 10px;font-size:16px">${esc(o.property)} · ${fmt(o.count)}개 · ${won(o.total)}</p>
-        <p class="small" style="margin:0 0 14px">에이치런 담당자가 확인한 뒤 적어 주신 연락처(${esc(o.phone)})로 연락드릴게요. 신청 내용은 아래 ‘내 발주 신청 내역’에도 남아 있어요.</p>
+        <p class="small" style="margin:0 0 14px">에이치런 담당자가 확인한 뒤 적어 주신 연락처(${esc(o.phone)})로 연락드릴게요.</p>
         <div class="sheet-actions"><button class="btn primary" data-close>확인</button></div>`);
     } catch (err) { showCopy(o); }
     $("submit").disabled = false;
@@ -996,7 +996,7 @@
     view = v; const a = v === "admin";
     $("admin").classList.toggle("hidden", !a); $("host").classList.toggle("hidden", a); document.body.classList.toggle("adm", a);
     $("ttl").textContent = a ? "에이치런 발주 현황" : "매트리스·침구 주문";
-    $("subt").textContent = a ? "견적 신청 → 컨펌 → 발주 메일 → 배송완료까지 한눈에 봐요." : "단위: 원 · 수량을 입력하면 견적이 바로 계산되고, 아래 견적서가 함께 채워집니다 · 두 탭의 품목이 한 견적으로 합산됩니다";
+    $("subt").textContent = a ? "견적 신청 → 컨펌 → 발주 메일 → 배송완료까지 한눈에 봐요." : "단위: 원 · 수량을 입력하면 견적이 바로 계산됩니다 · 두 탭의 품목이 한 견적으로 합산됩니다";
     $("swap").textContent = a ? "주문 화면 보기" : "관리자 화면으로";
   }
   $("swap").onclick = () => setView(view === "admin" ? "host" : "admin");

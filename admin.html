@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f6f2ec">
+<title>발주 관리 | 에이치런</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f2925'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' font-size='30' fill='%23f6f2ec' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="theme.css?v=4">
+<style>
+  :root { --bg:#f6f2ec; --paper:#fffdf9; --cat:#efe6dc; --ink:#2f2925; --muted:#7a6c5f; --line:#e4dbd0; --acc:#a8876a; --acc2:#7d6249; --amber:#fbefd5; --ok:#e3efe2; --okInk:#2f5a32; --warn:#b3261e; }
+  * { box-sizing:border-box; min-width:0; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:1120px; margin:0 auto; padding:32px 24px 64px; }
+  .top { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-bottom:24px; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:800; color:var(--ink); text-decoration:none; }
+  .logo i { font-style:normal; width:32px; height:32px; border-radius:8px; background:var(--ink); color:var(--bg); display:grid; place-items:center; font-size:16px; }
+  h1 { font-size:28px; margin:0 0 4px; }
+  .sub { color:var(--muted); font-size:14px; margin:0; }
+  .btn { min-height:40px; padding:8px 14px; border:1px solid var(--line); border-radius:8px; background:var(--paper); color:var(--ink); font:inherit; font-size:14px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+  .btn:hover { border-color:var(--acc); }
+  .btn.dark { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .btn:focus-visible, input:focus-visible, select:focus-visible, button:focus-visible { outline:2px solid var(--acc2); outline-offset:2px; }
+  .tools { display:flex; gap:8px; flex-wrap:wrap; }
+  .hidden { display:none !important; }
+
+  /* 로그인 */
+  .gate { max-width:380px; margin:12vh auto 0; background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:28px; }
+  .gate h1 { font-size:22px; }
+  .gate p { color:var(--muted); font-size:14px; margin:6px 0 18px; line-height:1.6; }
+  .gate input { width:100%; min-height:46px; border:1px solid var(--line); border-radius:8px; padding:10px 12px; font:inherit; font-size:16px; background:#fff; }
+  .gate .btn { width:100%; justify-content:center; margin-top:10px; min-height:46px; font-size:15px; }
+  .err { color:var(--warn); font-size:14px; margin:10px 0 0; min-height:1.4em; }
+
+  /* 현황 */
+  .pipe { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-bottom:18px; background:var(--paper); }
+  .pipe button { border:0; border-right:1px solid var(--line); min-height:78px; padding:10px 14px; background:transparent; font:inherit; color:var(--ink); cursor:pointer; text-align:left; display:flex; flex-direction:column; justify-content:center; gap:4px; }
+  .pipe button:last-child { border-right:0; }
+  .pipe b { font-size:26px; line-height:1; font-variant-numeric:tabular-nums; }
+  .pipe span { font-size:13px; color:var(--muted); }
+  .pipe button.on { background:var(--ink); color:#fff; } .pipe button.on span { color:#e8ddd0; }
+  .search { width:100%; min-height:44px; border:1px solid var(--line); border-radius:8px; padding:9px 12px; font:inherit; font-size:16px; margin-bottom:12px; background:#fff; }
+  table { width:100%; border-collapse:collapse; background:var(--paper); border-top:3px solid var(--ink); border-bottom:3px solid var(--ink); }
+  th { font-weight:500; color:var(--muted); font-size:13px; padding:12px; border-bottom:1.5px solid var(--ink); text-align:left; }
+  td { padding:12px; border-bottom:1px solid var(--line); font-size:15px; vertical-align:top; }
+  tr:last-child td { border-bottom:0; }
+  .list tbody tr { cursor:pointer; } .list tbody tr:hover td { background:#fbf4ea; }
+  td.r, th.r { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .items { color:var(--muted); font-size:13px; white-space:pre-line; }
+  .small { font-size:13px; color:var(--muted); }
+  .tag { display:inline-block; font-size:13px; padding:2px 9px; border-radius:99px; border:1px solid var(--line); white-space:nowrap; background:#fff; }
+  .tag.s0 { background:var(--amber); border-color:transparent; }
+  .tag.s1 { border-color:var(--ink); }
+  .tag.s2, .tag.s3 { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .tag.s4 { background:var(--ok); color:var(--okInk); border-color:transparent; }
+  .tag.s5, .tag.s6 { color:var(--muted); text-decoration:line-through; }
+  .empty { text-align:center; color:var(--muted); padding:40px 0; }
+  .note { margin:12px 0 0; }
+
+  /* 상세 */
+  .dlg { position:fixed; inset:0; background:rgba(47,41,37,.45); display:flex; align-items:flex-start; justify-content:center; padding:4vh 16px; overflow:auto; z-index:50; }
+  .dlg[hidden] { display:none; }
+  .sheet { background:var(--bg); border-radius:14px; width:min(860px,100%); padding:22px; }
+  .shead { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; }
+  .shead b { font-size:18px; }
+  .x { border:0; background:transparent; font-size:22px; cursor:pointer; color:var(--ink); min-width:40px; min-height:40px; }
+  .ctrl { display:flex; flex-wrap:wrap; gap:8px; align-items:center; background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:14px; }
+  .ctrl select { min-height:40px; border:1px solid var(--line); border-radius:8px; padding:6px 10px; font:inherit; font-size:15px; background:#fff; }
+  .ctrl .meta { flex:1 1 220px; font-size:14px; color:var(--muted); }
+
+  /* 견적서 */
+  .quote { background:var(--paper); border:2px solid var(--ink); padding:clamp(16px,3vw,32px); }
+  .quote h3 { text-align:center; letter-spacing:.6em; font-size:26px; margin:0 0 18px; padding-left:.6em; }
+  .qhead { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; margin-bottom:14px; font-size:14px; }
+  .qhead .to b { font-size:18px; }
+  .qhead .from { border:1px solid var(--line); padding:10px 12px; }
+  .qhead .from div { display:flex; gap:8px; } .qhead .from span:first-child { color:var(--muted); width:4.5em; flex:none; }
+  .amt { text-align:center; font-weight:700; padding:12px; border:1.5px solid var(--ink); margin-bottom:12px; font-size:16px; background:var(--cat); }
+  .amt .num { white-space:nowrap; }
+  .scroll { overflow-x:auto; }
+  .qt { border:0; font-size:14px; table-layout:fixed; }
+  .qt th, .qt td { border:1px solid var(--line); padding:7px 6px; text-align:center; font-size:14px; }
+  .qt th { color:var(--ink); background:var(--cat); font-weight:700; white-space:nowrap; }
+  .qt td.l { text-align:left; overflow-wrap:anywhere; } .qt td.r { text-align:right; }
+  .qt td.s { white-space:nowrap; } .qt td.n { color:var(--muted); font-size:12px; }
+  .qt tr.sec td { background:#f8f2ea; font-weight:700; text-align:left; }
+  .qt tr.fin td { font-weight:700; border-top:2px solid var(--ink); }
+  .qt col.c1 { width:34% } .qt col.c2 { width:13% } .qt col.c3 { width:8% } .qt col.c4 { width:14% } .qt col.c5 { width:16% } .qt col.c6 { width:15% }
+  .qnote { font-size:13px; color:var(--muted); margin:12px 0 0; line-height:1.7; }
+
+  @media (max-width:760px) {
+    .pipe { grid-template-columns:repeat(4,minmax(0,1fr)); } .pipe button { border-bottom:1px solid var(--line); min-height:64px; } .pipe b { font-size:20px; }
+    .list thead { display:none; } .list tr { display:grid; padding-block:10px; border-bottom:1px solid var(--line); }
+    .list td { border:0; padding:3px 12px; } td.r { text-align:left; }
+    .qhead { grid-template-columns:minmax(0,1fr); }
+    .qt { table-layout:auto; } .qt th, .qt td { font-size:12px; padding:5px 3px; } .qt col { width:auto !important; } .qt .hn { display:none; }
+  }
+  @media print {
+    body { background:#fff; } .wrap, .ctrl, .shead { display:none !important; }
+    .dlg { position:static; background:none; padding:0; display:block !important; } .sheet { padding:0; background:#fff; width:100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="gate" id="gate">
+    <a class="logo" href="./"><i>H</i>에이치런</a>
+    <h1 style="margin-top:20px">관리자 로그인</h1>
+    <p>매트리스·침구 발주 신청과 견적서를 보는 관리자 전용 화면입니다.</p>
+    <form id="loginForm">
+      <label for="pw" class="small">관리자 비밀번호</label>
+      <input id="pw" type="password" autocomplete="current-password" required>
+      <button class="btn dark" type="submit" id="loginBtn">들어가기</button>
+      <p class="err" id="loginErr" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="app" class="hidden">
+    <div class="top">
+      <div>
+        <a class="logo" href="./" style="margin-bottom:14px"><i>H</i>에이치런</a>
+        <h1>발주 신청 관리</h1>
+        <p class="sub" id="stamp">불러오는 중…</p>
+      </div>
+      <div class="tools">
+        <button class="btn" id="reload">새로고침</button>
+        <a class="btn" id="sheetLink" href="#" target="_blank" rel="noopener">구글 시트 열기</a>
+        <a class="btn" href="quote.html">주문 화면</a>
+        <button class="btn" id="logout">로그아웃</button>
+      </div>
+    </div>
+    <div class="pipe" id="pipe"></div>
+    <input class="search" id="search" type="search" placeholder="숙소명·받는 분·연락처 검색" aria-label="신청 검색">
+    <table class="list"><thead><tr><th>신청일</th><th>숙소 / 받는 분</th><th>품목</th><th class="r">금액</th><th>상태</th></tr></thead><tbody id="rows"></tbody></table>
+    <p class="empty hidden" id="noRows">해당하는 신청이 없어요.</p>
+    <p class="small note">송장번호·관리 메모는 구글 시트에서 고치면 새로고침 후 여기에 보여요.</p>
+  </section>
+</div>
+
+<div class="dlg" id="dlg" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="shead"><b id="dTitle">견적서</b><button class="x" id="dClose" aria-label="닫기">✕</button></div>
+  <div class="ctrl">
+    <div class="meta" id="dMeta"></div>
+    <select id="dStatus" aria-label="상태"></select>
+    <button class="btn dark" id="dSave">상태 저장</button>
+    <button class="btn" id="dPrint">견적서 인쇄·PDF</button>
+  </div>
+  <div class="quote" id="dQuote"></div>
+</div></div>
+
+<script>
+(() => {
+  const API = "https://script.google.com/macros/s/AKfycbyigxgYHAkV4UcliKuH1AeEQPhGcWMjutIHCQRQkJlXZFbDlU_CHr71et-ukdU9fBvP/exec";
+  const STATUS = ["신청", "승인", "발주 완료", "배송중", "배송완료", "반려", "취소"];
+  const ACTIVE = ["신청", "승인", "발주 완료", "배송중"];
+  const SHIPPING = { seoul: 0, local: 60000 }, REGION_NAME = { seoul: "서울", local: "지방" };
+  const $ = id => document.getElementById(id);
+  const fmt = n => (Math.round(n) || 0).toLocaleString("ko-KR");
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const dstr = d => `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`;
+  const short = t => { const d = new Date(t); return isNaN(d) ? "" : `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
+  const sIdx = s => Math.max(0, STATUS.indexOf(s));
+  function hangul(n) {
+    const d = ["", "일", "이", "삼", "사", "오", "육", "칠", "팔", "구"], u = ["천", "백", "십", ""], b = ["", "만", "억", "조"];
+    n = Math.round(n); if (!n) return "영"; const out = []; let i = 0;
+    while (n > 0) { const c = n % 10000; if (c) { let t = ""; const cs = String(c).padStart(4, "0"); for (let j = 0; j < 4; j++) { const v = +cs[j]; if (v) t += d[v] + u[j]; } out.unshift(t + b[i]); } n = Math.floor(n / 10000); i++; }
+    return out.join(" ");
+  }
+
+  let key = "", orders = [], filter = "active", openId = null;
+  try { key = sessionStorage.getItem("hrun-admin") || ""; } catch {}
+
+  async function call(body) {
+    const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "admin", key, ...body }) });
+    return r.json();
+  }
+
+  /* 견적서: 신청 원본(raw)으로 주문 화면과 같은 양식을 다시 그림 */
+  function snapOf(o) {
+    const raw = o.raw || {};
+    const lines = (raw.lines || []).map(l => ({ t: l.t === "mat" ? "mat" : "bed", label: l.label || "", size: l.size || "", note: l.note || "", price: +l.price || 0, qty: +l.qty || 0 })).filter(l => l.qty > 0);
+    const mat = lines.filter(l => l.t === "mat"), bed = lines.filter(l => l.t === "bed");
+    const sum = (a, f) => a.reduce((s, x) => s + f(x), 0);
+    const region = raw.region === "local" ? "local" : "seoul";
+    const matCount = sum(mat, l => l.qty), matSubtotal = sum(mat, l => l.qty * l.price);
+    const shipping = raw.shipping != null ? +raw.shipping : matCount * SHIPPING[region];
+    const bedSupply = sum(bed, l => l.qty * l.price), bedVat = raw.bedVat != null ? +raw.bedVat : Math.round(bedSupply * 0.1);
+    const total = raw.total != null ? +raw.total : matSubtotal + shipping + bedSupply + bedVat;
+    const supply = raw.supply != null ? +raw.supply : Math.round((matSubtotal + shipping) / 1.1) + bedSupply;
+    return { lines, region, matCount, shipping, bedVat, total, supply, tax: total - supply, basis: raw.basis || "" };
+  }
+  function quoteHTML(o) {
+    const s = snapOf(o), when = new Date(o.when || Date.now());
+    const row = l => `<tr><td class="l">${esc(l.label)}</td><td class="s">${esc(l.size)}</td><td class="r">${fmt(l.qty)}</td><td class="r">${fmt(l.price)}</td><td class="r">${fmt(l.price * l.qty)}</td><td class="n hn">${esc(l.note)}</td></tr>`;
+    const mat = s.lines.filter(l => l.t === "mat"), bed = s.lines.filter(l => l.t === "bed");
+    const shipText = `${REGION_NAME[s.region]}${SHIPPING[s.region] && s.matCount ? ` · ${fmt(SHIPPING[s.region])}원 × ${s.matCount}개` : ""}`;
+    let body = "";
+    if (mat.length) body += `<tr class="sec"><td colspan="6">매트리스·파운데이션 <span class="small">단가 부가세 포함</span></td></tr>` + mat.map(row).join("") +
+      `<tr><td class="l" colspan="4">배송비 (${esc(shipText)})</td><td class="r">${fmt(s.shipping)}</td><td class="n hn">부가세 포함</td></tr>`;
+    if (bed.length) body += `<tr class="sec"><td colspan="6">침구·타올 <span class="small">단가 부가세 별도${s.basis ? " · " + esc(s.basis) : ""}</span></td></tr>` + bed.map(row).join("") +
+      `<tr><td class="l" colspan="4">침구 부가세 10%</td><td class="r">${fmt(s.bedVat)}</td><td class="n hn">배송비 없음</td></tr>`;
+    if (!body) body = `<tr><td colspan="6" class="small" style="padding:22px">품목 정보가 없어요. 구글 시트의 품목 칸을 확인하세요.</td></tr>`;
+    return `<h3>견적서</h3>
+      <div class="qhead">
+        <div class="to"><b>${esc(o.property || "숙소명")}</b> 귀하<br>${o.name ? esc(o.name) + " · " : ""}${esc(o.phone)}<br><span class="small">${esc(o.address)}</span><br><span class="small">견적일 ${dstr(when)}${o.wish ? ` · 희망 도착 ${esc(o.wish)}` : ""}</span></div>
+        <div class="from"><div><span>상호</span><span>에이치런</span></div></div>
+      </div>
+      <p class="small" style="margin:0 0 8px">아래와 같이 견적합니다.</p>
+      <div class="amt">합계금액 일금 ${hangul(s.total)}원정 <span class="num">( ₩ ${fmt(s.total)} )</span> 부가세 포함</div>
+      <div class="scroll"><table class="qt"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"></colgroup>
+      <thead><tr><th>품목</th><th>규격</th><th>수량</th><th>단가</th><th>금액</th><th class="hn">비고</th></tr></thead>
+      <tbody>${body}
+      <tr><td colspan="4" class="r">공급가액</td><td class="r">${fmt(s.supply)}</td><td class="hn"></td></tr>
+      <tr><td colspan="4" class="r">세액</td><td class="r">${fmt(s.tax)}</td><td class="hn"></td></tr>
+      <tr class="fin"><td colspan="4" class="r">총 합 계</td><td class="r">${fmt(s.total)}</td><td class="n hn">부가세 포함</td></tr></tbody></table></div>
+      ${o.memo ? `<p class="qnote">요청 사항 · ${esc(o.memo)}</p>` : ""}
+      <p class="qnote">※ 매트리스·파운데이션은 단가에 부가세가 포함되어 있고, 공급가액·세액은 이를 나눠 표시한 금액입니다.${s.matCount ? "<br>※ 현장 상황 및 계단 상황에 따라 추가 배송비가 발생할 수 있습니다." : ""}</p>`;
+  }
+  const itemsOf = o => snapOf(o).lines.map(l => `${l.label}${l.t === "bed" && l.size ? ` (${l.size})` : ""} × ${l.qty}`);
+
+  /* 목록 */
+  function draw() {
+    const groups = [["active", "진행 중", o => ACTIVE.includes(o.status)], ...STATUS.slice(0, 5).map(s => [s, s, o => o.status === s]), ["closed", "반려·취소", o => o.status === "반려" || o.status === "취소"]];
+    $("pipe").innerHTML = groups.map(([k, label, f]) => `<button data-f="${k}" class="${filter === k ? "on" : ""}"><b>${orders.filter(f).length}</b><span>${label}</span></button>`).join("");
+    const g = groups.find(x => x[0] === filter) || groups[0];
+    const q = $("search").value.trim().toLowerCase();
+    const list = orders.filter(g[2]).filter(o => !q || [o.property, o.name, o.phone].join(" ").toLowerCase().includes(q));
+    $("rows").innerHTML = list.map(o => {
+      const it = itemsOf(o);
+      return `<tr data-id="${esc(o.id)}" tabindex="0"><td class="small">${esc(short(o.when))}</td><td><b>${esc(o.property)}</b><div class="small">${esc(o.name)} · ${esc(o.phone)}</div></td>
+        <td class="items">${esc(it.slice(0, 3).join("\n"))}${it.length > 3 ? `\n외 ${it.length - 3}건` : ""}</td>
+        <td class="r">${fmt(snapOf(o).total)}원</td><td><span class="tag s${sIdx(o.status)}">${esc(o.status || "신청")}</span>${o.tracking ? `<div class="small">송장 ${esc(o.tracking)}</div>` : ""}</td></tr>`;
+    }).join("");
+    $("noRows").classList.toggle("hidden", list.length > 0);
+  }
+  $("pipe").onclick = e => { const b = e.target.closest("button"); if (b) { filter = b.dataset.f; draw(); } };
+  $("search").oninput = draw;
+  const openRow = e => { const tr = e.target.closest("tr[data-id]"); if (tr) open(tr.dataset.id); };
+  $("rows").onclick = openRow;
+  $("rows").onkeydown = e => { if (e.key === "Enter") openRow(e); };
+
+  /* 상세 */
+  function open(id) {
+    const o = orders.find(x => x.id === id); if (!o) return; openId = id;
+    $("dTitle").textContent = `${o.property} 견적서`;
+    $("dMeta").innerHTML = `${esc(short(o.when))} 신청${o.tracking ? ` · 송장 ${esc(o.tracking)}` : ""}${o.note ? `<br>메모: ${esc(o.note)}` : ""}`;
+    $("dStatus").innerHTML = STATUS.map(s => `<option${s === o.status ? " selected" : ""}>${s}</option>`).join("");
+    $("dQuote").innerHTML = quoteHTML(o);
+    $("dlg").hidden = false; $("dClose").focus();
+  }
+  const close = () => { $("dlg").hidden = true; openId = null; };
+  $("dClose").onclick = close;
+  $("dlg").onclick = e => { if (e.target === $("dlg")) close(); };
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("dlg").hidden) close(); });
+  $("dPrint").onclick = () => window.print();
+  $("dSave").onclick = async () => {
+    const o = orders.find(x => x.id === openId); if (!o) return;
+    const status = $("dStatus").value; $("dSave").disabled = true; $("dSave").textContent = "저장 중…";
+    try {
+      const r = await call({ op: "set", id: o.id, status });
+      if (!r.ok) throw 0;
+      o.status = status; draw(); $("dSave").textContent = "저장됨";
+    } catch { $("dSave").textContent = "저장 실패 · 다시 시도"; }
+    setTimeout(() => { $("dSave").disabled = false; $("dSave").textContent = "상태 저장"; }, 1500);
+  };
+
+  /* 불러오기·로그인 */
+  async function load() {
+    $("stamp").textContent = "불러오는 중…";
+    const r = await call({ op: "list" });
+    if (!r.ok) throw new Error(r.error || "fail");
+    orders = r.orders || [];
+    if (r.sheet) $("sheetLink").href = r.sheet;
+    $("stamp").textContent = `신청 ${orders.length}건 · ${short(Date.now())} 기준`;
+    draw();
+  }
+  async function enter() {
+    try { await load(); $("gate").classList.add("hidden"); $("app").classList.remove("hidden"); return true; }
+    catch (e) { return e.message; }
+  }
+  $("loginForm").onsubmit = async e => {
+    e.preventDefault(); key = $("pw").value; $("loginBtn").disabled = true; $("loginErr").textContent = "";
+    const r = await enter();
+    if (r === true) { try { sessionStorage.setItem("hrun-admin", key); } catch {} $("pw").value = ""; }
+    else $("loginErr").textContent = r === "auth" ? "비밀번호가 맞지 않아요." : r === "nokey" ? "관리자 비밀번호가 아직 설정되지 않았어요. Apps Script 스크립트 속성에 ADMIN_KEY를 넣어 주세요." : "불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.";
+    $("loginBtn").disabled = false;
+  };
+  $("reload").onclick = () => load().catch(() => { $("stamp").textContent = "불러오지 못했어요. 새로고침을 다시 눌러 주세요."; });
+  $("logout").onclick = () => { try { sessionStorage.removeItem("hrun-admin"); } catch {} key = ""; orders = []; $("app").classList.add("hidden"); $("gate").classList.remove("hidden"); $("pw").focus(); };
+  if (key) enter().then(r => { if (r !== true) { key = ""; try { sessionStorage.removeItem("hrun-admin"); } catch {} } });
+})();
+</script>
+</body>
+</html>
