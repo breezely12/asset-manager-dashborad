@@ -17,11 +17,11 @@
 <meta name="twitter:image" content="https://hrun.kr/og.png">
 <meta property="og:description" content="1박 요금과 예약률만 넣으면 월 순수익과 투자금 회수 기간이 나와요.">
 <meta property="og:url" content="https://hrun.kr/revenue.html">
-<meta name="theme-color" content="#F3F4F1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316243B'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' font-size='30' fill='%23f6f2ec' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#f6f2ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f2925'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' font-size='30' fill='%23f6f2ec' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root{--bg:#F3F4F1;--paper:#FFFFFF;--cat:#E7EBEE;--ink:#16243B;--muted:#5A6676;--line:#D5DBE1;--acc:#5B7590;--acc2:#2C4A68;--pt:#1E6B5A;--warn:#b3261e;--ok:#1E6B5A}
+:root{--bg:#f6f2ec;--paper:#fffdf9;--cat:#efe6dc;--ink:#2f2925;--muted:#7a6c5f;--line:#e4dbd0;--acc:#a8876a;--acc2:#7d6249;--pt:#c2683f;--warn:#b3261e;--ok:#2f5a32}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Pretendard","Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:keep-all}
 a{color:inherit}
@@ -29,7 +29,7 @@ a{color:inherit}
 .in{max-width:1180px;margin:0 auto;padding:0 max(20px,4vw)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:10px;font-weight:700;font-size:16px;font-family:inherit;text-decoration:none;border:1.5px solid var(--ink);cursor:pointer;background:transparent;color:var(--ink)}
 .btn.dark{background:var(--ink);color:#fff}
-.top{position:sticky;top:0;z-index:10;background:rgba(243,244,241,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:10;background:rgba(246,242,236,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .in{display:flex;align-items:center;gap:16px;height:64px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none}
 .logo i{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--ink);color:var(--bg);font-style:normal;font-size:17px}
@@ -211,7 +211,7 @@ table.m td.on button{outline:2px solid var(--pt);background:#fbeee6}
       <div><span>연 수익률</span><b id="roi">-</b><small>1년 순수익 ÷ 세팅 비용</small></div>
     </div>
     <div class="box">
-      <div class="legend"><span><em style="background:#B7C1CC"></em>월세</span><span><em style="background:#5B7590"></em>청소·공과금·소모품</span><span><em style="background:#1E6B5A"></em>순수익</span></div>
+      <div class="legend"><span><em style="background:#c9b8a6"></em>월세</span><span><em style="background:#a8876a"></em>청소·공과금·소모품</span><span><em style="background:#2f5a32"></em>순수익</span></div>
       <div class="bar" id="bar" aria-hidden="true"></div>
       <table class="cost"><tbody id="cost"></tbody></table>
     </div>
@@ -284,7 +284,7 @@ table.m td.on button{outline:2px solid var(--pt);background:#fbeee6}
       <tr class="tot"><td>순수익</td><td>${p(r.net)}</td><td>${won(r.net)}</td></tr>
       <tr><td colspan="2" style="color:var(--muted)">1인당 1박 요금 (${pax}명 기준)</td><td>${won(adr / pax)}</td></tr>`;
     const tot = Math.max(r.rev, o.rent + r.clean + r.util + r.sup, 1), w = v => Math.max(0, v / tot * 100) + '%';
-    $('bar').innerHTML = `<i style="width:${w(o.rent)};background:#B7C1CC"></i><i style="width:${w(r.clean + r.util + r.sup)};background:#5B7590"></i><i style="width:${w(r.net)};background:#1E6B5A"></i>`;
+    $('bar').innerHTML = `<i style="width:${w(o.rent)};background:#c9b8a6"></i><i style="width:${w(r.clean + r.util + r.sup)};background:#a8876a"></i><i style="width:${w(r.net)};background:#2f5a32"></i>`;
     matrix(adr, occ, o);
     try { localStorage.setItem('hrun-revenue', JSON.stringify({ adr, occ, pax, ...o })); } catch (e) {}
   }

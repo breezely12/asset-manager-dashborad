@@ -17,8 +17,8 @@
 <meta name="twitter:image" content="https://hrun.kr/og.png">
 <meta property="og:description" content="공간의 가치를 발견하고, 수익의 가능성을 실현합니다. 숙박사업의 시작부터 성장까지 함께하는 호스피탈리티 전문 기업 에이치런.">
 <meta property="og:url" content="https://hrun.kr/">
-<meta name="theme-color" content="#F3F4F1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316243B'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' font-size='30' fill='%23f6f2ec' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#f6f2ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f2925'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' font-size='30' fill='%23f6f2ec' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="gnav.css">
 <script src="gnav.js" defer></script>
@@ -32,7 +32,9 @@ a{color:inherit}
 .in{max-width:1160px;margin:0 auto;padding:0 max(20px,4vw)}
 :focus-visible{outline:3px solid var(--pt);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.dark:hover{background:#1f1a17}
 .btn.line{background:transparent;color:var(--ink)}
 .btn.line:hover{background:var(--paper)}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
@@ -48,7 +50,7 @@ a{color:inherit}
 .cover p.lead{font-size:17.5px;color:var(--muted);margin:0 0 30px;max-width:36em}
 
 /* 물건 검토 요약서 — 이 페이지의 한 가지 강조 */
-.sheet{background:var(--paper);border:1px solid var(--line);box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(22,36,59,.35);border-radius:6px;position:relative;font-size:15px}
+.sheet{background:var(--paper);border:1px solid var(--line);box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(47,41,37,.35);border-radius:6px;position:relative;font-size:15px}
 .sheet header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px 22px 14px;border-bottom:2px solid var(--ink)}
 .sheet header b{font-family:var(--serif);font-size:19px}
 .sheet header span{font-size:13px;color:var(--muted)}
@@ -57,23 +59,23 @@ a{color:inherit}
 .sheet th{width:38%;font-weight:500;color:var(--muted);font-size:14px}
 .sheet td{font-weight:600}
 .sheet td small{display:block;font-weight:400;color:var(--muted);font-size:13px}
-.sheet tr.sum td,.sheet tr.sum th{background:#F6F8F7}
+.sheet tr.sum td,.sheet tr.sum th{background:#fbf6ef}
 .sheet tr.sum td{color:var(--pt);font-size:17px}
 .sheet .tag{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 7px;border-radius:3px;margin-left:6px;vertical-align:1px}
-.sheet .tag.ok{background:#DCEDE7;color:var(--pt)}
+.sheet .tag.ok{background:#e3efe2;color:#2f5a32}
 .sheet .tag.chk{background:#F5E6D9;color:#8A4A12}
 .sheet footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 22px 18px;font-size:13px;color:var(--muted)}
 .stamp{font-family:var(--serif);font-weight:900;color:var(--pt);border:2.5px solid var(--pt);border-radius:4px;padding:4px 12px;font-size:17px;transform:rotate(-6deg);letter-spacing:.04em;flex:none}
 @media(max-width:900px){.cover .in{grid-template-columns:minmax(0,1fr)}}
 
 /* 실적 */
-.record{background:var(--ink);color:#E9EDF2}
+.record{background:var(--ink);color:#f6f2ec}
 .record .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .record .in>div{padding:30px 24px 28px;border-left:1px solid rgba(255,255,255,.16)}
 .record .in>div:first-child{border-left:0;padding-left:0}
 .record b{display:block;font-family:var(--serif);font-size:clamp(30px,3.6vw,44px);line-height:1.1;color:#fff;font-weight:700}
-.record b small{font-family:var(--sans);font-size:15px;font-weight:500;margin-left:4px;color:#B9C4D1}
-.record span{display:block;margin-top:8px;font-size:14.5px;color:#B9C4D1}
+.record b small{font-family:var(--sans);font-size:15px;font-weight:500;margin-left:4px;color:#d8ccbf}
+.record span{display:block;margin-top:8px;font-size:14.5px;color:#d8ccbf}
 @media(max-width:820px){.record .in{grid-template-columns:repeat(2,minmax(0,1fr))}.record .in>div:nth-child(3){border-left:0;padding-left:0}.record .in>div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.16)}}
 
 /* 장 */
@@ -139,18 +141,18 @@ a{color:inherit}
 @media(max-width:560px){.svc{grid-template-columns:minmax(0,1fr)}.svc article,.svc article+article{padding-left:0;border-right:0}.svc article+article{border-top:1px solid var(--line)}}
 
 /* 침구 */
-.bed{background:var(--ink);color:#E9EDF2;padding:clamp(48px,6vw,80px) 0}
+.bed{background:var(--ink);color:#f6f2ec;padding:clamp(48px,6vw,80px) 0}
 .bed .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(24px,5vw,64px);align-items:center}
 .bed h2{font-size:clamp(26px,2.8vw,34px);line-height:1.3;margin:0 0 12px;color:#fff}
-.bed p{color:#B9C4D1;margin:0 0 24px}
+.bed p{color:#d8ccbf;margin:0 0 24px}
 .bed .btn.dark{background:#fff;color:var(--ink);border-color:#fff}
-.bed .btn.line{color:#fff;border-color:#5D6E84}
+.bed .btn.line{color:#fff;border-color:#8a7b6d}
 .bed .btn.line:hover{background:rgba(255,255,255,.06)}
 .price{width:100%;border-collapse:collapse;font-size:15px}
 .price td{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.16);vertical-align:top}
 .price tr:first-child td{border-top:1px solid rgba(255,255,255,.4)}
 .price td:last-child{text-align:right;font-weight:600;color:#fff;white-space:nowrap}
-.price small{display:block;color:#8E9BAC;font-size:13px}
+.price small{display:block;color:#b9aa9a;font-size:13px}
 @media(max-width:860px){.bed .in{grid-template-columns:minmax(0,1fr)}}
 
 /* 일하는 방식 */
