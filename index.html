@@ -17,47 +17,171 @@
 <meta name="twitter:image" content="https://hrun.kr/og.png">
 <meta property="og:description" content="공간의 가치를 발견하고, 수익의 가능성을 실현합니다. 숙박사업의 시작부터 성장까지 함께하는 호스피탈리티 전문 기업 에이치런.">
 <meta property="og:url" content="https://hrun.kr/">
-<meta name="theme-color" content="#f6f2ec">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f2925'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' font-size='30' fill='%23f6f2ec' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<style>
-/* VOICE: 차분하고 믿음직한 실무 파트너. 과장 없이 하는 일을 정확히.
-   IDEA: 숙소 오픈 준비 체크리스트 — 분석, 허가, 공간, 매출이 한 장에 이어진 서류철.
-   PICTURE: 잘 정돈된 호텔식 침대와 체크리스트 카드가 겹친 일러스트.
-   COLOUR and TYPE: 견적서와 같은 베이지 종이 + 잉크 브라운, 포인트 테라코타. Pretendard.
-   LAYOUT: 상단 바, 히어로(문구+일러스트), 소개, 서비스 4칸, 침구 견적 띠, 문의, 사업자 정보 푸터. */
-:root{--bg:#f6f2ec;--paper:#fffdf9;--cat:#efe6dc;--ink:#2f2925;--muted:#7a6c5f;--line:#e4dbd0;--acc:#a8876a;--acc2:#7d6249;--pt:#c2683f}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Pretendard","Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:keep-all}
-a{color:inherit}
-.in{max-width:1120px;margin:0 auto;padding:0 max(20px,4vw)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none;border:1.5px solid var(--ink)}
-.btn.dark{background:var(--ink);color:#fff}
-.btn.line{background:transparent;color:var(--ink)}
-.btn:hover{transform:translateY(-1px)}
-h2{font-size:clamp(28px,3.6vw,40px);line-height:1.2;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
-.lead{color:var(--muted);max-width:62ch;margin:0}
-section{padding:clamp(56px,8vw,104px) 0}
-</style>
+<meta name="theme-color" content="#F3F4F1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316243B'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' font-size='30' fill='%23f6f2ec' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="gnav.css">
 <script src="gnav.js" defer></script>
+<style>
+/* 홈 — 사업 검토 보고서처럼: 표지(요약서) → 장별 본문.
+   왼쪽 칼럼에 장 번호와 제목, 오른쪽에 표·목록. 강조는 요약서 한 곳에만. */
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font-size:16.5px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:keep-all}
+a{color:inherit}
+.in{max-width:1160px;margin:0 auto;padding:0 max(20px,4vw)}
+:focus-visible{outline:3px solid var(--pt);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.line:hover{background:var(--paper)}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.mut{color:var(--muted)}
+
+/* 표지 */
+.cover{padding:clamp(40px,6vw,84px) 0 clamp(40px,5vw,64px);border-bottom:1px solid var(--line)}
+.cover .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(28px,5vw,72px);align-items:start}
+.who{font-size:15px;font-weight:600;color:var(--acc2);margin:0 0 20px;display:flex;align-items:center;gap:10px}
+.who::before{content:"";width:28px;height:2px;background:var(--ink)}
+.cover h1{font-size:clamp(34px,4.8vw,58px);line-height:1.22;margin:0 0 14px;text-wrap:balance}
+.cover .en{font-family:var(--serif);font-size:clamp(16px,1.6vw,19px);color:var(--acc);margin:0 0 22px;font-weight:600}
+.cover p.lead{font-size:17.5px;color:var(--muted);margin:0 0 30px;max-width:36em}
+
+/* 물건 검토 요약서 — 이 페이지의 한 가지 강조 */
+.sheet{background:var(--paper);border:1px solid var(--line);box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(22,36,59,.35);border-radius:6px;position:relative;font-size:15px}
+.sheet header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px 22px 14px;border-bottom:2px solid var(--ink)}
+.sheet header b{font-family:var(--serif);font-size:19px}
+.sheet header span{font-size:13px;color:var(--muted)}
+.sheet table{width:100%;border-collapse:collapse}
+.sheet th,.sheet td{padding:11px 22px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.sheet th{width:38%;font-weight:500;color:var(--muted);font-size:14px}
+.sheet td{font-weight:600}
+.sheet td small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.sheet tr.sum td,.sheet tr.sum th{background:#F6F8F7}
+.sheet tr.sum td{color:var(--pt);font-size:17px}
+.sheet .tag{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 7px;border-radius:3px;margin-left:6px;vertical-align:1px}
+.sheet .tag.ok{background:#DCEDE7;color:var(--pt)}
+.sheet .tag.chk{background:#F5E6D9;color:#8A4A12}
+.sheet footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 22px 18px;font-size:13px;color:var(--muted)}
+.stamp{font-family:var(--serif);font-weight:900;color:var(--pt);border:2.5px solid var(--pt);border-radius:4px;padding:4px 12px;font-size:17px;transform:rotate(-6deg);letter-spacing:.04em;flex:none}
+@media(max-width:900px){.cover .in{grid-template-columns:minmax(0,1fr)}}
+
+/* 실적 */
+.record{background:var(--ink);color:#E9EDF2}
+.record .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.record .in>div{padding:30px 24px 28px;border-left:1px solid rgba(255,255,255,.16)}
+.record .in>div:first-child{border-left:0;padding-left:0}
+.record b{display:block;font-family:var(--serif);font-size:clamp(30px,3.6vw,44px);line-height:1.1;color:#fff;font-weight:700}
+.record b small{font-family:var(--sans);font-size:15px;font-weight:500;margin-left:4px;color:#B9C4D1}
+.record span{display:block;margin-top:8px;font-size:14.5px;color:#B9C4D1}
+@media(max-width:820px){.record .in{grid-template-columns:repeat(2,minmax(0,1fr))}.record .in>div:nth-child(3){border-left:0;padding-left:0}.record .in>div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.16)}}
+
+/* 장 */
+.ch{padding:clamp(52px,7vw,92px) 0;border-bottom:1px solid var(--line)}
+.ch.alt{background:var(--paper)}
+.ch .in{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.ch .side{position:sticky;top:96px;align-self:start}
+.ch .no{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--pt);display:block;margin-bottom:6px}
+.ch h2{font-size:clamp(26px,2.8vw,34px);line-height:1.3;margin:0}
+.ch .side p{color:var(--muted);font-size:15px;margin:12px 0 0}
+.ch h3{font-family:var(--serif);font-size:clamp(21px,2vw,25px);line-height:1.45;margin:0 0 14px;font-weight:700}
+.body p{margin:0 0 14px;max-width:44em}
+@media(max-width:900px){.ch .in{grid-template-columns:minmax(0,1fr)}.ch .side{position:static}}
+
+.quote{margin:26px 0 0;padding:20px 0 4px 22px;border-left:3px solid var(--ink)}
+.quote p{margin:0 0 10px}
+.aud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:28px;border-top:2px solid var(--ink)}
+.aud div{padding:16px 18px 4px 0}
+.aud b{display:block;font-size:15px;color:var(--acc2)}
+.aud span{font-size:15px;color:var(--muted)}
+@media(max-width:700px){.aud{grid-template-columns:minmax(0,1fr)}}
+
+/* 경쟁력: 2단 목록 */
+.pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin:0;padding:0;list-style:none;border-top:2px solid var(--ink)}
+.pts li{padding:20px 0 22px;border-bottom:1px solid var(--line)}
+.pts b{display:block;font-size:18px;margin-bottom:6px}
+.pts span{color:var(--muted);font-size:15.5px}
+.pts .kpi{display:inline-block;font-size:13px;font-weight:600;color:var(--acc2);background:var(--cat);border-radius:3px;padding:0 6px;margin:2px 4px 0 0}
+@media(max-width:760px){.pts{grid-template-columns:minmax(0,1fr)}}
+
+/* 사업 영역: 표 */
+.biz{width:100%;border-collapse:collapse;border-top:2px solid var(--ink)}
+.biz th,.biz td{text-align:left;vertical-align:top;padding:20px 18px 20px 0;border-bottom:1px solid var(--line)}
+.biz th{width:34%}
+.biz th b{display:block;font-size:18px}
+.biz th span{display:block;font-family:var(--serif);font-size:13.5px;color:var(--acc);font-weight:600;margin-bottom:2px}
+.biz th p{margin:8px 0 0;font-weight:400;color:var(--muted);font-size:14.5px}
+.biz ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px;font-size:15.5px}
+.biz li{padding-left:14px;position:relative}.biz li::before{content:"";position:absolute;left:0;top:.75em;width:6px;height:1.5px;background:var(--acc)}
+@media(max-width:760px){.biz,.biz tbody,.biz tr,.biz th,.biz td{display:block;width:100%}.biz th{padding-bottom:6px;border-bottom:0}.biz ul{grid-template-columns:minmax(0,1fr)}}
+
+/* 프로세스: 순서가 있는 단계 */
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;border-top:2px solid var(--ink)}
+.steps li{display:grid;grid-template-columns:64px minmax(0,190px) minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.steps li::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:var(--serif);font-weight:700;font-size:22px;color:var(--pt)}
+.steps b{font-size:17px}
+.steps b small{display:block;font-weight:500;font-size:13px;color:var(--acc);letter-spacing:.02em}
+.steps p{margin:0;color:var(--muted);font-size:15.5px}
+@media(max-width:700px){.steps li{grid-template-columns:44px minmax(0,1fr)}.steps p{grid-column:2}}
+
+/* 컨설팅 4단계 */
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.svc article{padding:20px 20px 22px 0;border-right:1px solid var(--line)}
+.svc article+article{padding-left:20px}
+.svc article:last-child{border-right:0}
+.svc .n{font-family:var(--serif);font-weight:700;color:var(--pt);font-size:15px}
+.svc h4{font-size:19px;margin:4px 0 6px}
+.svc p{margin:0 0 12px;color:var(--muted);font-size:15px}
+.svc ul{margin:0;padding:0;list-style:none;display:grid;gap:5px;font-size:15px}
+.svc li{padding-left:14px;position:relative}.svc li::before{content:"";position:absolute;left:0;top:.75em;width:6px;height:1.5px;background:var(--acc)}
+.note{margin:18px 0 0;font-size:14.5px;color:var(--muted)}
+@media(max-width:980px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.svc article:nth-child(2){border-right:0}.svc article:nth-child(3){padding-left:0}.svc article:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:560px){.svc{grid-template-columns:minmax(0,1fr)}.svc article,.svc article+article{padding-left:0;border-right:0}.svc article+article{border-top:1px solid var(--line)}}
+
+/* 침구 */
+.bed{background:var(--ink);color:#E9EDF2;padding:clamp(48px,6vw,80px) 0}
+.bed .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(24px,5vw,64px);align-items:center}
+.bed h2{font-size:clamp(26px,2.8vw,34px);line-height:1.3;margin:0 0 12px;color:#fff}
+.bed p{color:#B9C4D1;margin:0 0 24px}
+.bed .btn.dark{background:#fff;color:var(--ink);border-color:#fff}
+.bed .btn.line{color:#fff;border-color:#5D6E84}
+.bed .btn.line:hover{background:rgba(255,255,255,.06)}
+.price{width:100%;border-collapse:collapse;font-size:15px}
+.price td{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.16);vertical-align:top}
+.price tr:first-child td{border-top:1px solid rgba(255,255,255,.4)}
+.price td:last-child{text-align:right;font-weight:600;color:#fff;white-space:nowrap}
+.price small{display:block;color:#8E9BAC;font-size:13px}
+@media(max-width:860px){.bed .in{grid-template-columns:minmax(0,1fr)}}
+
+/* 일하는 방식 */
+.values{width:100%;border-collapse:collapse;border-top:2px solid var(--ink)}
+.values th,.values td{text-align:left;padding:15px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+.values th{width:150px;font-weight:700;font-size:17px}
+.values th small{display:block;font-family:var(--serif);font-weight:600;font-size:12.5px;color:var(--acc)}
+.values td{color:var(--muted)}
+.vision{margin-top:36px;padding:26px 28px;background:var(--bg);border-left:3px solid var(--pt)}
+.vision p{margin:0 0 12px}
+.vision p:last-child{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(18px,1.8vw,21px);line-height:1.6;color:var(--ink)}
+
+/* 문의 */
+.qs{margin:0 0 22px;padding:0;list-style:none;border-top:2px solid var(--ink)}
+.qs li{padding:13px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:17px}
+.cbox{margin:26px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);background:var(--paper);border-radius:6px}
+.cbox div{padding:16px 18px;border-left:1px solid var(--line)}
+.cbox div:first-child{border-left:0}
+.cbox dt{font-size:13.5px;color:var(--muted)}
+.cbox dd{margin:2px 0 0;font-weight:600;overflow-wrap:anywhere}
+.cbox a{color:var(--acc2)}
+@media(max-width:760px){.cbox{grid-template-columns:minmax(0,1fr)}.cbox div{border-left:0;border-top:1px solid var(--line)}.cbox div:first-child{border-top:0}}
+
+footer{padding:32px 0 44px;font-size:14px;color:var(--muted)}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer b{color:var(--ink)}
+footer p{margin:0 0 4px}
+footer .motto{font-family:var(--serif);font-weight:700;color:var(--ink);font-size:15px}
+</style>
 </head>
 <body>
-
-<style>
-.top{position:sticky;top:0;z-index:10;background:rgba(246,242,236,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top .in{display:flex;align-items:center;gap:18px;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;letter-spacing:-.01em}
-.logo i{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--ink);color:var(--bg);font-style:normal;font-size:17px}
-.nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
-.nav a{text-decoration:none;font-size:15px;padding:8px 12px;border-radius:8px;color:var(--muted)}
-.nav a:hover{background:var(--cat);color:var(--ink)}
-.nav a.cta{background:var(--ink);color:#fff;font-weight:700}
-@media(max-width:640px){.nav a:not(.cta){display:none}}
-</style>
 <header class="gnav"><div class="gi">
   <a class="glogo" href="./"><i>H</i>에이치런</a>
   <button class="gham" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="gm"><span></span><span></span><span></span></button>
@@ -81,311 +205,170 @@ section{padding:clamp(56px,8vw,104px) 0}
   <a class="gcta" href="consult.html">컨설팅 신청</a>
 </div></header>
 
-<style>
-.hero{padding:clamp(40px,6vw,80px) 0 clamp(48px,7vw,96px)}
-.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
-.eyebrow{display:inline-block;font-size:14px;font-weight:700;color:var(--acc2);background:var(--cat);padding:6px 12px;border-radius:99px;margin-bottom:18px}
-.hero h1{font-size:clamp(36px,5.2vw,58px);line-height:1.12;letter-spacing:-.03em;margin:0 0 18px;text-wrap:balance}
-.hero h1 em{font-style:normal;color:var(--pt)}
-.hero p{font-size:18px;color:var(--muted);margin:0 0 28px;max-width:34em}
-.hero p.en{font-size:15px;font-weight:700;letter-spacing:.04em;color:var(--acc2);margin:-6px 0 14px}
-.acts{display:flex;flex-wrap:wrap;gap:10px}
-.art{position:relative;aspect-ratio:1/1;max-width:520px;width:100%;justify-self:center}
-.art svg{width:100%;height:100%;display:block}
-@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.art{max-width:420px}}
-</style>
-<section class="hero"><div class="in">
+<section class="cover"><div class="in">
   <div>
-    <span class="eyebrow">H.run · Hospitality</span>
-    <h1>공간의 가치를 발견하고,<br><em>수익의 가능성</em>을 실현합니다</h1>
+    <p class="who">호스피탈리티 전문 기업 에이치런</p>
+    <h1>공간의 가치를 발견하고, 수익의 가능성을 실현합니다</h1>
     <p class="en">We Turn Spaces into Profitable Hospitality.</p>
-    <p>에이치런은 부동산의 잠재력을 발견하고, 차별화된 숙박 공간을 기획하며, 지속 가능한 수익을 만들어가는 호스피탈리티 전문 기업입니다. 부동산 시장 분석부터 인허가 검토, 수익성 분석, 공간 기획, 브랜딩, 마케팅, 운영 관리까지 숙박사업의 시작과 성장에 필요한 전 과정을 함께합니다.</p>
+    <p class="lead">에이치런은 부동산의 잠재력을 발견하고, 차별화된 숙박 공간을 기획하며, 지속 가능한 수익을 만들어가는 호스피탈리티 전문 기업입니다. 부동산 시장 분석부터 인허가 검토, 수익성 분석, 공간 기획, 브랜딩, 마케팅, 운영 관리까지 숙박사업의 시작과 성장에 필요한 전 과정을 함께합니다.</p>
     <div class="acts">
-      <a class="btn dark" href="consult.html">컨설팅 신청하기</a>
-      <a class="btn line" href="#business">사업 영역 보기</a>
+      <a class="btn dark" href="consult.html">컨설팅 신청</a>
+      <a class="btn line" href="hostel.html">내 매물 호스텔 가능 여부 보기</a>
     </div>
   </div>
-  <div class="art" aria-hidden="true">
-    <svg viewBox="0 0 520 520">
-      <defs>
-        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe6dc"/><stop offset="1" stop-color="#e6d9ca"/></linearGradient>
-        <linearGradient id="win" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbefd5"/><stop offset="1" stop-color="#f3dcc0"/></linearGradient>
-      </defs>
-      <rect x="20" y="20" width="480" height="480" rx="36" fill="url(#wall)"/>
-      <rect x="292" y="70" width="150" height="170" rx="10" fill="url(#win)" stroke="#d6c8b8" stroke-width="6"/>
-      <path d="M367 76v158M298 155h138" stroke="#d6c8b8" stroke-width="5"/>
-      <path d="M292 240 L200 300 L200 300" fill="none"/>
-      <rect x="20" y="398" width="480" height="102" fill="#d8c6b2"/>
-      <path d="M20 398h480" stroke="#c9b49d" stroke-width="3"/>
-      <ellipse cx="236" cy="430" rx="190" ry="16" fill="#2f2925" opacity=".12"/>
-      <rect x="62" y="196" width="40" height="230" rx="8" fill="#7d6249"/>
-      <rect x="62" y="196" width="40" height="230" rx="8" fill="none" stroke="#6b523c" stroke-width="2"/>
-      <rect x="82" y="300" width="330" height="96" rx="12" fill="#a8876a"/>
-      <rect x="92" y="262" width="320" height="62" rx="14" fill="#fffdf9"/>
-      <rect x="92" y="262" width="320" height="14" rx="7" fill="#ffffff"/>
-      <path d="M210 276h202v38a10 10 0 0 1-10 10H210z" fill="#f4ede3"/>
-      <path d="M210 276h202" stroke="#e4dbd0" stroke-width="3"/>
-      <rect x="108" y="236" width="86" height="40" rx="16" fill="#ffffff" stroke="#e4dbd0" stroke-width="2"/>
-      <rect x="132" y="244" width="70" height="34" rx="14" fill="#fbf8f3" stroke="#e4dbd0" stroke-width="2"/>
-      <rect x="372" y="290" width="40" height="34" rx="4" fill="#c2683f" opacity=".9"/>
-      <rect x="430" y="330" width="52" height="68" rx="6" fill="#7d6249"/>
-      <rect x="436" y="352" width="40" height="3" fill="#6b523c"/>
-      <path d="M448 330v-44M448 286c-12-6-22-2-28 6M448 286c10-10 22-10 30-4" stroke="#7d8f5d" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <g transform="translate(300 360) rotate(-4)">
-        <rect width="150" height="116" rx="12" fill="#fffdf9" stroke="#2f2925" stroke-width="3"/>
-        <rect x="16" y="16" width="70" height="8" rx="4" fill="#2f2925"/>
-        <g font-family="Pretendard, sans-serif" font-size="13" font-weight="700" fill="#2f2925">
-          <circle cx="24" cy="46" r="7" fill="#c2683f"/><path d="M20 46l3 3 6-6" stroke="#fff" stroke-width="2.4" fill="none"/>
-          <text x="38" y="51">숙소 분석</text>
-          <circle cx="24" cy="70" r="7" fill="#c2683f"/><path d="M20 70l3 3 6-6" stroke="#fff" stroke-width="2.4" fill="none"/>
-          <text x="38" y="75">허가 세팅</text>
-          <circle cx="24" cy="94" r="7" fill="none" stroke="#a8876a" stroke-width="2.4"/>
-          <text x="38" y="99" fill="#7a6c5f">공간 · 매출</text>
-        </g>
-      </g>
-    </svg>
-  </div>
+  <figure class="sheet" style="margin:0" aria-label="물건 검토 요약서 예시">
+    <header><b>물건 검토 요약서</b><span>예시 · 서울 ○○구 다가구주택</span></header>
+    <table>
+      <tr><th>용도지역</th><td>제2종 일반주거지역</td></tr>
+      <tr><th>숙박업 유형</th><td>외국인관광 도시민박업<span class="tag ok">가능</span></td></tr>
+      <tr><th>교육환경보호구역</th><td>해당 없음<small>반경 300m 내 학교 없음</small></td></tr>
+      <tr><th>도로 접면</th><td>소로한면 · 폭 8~12m<span class="tag chk">현장 확인</span></td></tr>
+      <tr><th>객실 구성</th><td>4룸 · 욕실 3 · 최대 12인</td></tr>
+      <tr><th>예상 월매출</th><td>1,450만 원<small>객단가 58만 원 · 가동률 83%</small></td></tr>
+      <tr class="sum"><th>예상 월 순수익</th><td>620만 원<small>월세·운영비·수수료 차감 후</small></td></tr>
+      <tr><th>세팅비 회수</th><td>약 9개월</td></tr>
+    </table>
+    <footer><span>에이치런 컨설팅 보고서의 첫 장 구성입니다. 수치는 예시입니다.</span><span class="stamp">진행 권장</span></footer>
+  </figure>
 </div></section>
 
-<style>
-.about{background:var(--paper);border-block:1px solid var(--line)}
-.about .top2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
-.kick{display:block;font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--pt);margin-bottom:10px}
-.about .lead+.lead{margin-top:14px}
-.about blockquote{margin:0;padding:22px 24px;border-left:4px solid var(--pt);background:var(--bg);border-radius:0 14px 14px 0;font-size:17px;line-height:1.7}
-.about blockquote b{display:block;font-size:19px;margin-bottom:6px}
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:clamp(32px,5vw,56px) 0 0;padding:0;list-style:none}
-.nums li{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px 20px}
-.nums b{display:block;font-size:clamp(26px,3vw,36px);line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.nums b small{font-size:.5em;margin-left:3px;letter-spacing:.04em}
-.nums span{display:block;color:var(--muted);font-size:15px;margin-top:8px}
-.nums .one b{font-size:clamp(20px,2.2vw,26px);line-height:1.25}
-.nums-note{margin:16px 0 0;color:var(--muted);font-size:15px}
-@media(max-width:900px){.about .top2{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.str{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
-.str article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px 22px}
-.str .n{font-size:14px;font-weight:800;color:var(--pt)}
-.str h3{font-size:20px;margin:6px 0 10px;letter-spacing:-.01em}
-.str p{margin:0;color:var(--muted);font-size:15.5px}
-@media(max-width:980px){.str{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.str{grid-template-columns:minmax(0,1fr)}}
-.biz{background:var(--paper);border-block:1px solid var(--line)}
-.bizg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:36px}
-.bizg article{grid-column:span 2;background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--ink);border-radius:4px 4px 14px 14px;padding:24px 22px 26px}
-.bizg article:nth-child(4),.bizg article:nth-child(5){grid-column:span 3}
-.bizg .en{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--pt)}
-.bizg h3{font-size:21px;margin:4px 0 8px}
-.bizg p{margin:0 0 14px;color:var(--muted);font-size:15.5px}
-.bizg ul{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:15px}
-.bizg li{display:flex;gap:8px}.bizg li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-top:10px}
-@media(max-width:980px){.bizg{grid-template-columns:repeat(2,minmax(0,1fr))}.bizg article,.bizg article:nth-child(4),.bizg article:nth-child(5){grid-column:span 1}}
-@media(max-width:600px){.bizg{grid-template-columns:minmax(0,1fr)}}
-.proc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:36px 0 0;padding:0;list-style:none;counter-reset:s}
-.proc li{position:relative;padding:22px 16px 0 0;border-top:3px solid var(--line)}
-.proc li::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--pt);border:3px solid var(--bg)}
-.proc .st{font-size:13px;font-weight:800;color:var(--acc2);letter-spacing:.04em}
-.proc b{display:block;font-size:18px;margin:4px 0 8px}
-.proc p{margin:0;color:var(--muted);font-size:15px}
-@media(max-width:980px){.proc{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
-@media(max-width:560px){.proc{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="about" id="about"><div class="in">
-  <div class="top2">
-    <div>
-      <span class="kick">ABOUT US</span>
-      <h2>직접 운영해 본 사람이 만드는<br>숙박 비즈니스는 다릅니다</h2>
-      <p class="lead">에이치런은 실제 숙박사업을 시작하고 성장시켜 온 실전 운영 경험을 기반으로 설립되었습니다. 수많은 숙소의 기획과 운영 과정에서 축적한 경험, 예약 및 매출 데이터, 고객의 소비 패턴과 관광시장에 대한 이해를 바탕으로 부동산에 새로운 사업적 가치를 더합니다.</p>
-      <p class="lead">이론에 머무르는 컨설팅이 아닌, 현장에서 검증하고 개선하는 실행 중심의 솔루션을 제공합니다.</p>
+<section class="record" aria-label="숫자로 보여주는 실행력"><div class="in">
+  <div><b>5<small>년</small></b><span>숙박사업 실전 운영 경험</span></div>
+  <div><b>60<small>곳</small></b><span>직접 운영해 본 숙소</span></div>
+  <div><b>2,500<small>만 원</small></b><span>단일 숙소 월매출 달성 사례</span></div>
+  <div><b>원스톱</b><span>사업성 분석부터 운영까지 통합 솔루션</span></div>
+</div></section>
+
+<section class="ch alt" id="about"><div class="in">
+  <div class="side"><span class="no">1장</span><h2>회사 개요</h2><p>직접 운영해 본 사람이 만드는 숙박 비즈니스는 다릅니다.</p></div>
+  <div class="body">
+    <h3>실제 숙박사업을 시작하고 성장시켜 온 운영 경험에서 출발했습니다</h3>
+    <p>수많은 숙소의 기획과 운영 과정에서 축적한 경험, 예약 및 매출 데이터, 고객의 소비 패턴과 관광시장에 대한 이해를 바탕으로 부동산에 새로운 사업적 가치를 더합니다. 이론에 머무르는 컨설팅이 아닌, 현장에서 검증하고 개선하는 실행 중심의 솔루션을 제공합니다.</p>
+    <div class="quote"><p><b>우리는 단순히 예쁜 숙소를 만드는 회사가 아닙니다.</b></p><p class="mut">고객이 선택하는 공간, 시장에서 경쟁력 있는 공간, 지속적으로 수익을 창출하는 공간을 만듭니다.</p></div>
+    <div class="aud">
+      <div><b>건물주에게</b><span>부동산의 새로운 수익 창출 기회</span></div>
+      <div><b>예비 창업자에게</b><span>체계적인 숙박사업 진입 전략</span></div>
+      <div><b>기존 숙박사업자에게</b><span>더 높은 경쟁력과 효율적인 운영 시스템</span></div>
     </div>
-    <blockquote><b>우리는 단순히 예쁜 숙소를 만드는 회사가 아닙니다.</b>고객이 선택하는 공간, 시장에서 경쟁력 있는 공간, 지속적으로 수익을 창출하는 공간을 만듭니다.<br><br>건물주에게는 부동산의 새로운 수익 창출 기회를, 예비 창업자에게는 체계적인 숙박사업 진입 전략을, 기존 숙박사업자에게는 더 높은 경쟁력과 효율적인 운영 시스템을 제공합니다.</blockquote>
-  </div>
-  <ul class="nums" aria-label="숫자로 보여주는 실행력">
-    <li><b>5<small>YEARS</small></b><span>숙박사업 실전 운영 경험</span></li>
-    <li><b>60<small>PROPERTIES</small></b><span>숙소 60개 운영 경험</span></li>
-    <li><b>2,500<small>만 원</small></b><span>단일 숙소 월매출 달성 사례</span></li>
-    <li class="one"><b>ONE-STOP<br>SOLUTION</b><span>사업성 분석부터 운영까지 통합 솔루션</span></li>
-  </ul>
-  <p class="nums-note">에이치런의 경쟁력은 이론이 아닌 실제 운영 경험에서 시작됩니다.</p>
-</div></section>
-
-<section id="strength"><div class="in">
-  <span class="kick">OUR STRENGTH</span>
-  <h2>에이치런만의 경쟁력</h2>
-  <div class="str">
-    <article><div class="n">01</div><h3>직접 운영으로 검증된 전문성</h3><p>컨설팅만 하는 회사가 아닙니다. 직접 숙소를 발굴하고, 투자하고, 기획하고, 운영하며 시장의 변화를 경험해 왔습니다. 실제 예약 데이터와 매출, 운영비, 고객 리뷰를 분석해 현실적인 사업 전략을 세웁니다.</p></article>
-    <article><div class="n">02</div><h3>부동산과 숙박사업을 연결</h3><p>좋은 부동산이 반드시 좋은 숙박사업이 되지는 않습니다. 입지, 건축물 용도, 인허가 가능성, 공간 구조, 관광 수요, 투자비, 예상 매출과 운영비를 종합해 숙박사업으로 전환했을 때의 가능성까지 판단합니다.</p></article>
-    <article><div class="n">03</div><h3>합법적이고 지속 가능한 사업 모델</h3><p>단기 수익보다 장기적으로 안정적인 구조를 추구합니다. 호스텔업과 외국인관광 도시민박업 등 유형별 특성과 관련 법규를 검토해, 물건과 사업자 조건에 맞는 방향을 제안합니다.</p></article>
-    <article><div class="n">04</div><h3>프리미엄 대형 숙소 기획</h3><p>가격 경쟁이 아닌, 고객이 높은 가격을 지불할 이유가 있는 공간을 만듭니다. 외국인·가족·단체 여행객의 수요에 맞춰 침실·욕실 구성, 동선, 인테리어, 편의시설까지 고객 경험과 수익성을 함께 설계합니다.</p></article>
-    <article><div class="n">05</div><h3>데이터 기반 매출 최적화</h3><p>감각에만 의존하지 않습니다. 시장 수요, 경쟁 숙소, 객단가(ADR), 가동률(OCC), 객실당 매출(RevPAR), 시즌별 예약 패턴을 분석해 가격 전략을 세우고 꾸준히 개선합니다.</p></article>
-    <article><div class="n">06</div><h3>시스템 기반의 효율적인 운영</h3><p>사업자가 모든 일을 직접 하지 않아도 되는 구조를 설계합니다. 예약, 게스트 응대, 청소, 시설 관리, 가격 조정, 정산까지 체계화해 여러 숙소로 확장할 수 있는 사업을 지향합니다.</p></article>
   </div>
 </div></section>
 
-<section class="biz" id="business"><div class="in">
-  <span class="kick">OUR BUSINESS</span>
-  <h2>주요 사업 영역</h2>
-  <p class="lead">숙박사업의 시작과 성장에 필요한 전 과정을 다섯 개 영역으로 함께합니다.</p>
-  <div class="bizg">
-    <article><div class="en">Hospitality Development</div><h3>숙박사업 개발 및 기획</h3><p>부동산의 잠재력을 분석하고 경쟁력 있는 숙박사업으로 발전시킵니다.</p>
-      <ul><li>입지 및 물건 분석</li><li>인허가 및 사업 가능성 검토</li><li>초기 투자비 및 예상 수익 분석</li><li>호스텔 개발 및 사업 기획</li><li>프리미엄 대형 숙소 개발</li><li>공간 구성 및 사업 콘셉트 설계</li></ul></article>
-    <article><div class="en">Space Branding &amp; Design</div><h3>공간 기획 및 숙소 브랜딩</h3><p>고객에게 선택받는 공간에는 분명한 이유가 있습니다.</p>
-      <ul><li>타깃 고객 및 시장 분석</li><li>숙소 콘셉트 및 브랜드 개발</li><li>공간 구성 및 인테리어 기획</li><li>가구·침구·비품 스타일링</li><li>숙소 촬영 및 콘텐츠 기획</li><li>숙박 플랫폼 리스팅 구축</li></ul></article>
-    <article><div class="en">Hospitality Management</div><h3>숙박시설 전문 운영 관리</h3><p>숙소의 경쟁력을 유지하고 안정적으로 운영합니다.</p>
-      <ul><li>에어비앤비·예약 플랫폼 관리</li><li>예약 및 게스트 커뮤니케이션</li><li>다이내믹 프라이싱</li><li>청소 및 시설 관리 시스템</li><li>리뷰 및 서비스 품질 관리</li><li>매출 분석 및 운영 정산</li></ul></article>
-    <article><div class="en">Business Consulting</div><h3>숙박사업 전문 컨설팅</h3><p>실제 운영 경험과 데이터로 시행착오를 줄이고 성공 가능성을 높입니다.</p>
-      <ul><li>신규 숙박사업 창업 컨설팅</li><li>계약 전 물건 및 사업성 분석</li><li>투자금 대비 수익성 분석</li><li>숙소 오픈 및 운영 시스템 구축</li><li>기존 숙소 매출 개선</li><li>다점포 확장 전략 수립</li></ul></article>
-    <article><div class="en">Education &amp; Community</div><h3>숙박사업 교육 및 커뮤니티</h3><p>현장에서 쌓은 경험과 노하우로 숙박사업자의 성장을 지원합니다.</p>
-      <ul><li>숙박사업 실전 창업 교육</li><li>물건 분석 및 수익률 분석 교육</li><li>숙소 브랜딩 및 운영 교육</li><li>숙박사업자 네트워크 구축</li><li>시장 정보 및 인사이트 공유</li></ul></article>
+<section class="ch" id="strength"><div class="in">
+  <div class="side"><span class="no">2장</span><h2>에이치런의 경쟁력</h2><p>경쟁력은 이론이 아닌 실제 운영 경험에서 시작됩니다.</p></div>
+  <div class="body">
+    <ul class="pts">
+      <li><b>직접 운영으로 검증된 전문성</b><span>직접 숙소를 발굴하고, 투자하고, 기획하고, 운영하며 시장의 변화를 겪어 왔습니다. 실제 예약 데이터와 매출, 운영비, 고객 리뷰로 현실적인 전략을 세웁니다.</span></li>
+      <li><b>부동산과 숙박사업을 연결</b><span>입지, 건축물 용도, 인허가 가능성, 공간 구조, 관광 수요, 투자비, 예상 매출과 운영비를 종합해 숙박사업으로 전환했을 때의 가능성까지 판단합니다.</span></li>
+      <li><b>합법적이고 지속 가능한 사업 모델</b><span>호스텔업과 외국인관광 도시민박업 등 유형별 특성과 법규를 검토해, 물건과 사업자 조건에 맞는 방향을 제안합니다.</span></li>
+      <li><b>프리미엄 대형 숙소 기획</b><span>외국인·가족·단체 여행객 수요에 맞춰 침실·욕실 구성, 동선, 인테리어, 편의시설까지 고객 경험과 수익성을 함께 설계합니다.</span></li>
+      <li><b>데이터 기반 매출 최적화</b><span>시장 수요, 경쟁 숙소, 시즌별 예약 패턴을 분석해 가격 전략을 세우고 꾸준히 개선합니다.</span><br><span class="kpi">ADR 객단가</span><span class="kpi">OCC 가동률</span><span class="kpi">RevPAR 객실당 매출</span></li>
+      <li><b>시스템 기반의 효율적인 운영</b><span>예약, 게스트 응대, 청소, 시설 관리, 가격 조정, 정산까지 체계화해 여러 숙소로 확장할 수 있는 구조를 만듭니다.</span></li>
+    </ul>
   </div>
 </div></section>
 
-<section id="process"><div class="in">
-  <span class="kick">OUR PROCESS</span>
-  <h2>에이치런의 사업 개발 프로세스</h2>
-  <ol class="proc">
-    <li><span class="st">STEP 01<br>DISCOVERY</span><b>가능성 발견</b><p>입지, 건물, 관광 수요, 인허가 가능성을 분석합니다.</p></li>
-    <li><span class="st">STEP 02<br>STRATEGY</span><b>사업 전략 수립</b><p>투자비, 예상 매출, 운영비, 손익분기점을 분석하고 사업 모델을 설계합니다.</p></li>
-    <li><span class="st">STEP 03<br>DEVELOPMENT</span><b>공간 개발</b><p>수요와 수익성을 고려해 공간을 기획하고 브랜드를 구축합니다.</p></li>
-    <li><span class="st">STEP 04<br>LAUNCH</span><b>숙소 오픈</b><p>플랫폼 등록, 가격 전략, 운영 매뉴얼, 마케팅 등 오픈 시스템을 만듭니다.</p></li>
-    <li><span class="st">STEP 05<br>MANAGEMENT</span><b>전문 운영</b><p>예약, 고객 응대, 청소, 시설 관리 등 안정적인 운영 체계를 마련합니다.</p></li>
-    <li><span class="st">STEP 06<br>GROWTH</span><b>수익 개선 및 성장</b><p>운영 데이터를 분석해 매출을 개선하고 새로운 성장 기회를 찾습니다.</p></li>
-  </ol>
-</div></section>
-
-<style>
-.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
-.card{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--ink);border-radius:4px 4px 14px 14px;padding:24px 22px 26px}
-.card .n{font-size:14px;font-weight:800;color:var(--pt);letter-spacing:.02em}
-.card h3{font-size:21px;margin:6px 0 10px;letter-spacing:-.01em}
-.card p{margin:0 0 14px;color:var(--muted);font-size:15.5px}
-.card ul{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:15px}
-.card li{display:flex;gap:8px}.card li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-top:10px}
-@media(max-width:980px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.svc{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="service" class="biz"><div class="in">
-  <span class="kick">BUSINESS CONSULTING</span>
-  <h2>컨설팅은 네 단계로 진행합니다</h2>
-  <p class="lead">필요한 단계만 골라 받으셔도 됩니다. 단계마다 결과물을 문서로 정리해 드려서, 이후 운영에도 그대로 쓰실 수 있습니다.</p>
-  <div class="svc">
-    <article class="card"><div class="n">STEP 1</div><h3>숙소 분석</h3><p>계약 전에 이 집이 숙소로 맞는지 봅니다.</p>
-      <ul><li>입지·급지 분석</li><li>매물 체크리스트와 건축물대장 확인</li><li>예상 매출 계산</li><li>계약 특약 검토</li></ul></article>
-    <article class="card"><div class="n">STEP 2</div><h3>허가 세팅</h3><p>영업 허가에 필요한 것을 빠짐없이 준비합니다.</p>
-      <ul><li>허가 절차와 서류 안내</li><li>소방물품 구매 리스트</li><li>실별 피난안내도 제작</li><li>숙소 매뉴얼·요금표</li></ul></article>
-    <article class="card"><div class="n">STEP 3</div><h3>공간 기획</h3><p>게스트가 머물고 싶은 공간으로 바꿉니다.</p>
-      <ul><li>컨셉 제안 (AS-IS → TO-BE)</li><li>공간별 공정 가이드</li><li>주방·싱크대 레이아웃</li><li>도면 기반 3D 미리보기</li></ul></article>
-    <article class="card"><div class="n">STEP 4</div><h3>매출 최적화</h3><p>오픈 후 예약이 꾸준히 들어오게 만듭니다.</p>
-      <ul><li>숙소 등록과 상세페이지</li><li>자동 메시지·게스트 응대</li><li>요금 설정과 매출 정리</li><li>후기·슈퍼호스트 관리</li></ul></article>
+<section class="ch alt" id="business"><div class="in">
+  <div class="side"><span class="no">3장</span><h2>주요 사업 영역</h2><p>숙박사업의 시작과 성장에 필요한 전 과정을 다섯 개 영역으로 함께합니다.</p></div>
+  <div class="body">
+    <table class="biz">
+      <tr><th><span>Hospitality Development</span><b>숙박사업 개발 및 기획</b><p>부동산의 잠재력을 분석하고 경쟁력 있는 숙박사업으로 발전시킵니다.</p></th>
+        <td><ul><li>입지 및 물건 분석</li><li>인허가 및 사업 가능성 검토</li><li>초기 투자비 및 예상 수익 분석</li><li>호스텔 개발 및 사업 기획</li><li>프리미엄 대형 숙소 개발</li><li>공간 구성 및 사업 콘셉트 설계</li></ul></td></tr>
+      <tr><th><span>Space Branding &amp; Design</span><b>공간 기획 및 숙소 브랜딩</b><p>고객에게 선택받는 공간에는 분명한 이유가 있습니다.</p></th>
+        <td><ul><li>타깃 고객 및 시장 분석</li><li>숙소 콘셉트 및 브랜드 개발</li><li>공간 구성 및 인테리어 기획</li><li>가구·침구·비품 스타일링</li><li>숙소 촬영 및 콘텐츠 기획</li><li>숙박 플랫폼 리스팅 구축</li></ul></td></tr>
+      <tr><th><span>Hospitality Management</span><b>숙박시설 전문 운영 관리</b><p>숙소의 경쟁력을 유지하고 안정적으로 운영합니다.</p></th>
+        <td><ul><li>에어비앤비·예약 플랫폼 관리</li><li>예약 및 게스트 커뮤니케이션</li><li>다이내믹 프라이싱</li><li>청소 및 시설 관리 시스템</li><li>리뷰 및 서비스 품질 관리</li><li>매출 분석 및 운영 정산</li></ul></td></tr>
+      <tr><th><span>Business Consulting</span><b>숙박사업 전문 컨설팅</b><p>실제 운영 경험과 데이터로 시행착오를 줄이고 성공 가능성을 높입니다.</p></th>
+        <td><ul><li>신규 숙박사업 창업 컨설팅</li><li>계약 전 물건 및 사업성 분석</li><li>투자금 대비 수익성 분석</li><li>숙소 오픈 및 운영 시스템 구축</li><li>기존 숙소 매출 개선</li><li>다점포 확장 전략 수립</li></ul></td></tr>
+      <tr><th><span>Education &amp; Community</span><b>숙박사업 교육 및 커뮤니티</b><p>현장에서 쌓은 경험과 노하우로 숙박사업자의 성장을 지원합니다.</p></th>
+        <td><ul><li>숙박사업 실전 창업 교육</li><li>물건 분석 및 수익률 분석 교육</li><li>숙소 브랜딩 및 운영 교육</li><li>숙박사업자 네트워크 구축</li><li>시장 정보 및 인사이트 공유</li></ul></td></tr>
+    </table>
   </div>
-  <div class="acts" style="margin-top:28px;align-items:center"><a class="btn dark" href="consult.html">컨설팅 신청</a><a class="btn line" href="coach.html">1:1 코칭 신청</a><a class="btn line" href="revenue.html">예상 매출 계산기</a><a class="btn line" href="hostel.html">호스텔 매물 판별기</a><a class="btn line" href="portfolio.html">포트폴리오 보기</a><span style="color:var(--muted);font-size:15px">짧게 점검만 필요하면 1:1 코칭 (줌 1시간 20만 원)</span></div>
 </div></section>
 
-<style>
-.bed{background:var(--ink);color:#f6f2ec}
-.bed .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center}
-.bed .lead{color:#d8ccbf}
-.bed .acts{margin-top:26px}
-.bed .btn.dark{background:#f6f2ec;color:var(--ink);border-color:#f6f2ec}
-.bed .btn.line{color:#f6f2ec;border-color:#8a7b6d}
-.price{background:#3a332e;border:1px solid #4a423b;border-radius:16px;padding:8px 20px}
-.price div{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px dashed #5a5047;font-size:15.5px}
-.price div:last-child{border:0}
-.price span:last-child{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
-.price small{display:block;color:#b9aa9a;font-size:13px}
-@media(max-width:860px){.bed .in{grid-template-columns:minmax(0,1fr)}}
-</style>
+<section class="ch" id="process"><div class="in">
+  <div class="side"><span class="no">4장</span><h2>사업 개발 프로세스</h2><p>가능성 발견부터 수익 개선까지 여섯 단계로 진행합니다.</p></div>
+  <div class="body">
+    <ol class="steps">
+      <li><b><small>Discovery</small>가능성 발견</b><p>입지, 건물, 관광 수요, 인허가 가능성을 분석합니다.</p></li>
+      <li><b><small>Strategy</small>사업 전략 수립</b><p>투자비, 예상 매출, 운영비, 손익분기점을 분석하고 사업 모델을 설계합니다.</p></li>
+      <li><b><small>Development</small>공간 개발</b><p>수요와 수익성을 고려해 공간을 기획하고 브랜드를 구축합니다.</p></li>
+      <li><b><small>Launch</small>숙소 오픈</b><p>플랫폼 등록, 가격 전략, 운영 매뉴얼, 마케팅 등 사업 개시 시스템을 만듭니다.</p></li>
+      <li><b><small>Management</small>전문 운영</b><p>예약, 고객 응대, 청소, 시설 관리 등 안정적인 운영 체계를 마련합니다.</p></li>
+      <li><b><small>Growth</small>수익 개선 및 성장</b><p>운영 데이터를 분석해 매출을 개선하고 새로운 성장 기회를 찾습니다.</p></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="ch alt" id="service"><div class="in">
+  <div class="side"><span class="no">5장</span><h2>창업 컨설팅</h2><p>필요한 단계만 골라 받으셔도 됩니다. 단계마다 결과물을 문서로 드려 운영에도 그대로 쓰실 수 있습니다.</p></div>
+  <div class="body">
+    <div class="svc">
+      <article><div class="n">1단계</div><h4>숙소 분석</h4><p>계약 전에 이 집이 숙소로 맞는지 봅니다.</p>
+        <ul><li>입지·급지 분석</li><li>매물 체크리스트와 건축물대장 확인</li><li>예상 매출 계산</li><li>계약 특약 검토</li></ul></article>
+      <article><div class="n">2단계</div><h4>허가 세팅</h4><p>영업 허가에 필요한 것을 빠짐없이 준비합니다.</p>
+        <ul><li>허가 절차와 서류 안내</li><li>소방물품 구매 리스트</li><li>실별 피난안내도 제작</li><li>숙소 매뉴얼·요금표</li></ul></article>
+      <article><div class="n">3단계</div><h4>공간 기획</h4><p>게스트가 머물고 싶은 공간으로 바꿉니다.</p>
+        <ul><li>컨셉 제안 (AS-IS → TO-BE)</li><li>공간별 공정 가이드</li><li>주방·싱크대 레이아웃</li><li>도면 기반 3D 미리보기</li></ul></article>
+      <article><div class="n">4단계</div><h4>매출 최적화</h4><p>오픈 후 예약이 꾸준히 들어오게 만듭니다.</p>
+        <ul><li>숙소 등록과 상세페이지</li><li>자동 메시지·게스트 응대</li><li>요금 설정과 매출 정리</li><li>후기·슈퍼호스트 관리</li></ul></article>
+    </div>
+    <div class="acts" style="margin-top:28px"><a class="btn dark" href="consult.html">컨설팅 신청</a><a class="btn line" href="coach.html">1:1 코칭 신청</a><a class="btn line" href="revenue.html">예상 매출 계산</a><a class="btn line" href="portfolio.html">컨설팅 사례 보기</a></div>
+    <p class="note">짧게 점검만 필요하면 1:1 코칭 (줌 1시간 20만 원)</p>
+  </div>
+</div></section>
+
 <section class="bed" id="bedding"><div class="in">
   <div>
-    <h2>매트리스·침구 주문,<br>수량만 넣으면 바로 됩니다</h2>
-    <p class="lead">침대 수와 교체 배수를 넣으면 커버·이불·베개·타올 수량이 자동으로 채워지고, 정식 견적서 양식으로 받아 볼 수 있습니다. 마음에 드시면 그 화면에서 바로 주문 신청까지 됩니다.</p>
-    <div class="acts">
-      <a class="btn dark" href="quote.html">주문하러 가기</a>
-      <a class="btn line" href="quote.html#bedding">침구만 보기</a>
-    </div>
+    <h2>매트리스·침구 주문</h2>
+    <p>침대 수와 교체 배수를 넣으면 커버·이불·베개·타올 수량이 자동으로 채워지고, 정식 견적서 양식으로 받아 볼 수 있습니다. 그 화면에서 바로 주문 신청까지 됩니다.</p>
+    <div class="acts"><a class="btn dark" href="quote.html">주문하러 가기</a><a class="btn line" href="buylist.html">호스트 물품 구매리스트</a></div>
   </div>
-  <div class="price" aria-label="견적 기준">
-    <div><span>매트리스·파운데이션<small>싱글 · 슈퍼싱글 · 퀸 · 킹</small></span><span>부가세 포함</span></div>
-    <div><span>배송<small>매트리스·파운데이션 기준</small></span><span>서울 무료 · 지방 개당 6만원</span></div>
-    <div><span>호텔식 침구·타올<small>커버 · 이불솜 · 베개 · 세면·바스타올</small></span><span>부가세 별도</span></div>
-    <div><span>침구 배송비</span><span>없음</span></div>
-  </div>
+  <table class="price" aria-label="주문 기준">
+    <tr><td>매트리스·파운데이션<small>싱글 · 슈퍼싱글 · 퀸 · 킹</small></td><td>부가세 포함</td></tr>
+    <tr><td>배송<small>매트리스·파운데이션 기준</small></td><td>서울 무료 · 지방 개당 6만 원</td></tr>
+    <tr><td>호텔식 침구·타올<small>커버 · 이불솜 · 베개 · 세면·바스타올</small></td><td>부가세 별도</td></tr>
+    <tr><td>침구 배송비</td><td>없음</td></tr>
+  </table>
 </div></section>
 
-<style>
-.phil{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:36px 0 0;padding:0;list-style:none}
-.phil li{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 18px}
-.phil .en{display:block;font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--pt)}
-.phil b{display:block;font-size:19px;margin:4px 0 8px}
-.phil p{margin:0;color:var(--muted);font-size:15px}
-@media(max-width:980px){.phil{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.phil{grid-template-columns:minmax(0,1fr)}}
-.vision{margin-top:clamp(40px,6vw,72px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start;padding-top:clamp(32px,5vw,56px);border-top:1px solid var(--line)}
-.vision .lead+.lead{margin-top:14px}
-.vision .why{font-size:clamp(20px,2.2vw,24px);font-weight:700;line-height:1.5;margin:22px 0 0;letter-spacing:-.01em}
-@media(max-width:860px){.vision{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="philosophy"><div class="in">
-  <span class="kick">OUR PHILOSOPHY</span>
-  <h2>우리가 일하는 방식</h2>
-  <ul class="phil">
-    <li><span class="en">LEGAL</span><b>합법성</b><p>지속 가능한 사업은 올바른 사업 구조에서 시작됩니다.</p></li>
-    <li><span class="en">PROFITABILITY</span><b>수익성</b><p>아름다운 공간을 넘어 경제적 가치를 창출하는 공간을 만듭니다.</p></li>
-    <li><span class="en">HOSPITALITY</span><b>고객 경험</b><p>고객의 만족이 숙소의 브랜드가 되고, 브랜드의 경쟁력이 수익으로 이어집니다.</p></li>
-    <li><span class="en">SYSTEM</span><b>시스템</b><p>개인의 노동력에 의존하지 않고 지속적으로 성장하는 운영 구조를 만듭니다.</p></li>
-    <li><span class="en">PARTNERSHIP</span><b>동반 성장</b><p>일회성 컨설팅을 넘어 고객과 함께 성장하는 비즈니스 파트너를 지향합니다.</p></li>
-  </ul>
-  <div class="vision">
-    <div>
-      <span class="kick">OUR VISION</span>
-      <h2>대한민국 숙박사업의<br>새로운 기준을 만듭니다</h2>
-    </div>
-    <div>
-      <p class="lead">에이치런은 단순한 숙소 운영을 넘어 부동산, 관광, 공간, 기술을 연결하는 호스피탈리티 전문 기업으로 성장하고자 합니다.</p>
-      <p class="lead">프리미엄 대형 숙소와 호스텔을 중심으로 차별화된 숙박 브랜드를 개발하고, 변화하는 관광시장에 대응하는 새로운 사업 모델을 연구합니다. 나아가 의료관광, 뷰티, 웰니스 등 다양한 관광산업과 숙박을 연결해 새로운 고객 경험과 사업 기회를 만들어가겠습니다.</p>
-      <p class="why">공간이 가진 가능성을 발견하고, 그 가능성을 지속 가능한 비즈니스로 완성하는 기업. 그것이 에이치런이 존재하는 이유입니다.</p>
+<section class="ch" id="philosophy"><div class="in">
+  <div class="side"><span class="no">6장</span><h2>일하는 방식과 비전</h2><p>대한민국 숙박사업의 새로운 기준을 만듭니다.</p></div>
+  <div class="body">
+    <table class="values">
+      <tr><th><small>Legal</small>합법성</th><td>지속 가능한 사업은 올바른 사업 구조에서 시작됩니다.</td></tr>
+      <tr><th><small>Profitability</small>수익성</th><td>아름다운 공간을 넘어 경제적 가치를 창출하는 공간을 만듭니다.</td></tr>
+      <tr><th><small>Hospitality</small>고객 경험</th><td>고객의 만족이 숙소의 브랜드가 되고, 브랜드의 경쟁력이 수익으로 이어집니다.</td></tr>
+      <tr><th><small>System</small>시스템</th><td>개인의 노동력에 의존하지 않고 지속적으로 성장하는 운영 구조를 만듭니다.</td></tr>
+      <tr><th><small>Partnership</small>동반 성장</th><td>일회성 컨설팅을 넘어 고객과 함께 성장하는 비즈니스 파트너를 지향합니다.</td></tr>
+    </table>
+    <div class="vision">
+      <p>에이치런은 부동산, 관광, 공간, 기술을 연결하는 호스피탈리티 전문 기업으로 성장하고자 합니다. 프리미엄 대형 숙소와 호스텔을 중심으로 차별화된 숙박 브랜드를 개발하고, 의료관광·뷰티·웰니스 등 다양한 관광산업과 숙박을 연결해 새로운 고객 경험과 사업 기회를 만들어가겠습니다.</p>
+      <p>공간이 가진 가능성을 발견하고, 그 가능성을 지속 가능한 비즈니스로 완성하는 기업. 그것이 에이치런이 존재하는 이유입니다.</p>
     </div>
   </div>
 </div></section>
 
-<style>
-.contact .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
-.cbox{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:8px 24px}
-.cbox div{display:grid;grid-template-columns:6em minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
-.cbox div:last-child{border:0}
-.cbox dt{color:var(--muted);font-size:15px}.cbox dd{margin:0;font-weight:700;overflow-wrap:anywhere}
-.cbox a{color:var(--acc2)}
-.asks{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:8px;font-weight:700}
-.asks li{display:flex;gap:10px}.asks li::before{content:"Q";flex:none;width:24px;height:24px;border-radius:50%;background:var(--pt);color:#fff;font-size:13px;display:grid;place-items:center;margin-top:2px}
-@media(max-width:860px){.contact .in{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="contact" id="contact"><div class="in">
-  <div>
-    <span class="kick">WORK WITH US</span>
-    <h2>당신의 공간에는 아직 발견되지 않은 가치가 있습니다</h2>
-    <ul class="asks"><li>숙박사업을 시작하고 싶으신가요?</li><li>보유한 부동산의 수익성을 높이고 싶으신가요?</li><li>기존 숙소의 매출과 운영 방식을 개선하고 싶으신가요?</li></ul>
-    <p class="lead">에이치런이 공간의 가능성부터 사업의 성장까지 함께하겠습니다. 관심 있는 지역이나 매물, 준비 단계를 함께 알려 주시면 더 빠르게 안내해 드릴 수 있습니다.</p>
-    <div class="acts" style="margin-top:24px"><a class="btn dark" href="http://pf.kakao.com/_xcbxmNn/chat" target="_blank" rel="noopener">카카오톡으로 문의하기</a><a class="btn line" href="consult.html">컨설팅 신청서</a></div>
+<section class="ch alt" id="contact"><div class="in">
+  <div class="side"><span class="no">7장</span><h2>함께 검토해 보세요</h2><p>당신의 공간에는 아직 발견되지 않은 가치가 있습니다.</p></div>
+  <div class="body">
+    <ul class="qs"><li>숙박사업을 시작하고 싶으신가요?</li><li>보유한 부동산의 수익성을 높이고 싶으신가요?</li><li>기존 숙소의 매출과 운영 방식을 개선하고 싶으신가요?</li></ul>
+    <p>관심 있는 지역이나 매물, 준비 단계를 함께 알려 주시면 더 빠르게 안내해 드릴 수 있습니다.</p>
+    <div class="acts"><a class="btn dark" href="http://pf.kakao.com/_xcbxmNn/chat" target="_blank" rel="noopener">카카오톡으로 문의하기</a><a class="btn line" href="consult.html">컨설팅 신청서 작성</a></div>
+    <dl class="cbox">
+      <div><dt>카카오톡</dt><dd><a href="http://pf.kakao.com/_xcbxmNn/chat" target="_blank" rel="noopener">에이치런 채널</a></dd></div>
+      <div><dt>신청</dt><dd><a href="consult.html">컨설팅</a> · <a href="coach.html">1:1 코칭</a></dd></div>
+      <div><dt>이메일</dt><dd><a href="mailto:ria@hrun.kr">ria@hrun.kr</a></dd></div>
+    </dl>
   </div>
-  <dl class="cbox">
-    <div><dt>카카오톡</dt><dd><a href="http://pf.kakao.com/_xcbxmNn/chat" target="_blank" rel="noopener">에이치런 채널 (pf.kakao.com/_xcbxmNn)</a></dd></div>
-    <div><dt>컨설팅</dt><dd><a href="consult.html">컨설팅 신청</a> · <a href="coach.html">1:1 코칭 신청</a></dd></div>
-    <div><dt>이메일</dt><dd><a href="mailto:ria@hrun.kr">ria@hrun.kr</a></dd></div>
-  </dl>
 </div></section>
 
-<style>
-footer{border-top:1px solid var(--line);padding:32px 0 44px;font-size:14px;color:var(--muted)}
-footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
-footer b{color:var(--ink)}
-footer p{margin:0 0 4px}
-</style>
 <footer><div class="in">
   <div>
     <p><b>주식회사 에이치런 (H RUN)</b></p>
     <p>대표 안진영 · 사업자등록번호 472-88-03194</p>
     <p>충청북도 청주시 청원구 오동로 132 (오동동)</p>
   </div>
-  <div><p><b>H.run — 공간을 넘어, 비즈니스를 설계합니다.</b></p><p>© <span id="y">2026</span> H RUN. All rights reserved.</p></div>
+  <div><p class="motto">공간을 넘어, 비즈니스를 설계합니다.</p><p>© <span id="y">2026</span> H RUN. All rights reserved.</p></div>
 </div></footer>
 
 <script>{document.getElementById("y").textContent=new Date().getFullYear();}</script>

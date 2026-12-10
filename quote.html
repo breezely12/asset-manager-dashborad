@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f6f2ec">
+<meta name="theme-color" content="#F3F4F1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="매트리스·침구 주문">
@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://hrun.kr/og.png">
 <meta property="og:description" content="수량만 넣으면 견적서가 바로 나오고, 그 자리에서 발주 신청까지.">
 <meta property="og:url" content="https://hrun.kr/quote.html">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f2925'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' font-size='30' fill='%23f6f2ec' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316243B'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' font-size='30' fill='%23f6f2ec' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
   /* VOICE: 차분하고 정확한 업무 도구 — 숙소 창업자에게 건네는 종이 견적서
@@ -31,8 +31,8 @@
      COLOUR and TYPE: 베이지 종이 + 잉크 브라운, Pretendard 계열
      LAYOUT: 1120px, 900px 이하 한 줄, 640px 이하 하단 합계 바 */
   :root {
-    --bg: #f6f2ec; --paper: #fffdf9; --cat: #efe6dc; --ink: #2f2925; --muted: #8a7b6d;
-    --line: #e4dbd0; --accent: #a8876a; --accent-dark: #7d6249; --warn: #b3261e; --amber: #fbefd5; --ok: #e3efe2; --okInk: #2f5a32;
+    --bg: #F3F4F1; --paper: #FFFFFF; --cat: #E7EBEE; --ink: #16243B; --muted: #5A6676;
+    --line: #D5DBE1; --accent: #5B7590; --accent-dark: #2C4A68; --warn: #b3261e; --amber: #E8EEF3; --ok: #e3efe2; --okInk: #1E6B5A;
   }
   * { box-sizing: border-box; min-width: 0; }
   body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
@@ -51,19 +51,19 @@
   th { font-weight: 500; color: var(--muted); font-size: 14px; padding: 16px 12px; border-bottom: 1.5px solid var(--ink); }
   td { padding: 10px 12px; border-bottom: 1px solid var(--line); font-size: 15px; }
   tr:last-child td { border-bottom: none; }
-  td.cat { background: var(--cat); text-align: center; font-weight: 700; border-bottom: 1px solid #d6c8b8; width: 24%; }
+  td.cat { background: var(--cat); text-align: center; font-weight: 700; border-bottom: 1px solid #C9D1DA; width: 24%; }
   td.cat small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; margin-top: 4px; }
   td.size { text-align: center; width: 16%; }
   td.price { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; width: 18%; white-space: nowrap; }
   td.qty { text-align: center; width: 22%; }
   td.line { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); width: 20%; white-space: nowrap; }
-  tr.active td:not(.cat) { background: #fbf4ea; }
+  tr.active td:not(.cat) { background: #F1F4F6; }
   tr.active td.line { color: var(--ink); font-weight: 700; }
 
   .stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
   .stepper button { width: 34px; height: 34px; border: none; background: transparent; font-size: 18px; color: var(--accent-dark); cursor: pointer; }
   .stepper button:hover { background: var(--cat); }
-  .stepper button:disabled { color: #cfc4b8; cursor: default; background: transparent; }
+  .stepper button:disabled { color: #C2CBD5; cursor: default; background: transparent; }
   .stepper input { width: 46px; height: 34px; border: none; border-left: 1px solid var(--line); border-right: 1px solid var(--line); text-align: center; font-size: 15px; font-family: inherit; color: var(--ink); -moz-appearance: textfield; }
   .stepper input::-webkit-outer-spin-button, .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
   .stepper input:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
@@ -107,7 +107,7 @@
   .tabs button em { font-style: normal; font-size: 12px; margin-left: 6px; padding: 2px 7px; border-radius: 99px; background: var(--accent); color: #fff; font-weight: 700; }
   .tabs button em:empty { display: none; }
   .pane[hidden] { display: none; }
-  tr.grp td { background: var(--cat); font-weight: 700; padding: 11px 14px; border-bottom: 1px solid #d6c8b8; }
+  tr.grp td { background: var(--cat); font-weight: 700; padding: 11px 14px; border-bottom: 1px solid #C9D1DA; }
   td.item { text-align: left; padding-left: 16px; }
   td.item small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
   .sumhead { font-size: 13px; color: var(--muted); margin: 10px 0 2px; font-weight: 700; }
@@ -138,6 +138,7 @@
   .note { color: var(--muted); font-size: 14px; margin-top: 18px; }
   .warnbox { padding: 12px 14px; border-radius: 10px; background: var(--amber); font-size: 14px; margin: 0 0 16px; }
 </style>
+<link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="gnav.css">
 <script src="gnav.js" defer></script>
 </head>
@@ -278,7 +279,7 @@
     .qt th { color: var(--ink); background: var(--cat); font-weight: 700; white-space: nowrap; }
     .qt td.l { text-align: left; overflow-wrap: anywhere; } .qt td.r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .qt td.s { white-space: nowrap; } .qt td.n { color: var(--muted); font-size: 12px; }
-    .qt tr.sec td { background: #f8f2ea; font-weight: 700; text-align: left; }
+    .qt tr.sec td { background: #F1F4F6; font-weight: 700; text-align: left; }
     .qt tr.fin td { font-weight: 700; border-top: 2px solid var(--ink); }
     .qt col.c1 { width: 34% } .qt col.c2 { width: 13% } .qt col.c3 { width: 8% } .qt col.c4 { width: 14% } .qt col.c5 { width: 16% } .qt col.c6 { width: 15% }
     .qnote { font-size: 13px; color: var(--muted); margin: 12px 0 0; line-height: 1.7; }
@@ -316,11 +317,11 @@
   .pipe button:last-child { border-right: 0; }
   .pipe button b { font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
   .pipe button span { font-size: 13px; color: var(--muted); }
-  .pipe button.on { background: var(--ink); color: #fff; } .pipe button.on span { color: #e8ddd0; }
+  .pipe button.on { background: var(--ink); color: #fff; } .pipe button.on span { color: #DCE2E8; }
   .adgrid { display: grid; grid-template-columns: minmax(0,1fr) 340px; gap: 22px; align-items: start; }
   .list { font-size: 15px; }
   .list td { vertical-align: top; }
-  .list tr.click { cursor: pointer; } .list tr.click:hover td { background: #fbf4ea; }
+  .list tr.click { cursor: pointer; } .list tr.click:hover td { background: #F1F4F6; }
   .ok-item { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 14px; }
   .ok-item input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--accent-dark); flex: none; }
   @media (max-width: 900px) { .adgrid { grid-template-columns: minmax(0,1fr); } }
@@ -407,7 +408,7 @@
     .fgrid { grid-template-columns: minmax(0,1fr); }
     #pane-mat th.cat-h, #pane-mat td.cat { display: none; }
     #pane-mat tr.sec { display: table-row; }
-    #pane-mat tr.sec td { background: var(--cat); font-weight: 700; padding: 12px 14px; border-bottom: 1px solid #d6c8b8; }
+    #pane-mat tr.sec td { background: var(--cat); font-weight: 700; padding: 12px 14px; border-bottom: 1px solid #C9D1DA; }
     #pane-mat tr.sec td small { font-weight: 400; color: var(--muted); margin-left: 6px; font-size: 13px; }
     .pane td, .pane th { padding: 8px 8px; font-size: 15px; }
     .pane th.line, .pane td.line { display: none; }
@@ -729,8 +730,8 @@
     const S = 2, W = 820, P = 48;
     const FONT = '"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
     const cv = document.createElement("canvas"); cv.width = W * S; cv.height = 6000 * S;
-    const g = cv.getContext("2d"); g.scale(S, S); g.fillStyle = "#fffdf9"; g.fillRect(0, 0, W, 6000);
-    const C = { ink: "#2f2925", muted: "#8a7b6d", line: "#e4dbd0", cat: "#efe6dc" };
+    const g = cv.getContext("2d"); g.scale(S, S); g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, W, 6000);
+    const C = { ink: "#16243B", muted: "#5A6676", line: "#D5DBE1", cat: "#E7EBEE" };
     const text = (t, x, y, { size = 15, weight = 400, color = C.ink, align = "left", max } = {}) => {
       t = String(t); g.font = `${weight} ${size}px ${FONT}`; g.fillStyle = color; g.textAlign = align; g.textBaseline = "middle";
       if (max && g.measureText(t).width > max) { while (t.length > 1 && g.measureText(t + "…").width > max) t = t.slice(0, -1); t += "…"; }
@@ -904,7 +905,7 @@
     list[o.id] = { ...rest, ...p };
     try { await saveHost(o.hostId, list); return true; } catch { alert2("저장하지 못했어요. 다시 시도해주세요."); return false; }
   }
-  const alert2 = m => { const t = document.createElement("div"); t.textContent = m; t.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2f2925;color:#fff;padding:12px 18px;border-radius:10px;z-index:60;font-size:15px"; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); };
+  const alert2 = m => { const t = document.createElement("div"); t.textContent = m; t.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#16243B;color:#fff;padding:12px 18px;border-radius:10px;z-index:60;font-size:15px"; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); };
   function openOrder(key) {
     const o = find(key); if (!o) return closeDlg(); openKey = key;
     const idx = FLOW.indexOf(o.status), times = { req: o.createdAt, ok: o.approvedAt, sent: o.sentAt, ship: o.shippedAt, done: o.deliveredAt };

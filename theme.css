@@ -1,0 +1,22 @@
+/* 에이치런 공통 테마 — 부동산·투자 리포트 톤
+   잉크 네이비 + 수익/승인 틸 + 경고 레드, 쿨그레이 종이.
+   제목은 명조(Noto Serif KR), 본문은 IBM Plex Sans KR, 숫자는 고정폭 숫자. */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700;900&display=swap");
+
+:root{
+  --bg:#F3F4F1; --paper:#FFFFFF; --cat:#E7EBEE; --ink:#16243B; --muted:#5A6676;
+  --line:#D5DBE1; --acc:#5B7590; --acc2:#2C4A68; --pt:#1E6B5A;
+  --ok:#1E6B5A; --warn:#A8321F; --red:#A8321F; --blue:#2C4A68;
+  --serif:"Noto Serif KR","Nanum Myeongjo",serif;
+  --sans:"IBM Plex Sans KR","Pretendard","Apple SD Gothic Neo",system-ui,sans-serif;
+}
+html body{font-family:var(--sans);background:var(--bg);color:var(--ink);letter-spacing:-.005em}
+html body h1,html body h2{font-family:var(--serif);font-weight:700;letter-spacing:-.02em}
+html body h3{letter-spacing:-.01em}
+html body :is(b,strong,td,th,.num,input){font-variant-numeric:tabular-nums}
+html body .btn{border-radius:6px;font-family:var(--sans)}
+html body .btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+html body .btn.dark:hover{background:#0F1A2C}
+html body .eyebrow{border-radius:4px;background:var(--cat);color:var(--acc2);letter-spacing:0}
+html body input,html body select,html body textarea{font-family:var(--sans)}
+html body ::selection{background:#CFE3DC}
