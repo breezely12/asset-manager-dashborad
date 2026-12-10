@@ -69,6 +69,15 @@
   .ctrl select { min-height:40px; border:1px solid var(--line); border-radius:8px; padding:6px 10px; font:inherit; font-size:15px; background:#fff; }
   .ctrl .meta { flex:1 1 220px; font-size:14px; color:var(--muted); }
 
+  .vtabs { display:flex; gap:6px; margin-bottom:18px; border-bottom:1px solid var(--line); }
+  .vtabs button { border:0; background:transparent; font:inherit; font-size:15px; padding:10px 14px; cursor:pointer; color:var(--muted); border-bottom:2px solid transparent; margin-bottom:-1px; }
+  .vtabs button.on { color:var(--ink); font-weight:700; border-bottom-color:var(--ink); }
+  .lbox { background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:18px; }
+  .lbox textarea { width:100%; min-height:140px; margin-top:8px; border:1px solid var(--line); border-radius:8px; padding:10px 12px; font:inherit; font-size:15px; background:#fff; resize:vertical; }
+  .lrow { display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-top:10px; }
+  .lrow .src { font-size:13px; color:var(--muted); overflow-wrap:anywhere; flex:1 1 100%; }
+  .lrow .lk { font-weight:700; font-size:16px; overflow-wrap:anywhere; }
+  .lrow .bad { color:var(--warn); font-size:14px; }
   /* 견적서 */
   .quote { background:var(--paper); border:2px solid var(--ink); padding:clamp(16px,3vw,32px); }
   .quote h3 { text-align:center; letter-spacing:.6em; font-size:26px; margin:0 0 18px; padding-left:.6em; }
@@ -107,7 +116,7 @@
   <section class="gate" id="gate">
     <a class="logo" href="./"><i>H</i>에이치런</a>
     <h1 style="margin-top:20px">관리자 로그인</h1>
-    <p>매트리스·침구 발주 신청과 견적서를 보는 관리자 전용 화면입니다.</p>
+    <p>발주 신청·견적서 확인과 쿠팡 파트너스 링크 만들기를 하는 관리자 전용 화면입니다.</p>
     <form id="loginForm">
       <label for="pw" class="small">관리자 비밀번호</label>
       <input id="pw" type="password" autocomplete="current-password" required>
@@ -120,7 +129,7 @@
     <div class="top">
       <div>
         <a class="logo" href="./" style="margin-bottom:14px"><i>H</i>에이치런</a>
-        <h1>발주 신청 관리</h1>
+        <h1>에이치런 관리자</h1>
         <p class="sub" id="stamp">불러오는 중…</p>
       </div>
       <div class="tools">
@@ -130,11 +139,26 @@
         <button class="btn" id="logout">로그아웃</button>
       </div>
     </div>
+    <div class="vtabs" role="tablist">
+      <button role="tab" data-v="orders" class="on" aria-selected="true">발주 신청</button>
+      <button role="tab" data-v="links" aria-selected="false">파트너스 링크 만들기</button>
+    </div>
+    <div id="vOrders">
     <div class="pipe" id="pipe"></div>
     <input class="search" id="search" type="search" placeholder="숙소명·받는 분·연락처 검색" aria-label="신청 검색">
     <table class="list"><thead><tr><th>신청일</th><th>숙소 / 받는 분</th><th>품목</th><th class="r">금액</th><th>상태</th></tr></thead><tbody id="rows"></tbody></table>
     <p class="empty hidden" id="noRows">해당하는 신청이 없어요.</p>
     <p class="small note">송장번호·관리 메모는 구글 시트에서 고치면 새로고침 후 여기에 보여요.</p>
+    </div>
+    <div id="vLinks" class="hidden">
+      <div class="lbox">
+        <label for="lIn"><b>쿠팡 상품 주소</b> <span class="small">한 줄에 하나씩, 최대 20개</span></label>
+        <textarea id="lIn" placeholder="https://www.coupang.com/vp/products/…"></textarea>
+        <p class="small" style="margin:8px 0 0">PC나 휴대폰 브라우저에서 상품 페이지를 열고 <b>주소창 주소</b>를 복사해 넣어 주세요. 쿠팡 앱의 ‘공유’ 링크(coupa.ng)는 변환되지 않아요. 주소가 섞인 글을 통째로 붙여 넣어도 주소만 골라냅니다.</p>
+        <button class="btn dark" id="lGo" style="margin-top:12px">파트너스 링크 만들기</button>
+      </div>
+      <div id="lOut"></div>
+    </div>
   </section>
 </div>
 
@@ -264,6 +288,35 @@
     } catch { $("dSave").textContent = "저장 실패 · 다시 시도"; }
     setTimeout(() => { $("dSave").disabled = false; $("dSave").textContent = "상태 저장"; }, 1500);
   };
+
+  /* 화면 전환 */
+  document.querySelectorAll(".vtabs button").forEach(b => b.onclick = () => {
+    document.querySelectorAll(".vtabs button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); });
+    $("vOrders").classList.toggle("hidden", b.dataset.v !== "orders"); $("vLinks").classList.toggle("hidden", b.dataset.v !== "links");
+  });
+
+  /* 파트너스 링크 */
+  $("lGo").onclick = async () => {
+    const urls = [...new Set(($("lIn").value.match(/https?:\/\/[^\s"'<>]+/g) || []))].slice(0, 20);
+    if (!urls.length) { $("lOut").innerHTML = `<p class="small" style="margin-top:12px">쿠팡 상품 주소를 넣어 주세요.</p>`; return; }
+    $("lGo").disabled = true; $("lGo").textContent = "만드는 중…"; $("lOut").innerHTML = "";
+    try {
+      const r = await call({ op: "link", urls });
+      if (r.ok && !r.results) throw new Error("서버 업데이트가 아직 반영되지 않았어요. Apps Script에서 새 버전으로 배포해 주세요.");
+      if (!r.ok) throw new Error(r.error === "cpkey" ? "쿠팡 파트너스 키가 스크립트 속성에 없어요." : r.error === "auth" ? "다시 로그인해 주세요." : "만들지 못했어요.");
+      $("lOut").innerHTML = r.results.map((x, i) => `<div class="lrow"><span class="src">${esc(x.input)}</span>${x.link
+        ? `<span class="lk">${esc(x.link)}</span><button class="btn" data-copy="${esc(x.link)}">복사</button>`
+        : `<span class="bad">${esc(x.error || "변환 실패")}</span>`}</div>`).join("") +
+        (r.results.filter(x => x.link).length > 1 ? `<button class="btn" id="lAll" style="margin-top:12px">전체 복사</button>` : "");
+      const all = $("lAll"); if (all) all.onclick = () => copy(r.results.filter(x => x.link).map(x => x.link).join("\n"), all);
+    } catch (e) { $("lOut").innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+    $("lGo").disabled = false; $("lGo").textContent = "파트너스 링크 만들기";
+  };
+  async function copy(t, btn) {
+    try { await navigator.clipboard.writeText(t); } catch { const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch {} ta.remove(); }
+    const o = btn.textContent; btn.textContent = "복사됨"; setTimeout(() => btn.textContent = o, 1200);
+  }
+  $("lOut").onclick = e => { const b = e.target.closest("[data-copy]"); if (b) copy(b.dataset.copy, b); };
 
   /* 불러오기·로그인 */
   async function load() {
