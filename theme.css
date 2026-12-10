@@ -1,16 +1,12 @@
-/* 에이치런 공통 테마 — 색은 기존 베이지·잉크브라운·테라코타 유지,
-   제목은 명조(Noto Serif KR), 본문은 IBM Plex Sans KR, 숫자는 고정폭 숫자. */
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700;900&display=swap");
+/* 에이치런 공통 테마 — 기존 베이지·잉크브라운·테라코타 색, 글꼴은 Pretendard 하나로 통일 */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
 
 :root{
   --bg:#f6f2ec; --paper:#fffdf9; --cat:#efe6dc; --ink:#2f2925; --muted:#7a6c5f;
   --line:#e4dbd0; --acc:#a8876a; --acc2:#7d6249; --pt:#c2683f;
-  --serif:"Noto Serif KR","Nanum Myeongjo",serif;
-  --sans:"IBM Plex Sans KR","Pretendard","Apple SD Gothic Neo",system-ui,sans-serif;
+  --sans:"Pretendard","Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;
+  --serif:var(--sans);
 }
-html body{font-family:var(--sans);letter-spacing:-.005em}
-html body h1,html body h2{font-family:var(--serif);font-weight:700;letter-spacing:-.02em}
-html body h3{letter-spacing:-.01em}
+html body,html body :is(h1,h2,h3,h4,button,input,select,textarea,.btn){font-family:var(--sans)}
+html body h1,html body h2{font-weight:800;letter-spacing:-.025em}
 html body :is(b,strong,td,th,.num,input){font-variant-numeric:tabular-nums}
-html body .btn{font-family:var(--sans)}
-html body input,html body select,html body textarea{font-family:var(--sans)}
