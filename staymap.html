@@ -57,8 +57,12 @@ a{color:inherit}
 
 .main{display:grid;grid-template-columns:minmax(0,1fr) 400px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--paper);margin-top:20px}
 .mapc{position:relative;height:calc(100vh - 160px);min-height:520px;max-height:860px;overflow:hidden;touch-action:none;background:var(--paper);border-right:1px solid var(--line)}
-.mapc svg,.mapc canvas{position:absolute;inset:0;width:100%;height:100%}
-.mapc canvas{pointer-events:none}
+#nmap{position:absolute;inset:0}
+.dots{position:absolute;pointer-events:none}
+.bdg{transform:translate(-50%,-50%);text-align:center;pointer-events:none;white-space:nowrap}
+.bdg b{display:inline-block;background:var(--paper);border:1px solid var(--ink);border-radius:12px;padding:2px 9px;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
+.bdg.on b{background:var(--ink);color:#fff}
+.bdg span{display:block;font-size:11px;font-weight:700;color:var(--muted);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
 .gu{stroke:var(--paper);stroke-width:1.4;cursor:pointer}
 .gu:hover{filter:brightness(.96)}
 .gu.on{stroke:var(--acc);stroke-width:2.5}
@@ -68,15 +72,15 @@ a{color:inherit}
 .bd .n{font-size:14px;font-weight:800;fill:var(--ink);text-anchor:middle;font-variant-numeric:tabular-nums}
 .bd.on .n{fill:#fff}
 .bd .g{font-size:11px;font-weight:600;fill:var(--muted);text-anchor:middle;paint-order:stroke;stroke:var(--paper);stroke-width:3px}
-.tools{position:absolute;right:16px;top:16px;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+.tools{position:absolute;right:16px;top:16px;z-index:5;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
 .tools button{width:44px;height:44px;border:0;background:none;font-size:20px;font-weight:700;cursor:pointer}
 .tools button+button{border-top:1px solid var(--line)}
-.legend{position:absolute;left:16px;bottom:16px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;display:grid;gap:5px;min-width:180px}
+.legend{position:absolute;left:16px;bottom:28px;z-index:5;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;display:grid;gap:5px;min-width:180px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:-1px}
 .legend .ramp{height:8px;border-radius:4px;margin-top:4px}
 .legend small{color:var(--muted);display:flex;justify-content:space-between;font-size:12px}
-.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted)}
-.pop{position:absolute;z-index:3;width:min(320px,calc(100% - 24px));background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 14px 40px rgb(47 41 37/.16);font-size:14px;display:none}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);z-index:6;background:var(--paper)}
+.pop{position:absolute;z-index:7;width:min(320px,calc(100% - 24px));background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 14px 40px rgb(47 41 37/.16);font-size:14px;display:none}
 .pop h3{margin:8px 0 4px;font-size:18px;line-height:1.3;letter-spacing:-.02em}
 .pop p{margin:2px 0;color:var(--muted)}
 .pop .x{position:absolute;right:6px;top:6px;width:40px;height:40px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--muted)}
@@ -206,8 +210,7 @@ a{color:inherit}
 <div class="in">
 <div class="main">
  <div class="mapc" id="mapc">
-  <svg id="svg" role="img" aria-label="서울 25개 자치구 인허가 지도"><g id="zg"><g id="gus"></g><g id="bds"></g></g></svg>
-  <canvas id="cv"></canvas>
+  <div id="nmap" role="application" aria-label="서울 25개 자치구 인허가 지도"></div>
   <div class="loading" id="load">데이터 불러오는 중…</div>
   <div class="tools"><button id="zin" aria-label="확대">+</button><button id="zout" aria-label="축소">−</button><button id="zreset" aria-label="서울 전체" style="font-size:15px">⤢</button></div>
   <div class="legend">
@@ -242,6 +245,8 @@ a{color:inherit}
   <p style="margin:0">충청북도 청주시 청원구 오동로 132 (오동동) · <a href="mailto:ria@hrun.kr">ria@hrun.kr</a> · 카카오톡 채널 <a href="http://pf.kakao.com/_xcbxmNn/chat" target="_blank" rel="noopener">에이치런</a></p>
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>window.navermap_authFailure = function () { window.__nmFail = true; var l = document.getElementById("load"); if (l) l.textContent = "네이버 지도 인증에 실패했어요. 잠시 후 다시 열어 주세요."; };</script>
+<script src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=dnlhl26cs0"></script>
 <script>
 {
 const API = 'https://script.google.com/macros/s/AKfycbyigxgYHAkV4UcliKuH1AeEQPhGcWMjutIHCQRQkJlXZFbDlU_CHr71et-ukdU9fBvP/exec';
@@ -253,10 +258,13 @@ const won = n => (n < 0 ? '−' : '') + (Math.abs(n) >= 1e8 ? (Math.abs(n) / 1e8
 const ST = ['영업 중', '휴업', '폐업'];
 const TODAY = new Date(); const Y1 = new Date(TODAY.getFullYear() - 1, TODAY.getMonth(), TODAY.getDate());
 const y1s = `${Y1.getFullYear()}-${String(Y1.getMonth() + 1).padStart(2, '0')}-${String(Y1.getDate()).padStart(2, '0')}`;
-let GUJ = null, GU = [], D = [], typeF = 'all', showClosed = false, q = '', selGu = -1, limit = 60, T = d3.zoomIdentity, P = [], hover = null, metric = 'cnt', sortK = 'a', ready = false;
-const mapc = $('#mapc'), svg = d3.select('#svg'), zg = d3.select('#zg'), cv = $('#cv'), ctx = cv.getContext('2d');
-const proj = d3.geoMercator(), path = d3.geoPath(proj);
-const C = { acc: '#c2683f', hos: '#2f2925', gray: '#b5a99c', lo: '#f3ece3', hi: '#c4ad95' };
+let GUJ = null, GU = [], D = [], typeF = 'all', showClosed = false, q = '', selGu = -1, limit = 60, P = [], hover = null, metric = 'cnt', sortK = 'a', ready = false;
+let map = null, polys = [], badges = [], dotOv = null;
+const mapc = $('#mapc');
+const C = { acc: '#c2683f', hos: '#2f2925', gray: '#8f8174', lo: '#f3ece3', hi: '#b89c80' };
+const NM = window.naver && naver.maps;
+const LL = (lat, lon) => new naver.maps.LatLng(lat, lon);
+const SEOUL = () => new naver.maps.LatLngBounds(LL(37.413, 126.764), LL(37.715, 127.184));
 const typeOk = d => typeF === 'all' || d[0] === +typeF;
 const qOk = d => !q || (d[2] || '').toLowerCase().includes(q) || (d[3] || '').toLowerCase().includes(q);
 
@@ -285,55 +293,60 @@ const metricFmt = v => v == null ? '–' : metric === 'rev' ? won(v) : fmt(v);
 const MT = { cnt: '영업 중 업소 수', new: '최근 12개월 신규 인허가', rev: '예상 월 매출' };
 
 function fit() {
-  if (!GUJ) return;
-  const W = mapc.clientWidth, H = mapc.clientHeight;
-  proj.fitExtent([[20, 20], [W - 20, H - 20]], GUJ);
-  cv.width = W * devicePixelRatio; cv.height = H * devicePixelRatio;
-  d3.select('#gus').selectAll('path').attr('d', path);
-  placeBadges();
-  P = D.map(d => d[7] == null ? null : proj([d[7], d[8]]));
+  if (!map) return;
+  P = D.map(d => d[7] == null ? null : LL(d[8], d[7]));
   draw();
 }
-const NUDGE = { '중구': [2, 6], '종로구': [0, 14], '성동구': [0, 4], '서대문구': [0, 8], '동대문구': [2, 0], '용산구': [0, -4] };
-function bpos(i) { const c = path.centroid(GUJ.features[i]), n = NUDGE[GU[i]] || [0, 0]; return [c[0] + n[0], c[1] + n[1]]; }
-function placeBadges() {
-  const s = 1 / Math.sqrt(T.k);
-  d3.select('#bds').selectAll('g.bd').attr('transform', (f, i) => { const c = bpos(i); return `translate(${c[0]},${c[1]}) scale(${s})`; });
-}
+const NUDGE = { '종로구': [0, 0.006], '서대문구': [0, 0.004] };
+function bpos(i) { const c = d3.geoCentroid(GUJ.features[i]), n = NUDGE[GU[i]] || [0, 0]; return LL(c[1] + n[1], c[0] + n[0]); }
 
 function paint() {
+  if (!map) return;
   const vals = GU.map((_, i) => metricVal(i)), ok = vals.filter(v => v != null);
   const mn = metric === 'rev' ? d3.min(ok) : 0, mx = d3.max(ok);
   const sc = d3.scaleSqrt().domain([mn ?? 0, mx || 1]).range([0, 1]).clamp(true), ramp = d3.interpolateRgb(C.lo, C.hi);
-  d3.select('#gus').selectAll('path').attr('fill', (f, i) => vals[i] == null ? C.lo : ramp(sc(vals[i]))).classed('on', (f, i) => i === selGu);
-  const B = d3.select('#bds').selectAll('g.bd').classed('on', (f, i) => i === selGu);
-  B.select('.n').text((f, i) => metricFmt(vals[i]));
-  B.each(function () { const t = this.querySelector('.n'), w = t.getComputedTextLength() + 16; d3.select(this).select('rect').attr('x', -w / 2).attr('width', w); });
+  const close = map.getZoom() >= 14;
+  polys.forEach((p, i) => p.setOptions({ fillColor: vals[i] == null ? C.lo : ramp(sc(vals[i])), fillOpacity: close ? 0 : .62, strokeColor: i === selGu ? C.acc : '#ffffff', strokeWeight: i === selGu ? 3 : 1.5, strokeOpacity: close && i !== selGu ? .5 : 1, zIndex: i === selGu ? 2 : 1 }));
+  badges.forEach((m, i) => { m.setIcon({ content: `<div class="bdg${i === selGu ? ' on' : ''}"><b>${metricFmt(vals[i])}</b><span>${esc(GU[i])}</span></div>`, anchor: new naver.maps.Point(0, 0) }); m.setVisible(!close); });
   $('#ramp').style.background = `linear-gradient(90deg,${ramp(0)},${ramp(1)})`;
   $('#lgT').textContent = '구 색 · 숫자 = ' + MT[metric];
   $('#lgMin').textContent = metricFmt(mn); $('#lgMax').textContent = metricFmt(mx);
 }
 
+/* 점 수천 개는 네이버 지도 위 캔버스 한 장에 그림 */
+function makeDotLayer() {
+  function L() { this.cv = document.createElement('canvas'); this.cv.className = 'dots'; this.ctx = this.cv.getContext('2d'); }
+  L.prototype = new naver.maps.OverlayView();
+  L.prototype.constructor = L;
+  L.prototype.onAdd = function () { this.getPanes().overlayLayer.appendChild(this.cv); };
+  L.prototype.onRemove = function () { this.cv.remove(); };
+  L.prototype.draw = function () { draw(); };
+  const o = new L(); o.setMap(map); return o;
+}
+function nwOff(pr) { const b = map.getBounds(); return pr.fromCoordToOffset(LL(b.getMax().y, b.getMin().x)); }
+function screenXY(ll) { const pr = dotOv && dotOv.getProjection(); if (!pr || !ll) return null; const a = pr.fromCoordToOffset(ll), n = nwOff(pr); return [a.x - n.x, a.y - n.y]; }
+const dotR = () => Math.max(1.6, Math.min(6, (map.getZoom() - 10) * 1.1 + 1.4));
 function draw() {
-  const W = mapc.clientWidth, H = mapc.clientHeight, dpr = devicePixelRatio;
+  if (!dotOv) return;
+  const pr = dotOv.getProjection(); if (!pr) return;
+  const cv = dotOv.cv, ctx = dotOv.ctx, W = mapc.clientWidth, H = mapc.clientHeight, dpr = devicePixelRatio, n = nwOff(pr);
+  cv.style.left = n.x + 'px'; cv.style.top = n.y + 'px'; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  if (cv.width !== W * dpr || cv.height !== H * dpr) { cv.width = W * dpr; cv.height = H * dpr; }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-  const k = T.k, r = Math.max(1.5, Math.min(5.5, 1.4 * Math.sqrt(k))), cols = [C.acc, C.hos];
+  const z = map.getZoom(), r = dotR(), cols = [C.acc, C.hos];
   const pass = (closed, type) => {
     ctx.beginPath();
     for (let i = 0; i < D.length; i++) {
       const d = D[i], p = P[i]; if (!p || (d[1] !== 0) !== closed || (!closed && d[0] !== type) || !typeOk(d) || !qOk(d)) continue;
-      const x = T.applyX(p[0]), y = T.applyY(p[1]); if (x < -6 || y < -6 || x > W + 6 || y > H + 6) continue;
-      const rr = closed ? r * .8 : r; ctx.moveTo(x + rr, y); ctx.arc(x, y, rr, 0, 6.2832);
+      const o = pr.fromCoordToOffset(p), x = o.x - n.x, y = o.y - n.y; if (x < -8 || y < -8 || x > W + 8 || y > H + 8) continue;
+      const rr = closed ? r * .85 : r; ctx.moveTo(x + rr, y); ctx.arc(x, y, rr, 0, 6.2832);
     }
-    if (closed) { ctx.strokeStyle = C.gray; ctx.lineWidth = 1; ctx.stroke(); }
-    else { ctx.fillStyle = cols[type]; ctx.globalAlpha = k < 2 ? .6 : .9; ctx.fill(); ctx.globalAlpha = 1; }
+    if (closed) { ctx.strokeStyle = C.gray; ctx.lineWidth = 1.2; ctx.stroke(); }
+    else { ctx.fillStyle = cols[type]; ctx.globalAlpha = z < 13 ? .7 : .92; ctx.fill(); ctx.globalAlpha = 1; if (z >= 14) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 1; ctx.stroke(); } }
   };
   if (showClosed) pass(true);
   pass(false, 0); pass(false, 1);
-  if (hover != null && P[hover]) {
-    ctx.beginPath(); ctx.arc(T.applyX(P[hover][0]), T.applyY(P[hover][1]), r + 6, 0, 6.2832);
-    ctx.strokeStyle = C.acc; ctx.lineWidth = 3; ctx.stroke();
-  }
+  if (hover != null && P[hover]) { const o = pr.fromCoordToOffset(P[hover]); ctx.beginPath(); ctx.arc(o.x - n.x, o.y - n.y, r + 6, 0, 6.2832); ctx.strokeStyle = C.acc; ctx.lineWidth = 3; ctx.stroke(); }
 }
 
 function side() {
@@ -390,7 +403,7 @@ function pop(i, at) {
   const addr = (d[3] || '').split(',')[0].replace(/\s*\(.*$/, '');
   el.innerHTML = `<button class="x" aria-label="닫기">×</button><span class="tag t${d[0]}">${d[0] ? '호스텔업' : '외국인관광 도시민박업'}</span><span class="tag ${d[1] ? 'tc' : 't1'}">${esc(d[1] ? (d[10] || ST[d[1]]) : '영업 중')}</span>
   <h3>${esc(d[2] || '(상호 없음)')}</h3><p>${esc(d[3])}</p><p>인허가 ${esc(d[4])}${d[5] ? ` · 폐업 ${esc(d[5])}` : ''}${d[9] ? ` · ${esc(d[9])}㎡` : ''}</p>
-  <div class="acts"><a class="nv dark" href="hostel.html?addr=${encodeURIComponent(addr)}">이 주소로 매물 판별</a><a class="nv" href="https://map.naver.com/p/search/${encodeURIComponent(addr)}" target="_blank" rel="noopener">네이버 지도</a></div>${P[i] ? '' : '<p style="margin-top:8px">좌표 정보가 없어 지도에 점이 없어요.</p>'}`;
+  <div class="acts"><a class="nv dark" href="hostel.html?addr=${encodeURIComponent(addr)}">이 주소로 매물 판별</a><a class="nv" href="https://map.naver.com/p/search/${encodeURIComponent(addr)}" target="_blank" rel="noopener">네이버 지도에서 보기</a></div>${P[i] ? '' : '<p style="margin-top:8px">좌표 정보가 없어 지도에 점이 없어요.</p>'}`;
   const W = mapc.clientWidth, H = mapc.clientHeight;
   el.style.display = 'block';
   let x = at ? at[0] + 16 : 16, y = at ? at[1] - 24 : 16;
@@ -398,45 +411,38 @@ function pop(i, at) {
   if (y + el.offsetHeight > H - 8) y = H - el.offsetHeight - 8;
   el.style.left = x + 'px'; el.style.top = Math.max(8, y) + 'px';
 }
-function closePop() { $('#pop').style.display = 'none'; hover = null; draw(); }
+function closePop() { $('#pop').style.display = 'none'; if (hover != null) { hover = null; draw(); } }
 
-const zoom = d3.zoom().scaleExtent([1, 60]).on('zoom', e => {
-  T = e.transform; zg.attr('transform', T); placeBadges();
-  d3.select('#bds').style('display', T.k > 6 ? 'none' : null);
-  zg.selectAll('.gu').attr('stroke-width', 1.4 / T.k);
-  if ($('#pop').style.display === 'block' && e.sourceEvent) closePop(); else draw();
-});
-svg.call(zoom).on('dblclick.zoom', null);
 function zoomGu(i) {
-  const [[x0, y0], [x1, y1]] = path.bounds(GUJ.features[i]), W = mapc.clientWidth, H = mapc.clientHeight;
-  const k = Math.min(40, .82 / Math.max((x1 - x0) / W, (y1 - y0) / H));
-  svg.transition().duration(650).call(zoom.transform, d3.zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2));
+  const b = d3.geoBounds(GUJ.features[i]);
+  map.fitBounds(new naver.maps.LatLngBounds(LL(b[0][1], b[0][0]), LL(b[1][1], b[1][0])), { top: 40, right: 70, bottom: 40, left: 40 });
 }
 function refresh() { if (!ready) return; paint(); side(); table(); draw(); }
 function selectGu(i, move = true) {
   selGu = i; limit = 60; closePop(); refresh();
-  if (move) { if (i >= 0) zoomGu(i); else svg.transition().duration(500).call(zoom.transform, d3.zoomIdentity); }
+  if (move && map) { if (i >= 0) zoomGu(i); else map.fitBounds(SEOUL()); }
 }
 function zoomTo(i) {
-  if (!P[i]) { pop(i); return; }
-  const W = mapc.clientWidth, H = mapc.clientHeight, k = Math.max(T.k, 24);
-  svg.transition().duration(600).call(zoom.transform, d3.zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-P[i][0], -P[i][1])).on('end', () => pop(i, [W / 2, H / 2]));
+  if (!P[i] || !map) { pop(i); return; }
   if (innerWidth < 1000) mapc.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  map.morph(P[i], Math.max(map.getZoom(), 16));
+  naver.maps.Event.once(map, 'idle', () => pop(i, screenXY(P[i])));
 }
-
-svg.on('click', e => {
-  if (e.defaultPrevented || !ready) return;
-  const [mx, my] = d3.pointer(e, mapc), r = Math.max(7, 2 * Math.sqrt(T.k));
-  let best = -1, bd = r * r;
-  if (T.k >= 2) for (let i = 0; i < D.length; i++) {
-    const p = P[i], d = D[i]; if (!p || !typeOk(d) || !qOk(d) || (!showClosed && d[1])) continue;
-    const dx = T.applyX(p[0]) - mx, dy = T.applyY(p[1]) - my, dd = dx * dx + dy * dy;
-    if (dd < bd) { bd = dd; best = i; }
+function onMapClick(e, gu) {
+  if (!ready) return;
+  const pr = dotOv && dotOv.getProjection();
+  if (pr && map.getZoom() >= 13) {
+    const c = pr.fromCoordToOffset(e.coord), r = Math.max(9, dotR() + 5); let best = -1, bd = r * r;
+    for (let i = 0; i < D.length; i++) {
+      const p = P[i], d = D[i]; if (!p || !typeOk(d) || !qOk(d) || (!showClosed && d[1])) continue;
+      const o = pr.fromCoordToOffset(p), dx = o.x - c.x, dy = o.y - c.y, dd = dx * dx + dy * dy;
+      if (dd < bd) { bd = dd; best = i; }
+    }
+    if (best >= 0) { pop(best, screenXY(P[best])); return; }
   }
-  if (best >= 0) { pop(best, [mx, my]); return; }
   closePop();
-  const t = e.target.closest('.gu'); if (t) selectGu(+t.dataset.i === selGu ? -1 : +t.dataset.i);
-});
+  if (gu != null && map.getZoom() < 14) selectGu(gu === selGu ? -1 : gu);
+}
 $('#pop').addEventListener('click', e => { if (e.target.closest('.x')) closePop(); });
 $('#side').addEventListener('click', e => {
   if (e.target.closest('#back')) return selectGu(-1);
@@ -457,8 +463,6 @@ document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click'
 $('#metric').addEventListener('change', e => { metric = e.target.value; if (ready) paint(); });
 $('#showClosed').addEventListener('change', e => { showClosed = e.target.checked; $('#lgC').hidden = !showClosed; if (ready) { side(); draw(); } });
 let qt; $('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { q = e.target.value.trim().toLowerCase(); limit = 60; if (ready) { side(); draw(); } }, 180); });
-$('#zin').onclick = () => svg.transition().duration(300).call(zoom.scaleBy, 1.8);
-$('#zout').onclick = () => svg.transition().duration(300).call(zoom.scaleBy, 1 / 1.8);
 $('#zreset').onclick = () => selectGu(-1);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); });
 
@@ -473,16 +477,27 @@ function useData(rows, label, live) {
 const ymd = t => { const d = new Date(t); return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`; };
 
 (async () => {
+  if (!NM || window.__nmFail) { $('#load').textContent = '네이버 지도를 불러오지 못했어요. 새로고침해 주세요.'; return; }
   try {
     GUJ = await (await fetch('data/seoul-gu.json')).json();
     GU = GUJ.features.map(f => f.properties.name);
-    d3.select('#gus').selectAll('path').data(GUJ.features).join('path').attr('class', 'gu').attr('data-i', (f, i) => i);
-    const Bg = d3.select('#bds').selectAll('g').data(GUJ.features).join('g').attr('class', 'bd');
-    Bg.append('rect').attr('y', -13).attr('height', 24).attr('rx', 12);
-    Bg.append('text').attr('class', 'n').attr('y', 4);
-    Bg.append('text').attr('class', 'g').attr('y', 25).text(f => f.properties.name);
-    new ResizeObserver(() => fit()).observe(mapc);
   } catch (e) { $('#load').textContent = '지도를 불러오지 못했어요. 새로고침해 주세요.'; return; }
+  map = new naver.maps.Map('nmap', { center: LL(37.5636, 126.9869), zoom: 11, minZoom: 10, maxZoom: 19, zoomControl: false, mapDataControl: false, scaleControl: true, scaleControlOptions: { position: naver.maps.Position.BOTTOM_RIGHT }, logoControlOptions: { position: naver.maps.Position.BOTTOM_RIGHT } });
+  map.fitBounds(SEOUL());
+  GUJ.features.forEach((f, i) => {
+    const rings = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+    const p = new naver.maps.Polygon({ map, paths: rings.map(poly => poly[0].map(c => LL(c[1], c[0]))), fillColor: C.lo, fillOpacity: .62, strokeColor: '#ffffff', strokeWeight: 1.5, clickable: true });
+    naver.maps.Event.addListener(p, 'click', e => onMapClick(e, i));
+    polys.push(p);
+    badges.push(new naver.maps.Marker({ map, position: bpos(i), clickable: false, icon: { content: '<div class="bdg"></div>', anchor: new naver.maps.Point(0, 0) } }));
+  });
+  dotOv = makeDotLayer();
+  naver.maps.Event.addListener(map, 'click', e => onMapClick(e, null));
+  naver.maps.Event.addListener(map, 'dragstart', closePop);
+  naver.maps.Event.addListener(map, 'zoom_changed', () => { closePop(); paint(); });
+  naver.maps.Event.addListener(map, 'idle', draw);
+  $('#zin').onclick = () => map.setZoom(map.getZoom() + 1, true);
+  $('#zout').onclick = () => map.setZoom(map.getZoom() - 1, true);
   // 1) 저장본으로 먼저 보여 주고  2) 실시간 데이터가 오면 바꿔 끼움
   const live = fetch(API + '?action=staymap').then(r => r.json()).catch(() => null);
   try { useData(await (await fetch('data/stay-map.json')).json(), `저장본 · ${STATIC_ASOF} 기준 · 실시간 데이터 확인 중…`, false); }
