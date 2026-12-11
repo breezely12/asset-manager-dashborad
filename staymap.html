@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울 숙박 인허가 지도 | 에이치런</title>
+<meta name="description" content="서울 25개 자치구의 외국인관광 도시민박업·호스텔업 인허가 업소를 지도에 표시하고, 구별 영업 중 업소 수·최근 12개월 신규·폐업 비율·예상 매출을 비교합니다. 행정안전부 인허가 데이터를 매일 반영합니다.">
+<meta name="theme-color" content="#f6f2ec">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="에이치런">
+<meta property="og:title" content="서울 숙박 인허가 지도 | 에이치런">
+<meta property="og:description" content="서울 어디에, 몇 곳이 허가받았는지 구별로 한눈에.">
+<meta property="og:image" content="https://hrun.kr/og.png">
+<meta property="og:url" content="https://hrun.kr/staymap.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f2925'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' font-size='30' fill='%23f6f2ec' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#f6f2ec;--paper:#fffdf9;--cat:#efe6dc;--ink:#2f2925;--muted:#7a6c5f;--mute:#7a6c5f;--line:#e4dbd0;--soft:#f1e9df;--acc:#c2683f;--accS:#f7e6dc;--acc2:#7d6249;--hos:#2f2925;--gray:#b5a99c;--warn:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard","Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:keep-all}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.in{max-width:1280px;margin:0 auto;padding:0 max(20px,4vw)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{padding:clamp(36px,5vw,64px) 0 clamp(20px,3vw,28px)}
+.eyebrow{display:inline-block;font-size:14px;font-weight:700;color:var(--acc2);background:var(--cat);padding:6px 12px;border-radius:99px}
+.hero h1{font-size:clamp(32px,4.6vw,50px);line-height:1.15;letter-spacing:-.03em;margin:12px 0 12px;text-wrap:balance}
+.hero p{color:var(--muted);margin:0;max-width:44em;font-size:17px}
+.live{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;color:var(--muted)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--gray)}
+.live.on i{background:#3c8c4a;box-shadow:0 0 0 4px #3c8c4a22}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.kpi b{display:block;font-size:clamp(26px,3vw,36px);font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.kpi span{font-size:14px;color:var(--muted)}
+.kpi.a b{color:var(--acc)}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.bar{position:sticky;top:64px;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .in{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding-top:12px;padding-bottom:12px}
+.seg{display:inline-flex;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:3px;gap:2px}
+.seg button{border:0;background:none;border-radius:999px;padding:0 16px;height:38px;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.seg button[data-t="0"][aria-pressed=true]{background:var(--acc)}
+.lab{font-size:13px;color:var(--muted);margin-right:-8px}
+.sel{height:44px;border:1px solid var(--line);border-radius:999px;background:var(--paper);padding:0 36px 0 16px;font-size:15px;font-weight:600;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 20px) 19px,calc(100% - 15px) 19px;background-size:5px 5px;background-repeat:no-repeat;cursor:pointer}
+.chk{display:inline-flex;align-items:center;gap:8px;font-size:15px;cursor:pointer;min-height:44px;user-select:none}
+.chk input{width:18px;height:18px;accent-color:var(--acc)}
+.srch{flex:1 1 220px;position:relative}
+.srch input{width:100%;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--paper);padding:0 16px 0 42px;font-size:16px}
+.srch svg{position:absolute;left:16px;top:14px;width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:2}
+
+.main{display:grid;grid-template-columns:minmax(0,1fr) 400px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--paper);margin-top:20px}
+.mapc{position:relative;height:calc(100vh - 160px);min-height:520px;max-height:860px;overflow:hidden;touch-action:none;background:var(--paper);border-right:1px solid var(--line)}
+.mapc svg,.mapc canvas{position:absolute;inset:0;width:100%;height:100%}
+.mapc canvas{pointer-events:none}
+.gu{stroke:var(--paper);stroke-width:1.4;cursor:pointer}
+.gu:hover{filter:brightness(.96)}
+.gu.on{stroke:var(--acc);stroke-width:2.5}
+.bd{pointer-events:none}
+.bd rect{fill:var(--paper);stroke:var(--ink);stroke-width:1}
+.bd.on rect{fill:var(--ink)}
+.bd .n{font-size:14px;font-weight:800;fill:var(--ink);text-anchor:middle;font-variant-numeric:tabular-nums}
+.bd.on .n{fill:#fff}
+.bd .g{font-size:11px;font-weight:600;fill:var(--muted);text-anchor:middle;paint-order:stroke;stroke:var(--paper);stroke-width:3px}
+.tools{position:absolute;right:16px;top:16px;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+.tools button{width:44px;height:44px;border:0;background:none;font-size:20px;font-weight:700;cursor:pointer}
+.tools button+button{border-top:1px solid var(--line)}
+.legend{position:absolute;left:16px;bottom:16px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;display:grid;gap:5px;min-width:180px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.legend .ramp{height:8px;border-radius:4px;margin-top:4px}
+.legend small{color:var(--muted);display:flex;justify-content:space-between;font-size:12px}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted)}
+.pop{position:absolute;z-index:3;width:min(320px,calc(100% - 24px));background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 14px 40px rgb(47 41 37/.16);font-size:14px;display:none}
+.pop h3{margin:8px 0 4px;font-size:18px;line-height:1.3;letter-spacing:-.02em}
+.pop p{margin:2px 0;color:var(--muted)}
+.pop .x{position:absolute;right:6px;top:6px;width:40px;height:40px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;margin-right:4px}
+.t0{background:var(--acc);color:#fff}.t1{background:var(--ink);color:#fff}.tc{background:var(--cat);color:var(--muted)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.nv{display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--ink);color:var(--ink);font-weight:700;text-decoration:none;font-size:13.5px}
+.nv.dark{background:var(--ink);color:#fff}
+@media(max-width:1000px){.main{grid-template-columns:1fr}.mapc{height:68vh;min-height:420px;border-right:0;border-bottom:1px solid var(--line)}}
+
+#side{padding:24px clamp(16px,2vw,26px) 28px;display:flex;flex-direction:column;gap:26px;max-height:calc(100vh - 160px);overflow:auto}
+@media(max-width:1000px){#side{max-height:none}}
+.rh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.rh h2{font-size:28px;line-height:1.15;margin:0;letter-spacing:-.03em;font-weight:800}
+.rh button{border:1px solid var(--line);background:none;border-radius:999px;height:36px;padding:0 14px;font-size:13px;cursor:pointer;white-space:nowrap}
+.sec h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink)}
+.big div{padding:12px 0 2px}
+.big div:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
+.big div:nth-child(n+3){border-top:1px solid var(--line)}
+.big b{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.big span{font-size:13px;color:var(--muted)}
+.big .a b{color:var(--acc)}
+.yr{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;align-items:end;height:84px}
+.yr div{background:var(--cat);border-radius:3px 3px 0 0;min-height:2px}
+.yr div.hi{background:var(--acc)}
+.yrx{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px}
+.note{font-size:12px;color:var(--muted);margin:8px 0 0}
+.note a{color:var(--acc2);font-weight:700}
+.empty{color:var(--muted);font-size:14px;padding:10px 0}
+.calc{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.calc .f{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:8px;align-items:center;margin-bottom:8px;font-size:14px}
+.calc input{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:0 12px;text-align:right;font-size:16px;font-variant-numeric:tabular-nums;width:100%}
+.calc .out{border-top:1px solid var(--line);margin-top:12px;padding-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.calc .out b{display:block;font-size:22px;font-weight:800;letter-spacing:-.03em}
+.calc .out span{font-size:12px;color:var(--muted)}
+.calc .out .pos{color:var(--acc)}.calc .out .neg{color:var(--warn)}
+.calc .row2{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.calc .row2 button{height:40px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#fff;padding:0 14px;font-size:13px;font-weight:700;cursor:pointer}
+.calc .row2 button.g{background:none;color:var(--ink)}
+.items .it{display:block;width:100%;text-align:left;border:0;background:none;padding:11px 0;cursor:pointer;border-bottom:1px solid var(--line)}
+.items .it:hover b{text-decoration:underline}
+.items .it b{font-size:15px;display:block;line-height:1.35}
+.items .it small{color:var(--muted);font-size:13px;display:block;line-height:1.45}
+.items .it.closed b{color:var(--muted);font-weight:500}
+.more{margin-top:10px;height:44px;width:100%;border-radius:999px;border:1px solid var(--ink);background:none;cursor:pointer;font-weight:700}
+
+.tbl{padding:clamp(36px,5vw,56px) 0 24px}
+.tbl h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.03em;margin:0 0 6px;font-weight:800}
+.tbl>.in>p{color:var(--muted);margin:0 0 18px}
+.scroll{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.gt{width:100%;border-collapse:collapse;font-size:15px;min-width:860px}
+.gt th{font-size:13px;color:var(--muted);font-weight:600;text-align:right;padding:12px;border-bottom:1.5px solid var(--ink);cursor:pointer;white-space:nowrap;user-select:none}
+.gt th:first-child,.gt td:first-child{text-align:left}
+.gt th.on{color:var(--ink)}.gt th.on::after{content:" ↓";color:var(--acc)}
+.gt td{padding:12px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gt tbody tr:last-child td{border-bottom:0}
+.gt tr{cursor:pointer}.gt tbody tr:hover{background:var(--bg)}
+.gt tr.on td{background:var(--accS)}
+.gt td.bar{width:22%}
+.gt .bb{height:8px;background:var(--cat);border-radius:4px;display:flex;overflow:hidden}
+.gt .bb i{height:100%;background:var(--acc)}.gt .bb i+i{background:var(--hos)}
+.src{font-size:13px;color:var(--muted);margin:14px 0 0;line-height:1.7}
+.cta{margin:clamp(32px,5vw,56px) auto;background:var(--ink);color:#fff;border-radius:18px;padding:clamp(24px,4vw,40px);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.cta h2{margin:0 0 6px;font-size:clamp(22px,2.6vw,28px);letter-spacing:-.02em}
+.cta p{margin:0;color:#d9cdbf}
+.cta .bt{display:flex;gap:8px;flex-wrap:wrap}
+.cta a{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;background:#fff;color:var(--ink)}
+.cta a.g{background:none;color:#fff;border:1px solid #6b5d51}
+</style>
+<link rel="stylesheet" href="theme.css?v=4">
+<link rel="stylesheet" href="gnav.css?v=3">
+<script src="gnav.js?v=3" defer></script>
+</head>
+<body>
+<header class="gnav"><div class="gi">
+  <a class="glogo" href="./"><i>H</i>에이치런</a>
+  <button class="gham" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="gm"><span></span><span></span><span></span></button>
+  <ul class="gm" id="gm">
+    <li><a href="./#about">회사 소개</a></li>
+    <li><a href="./#service">컨설팅</a></li>
+    <li><a href="portfolio.html">포트폴리오</a></li>
+    <li><button type="button" aria-expanded="false">사업성 분석</button>
+      <ul class="sub">
+        <li><a href="revenue.html">예상 매출<small>요금·예약률로 월 순수익·회수 기간</small></a></li>
+        <li><a href="hostel.html">호스텔 매물 판별<small>주소로 용도지역·건축물대장 확인</small></a></li>
+      </ul></li>
+    <li><button type="button" aria-expanded="false">창업 지원</button>
+      <ul class="sub">
+        <li><a href="buylist.html">호스트 물품 구매리스트<small>욕실·주방·청소 필수품 체크</small></a></li>
+        <li><a href="quote.html">매트리스·침구 주문<small>수량 넣으면 견적 확인·주문 신청</small></a></li>
+        <li><a href="staymap.html">서울 숙박 인허가 지도<small>구별 도시민박·호스텔 허가 현황</small></a></li>
+      </ul></li>
+    <li><a href="./#contact">문의</a></li>
+    <li class="gm-cta"><a href="consult.html">컨설팅 신청</a></li>
+  </ul>
+  <a class="gcta" href="consult.html">컨설팅 신청</a>
+</div></header>
+
+<section class="hero"><div class="in">
+ <span class="eyebrow">사업성 분석 · 서울 숙박 인허가 지도</span>
+ <h1>서울 어디에, 몇 곳이<br>허가받았는지 한눈에</h1>
+ <p>외국인관광 도시민박업과 호스텔업 인허가 업소를 지도에 올렸어요. 구를 누르면 영업 중 업소 수, 신규 추세, 폐업 비율, 예상 매출까지 한 번에 볼 수 있어요. 매물을 보기 전에 그 동네에 경쟁 숙소가 얼마나 있는지 먼저 확인해 보세요.</p>
+ <div class="live" id="live"><i></i><span id="asof">데이터 불러오는 중…</span></div>
+ <div class="kpis">
+  <div class="kpi a"><b class="num" id="k0">–</b><span>도시민박 영업 중</span></div>
+  <div class="kpi"><b class="num" id="k1">–</b><span>호스텔 영업 중</span></div>
+  <div class="kpi"><b class="num" id="k3">–</b><span>최근 12개월 신규 인허가</span></div>
+  <div class="kpi"><b class="num" id="k2">–</b><span>폐업·말소·휴업</span></div>
+ </div>
+</div></section>
+
+<div class="bar"><div class="in">
+ <div class="seg" role="group" aria-label="업종">
+  <button data-t="all" aria-pressed="true">전체</button><button data-t="0" aria-pressed="false">도시민박</button><button data-t="1" aria-pressed="false">호스텔</button>
+ </div>
+ <span class="lab">지도 색</span>
+ <select class="sel" id="metric" aria-label="지도 색 기준">
+  <option value="cnt">영업 중 업소 수</option>
+  <option value="new">최근 12개월 신규</option>
+  <option value="rev">예상 월 매출</option>
+ </select>
+ <label class="chk"><input type="checkbox" id="showClosed"> 폐업·말소 표시</label>
+ <div class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="업소명·동네 검색 (예: 연남동)" autocomplete="off" aria-label="업소명·동네 검색"></div>
+</div></div>
+
+<div class="in">
+<div class="main">
+ <div class="mapc" id="mapc">
+  <svg id="svg" role="img" aria-label="서울 25개 자치구 인허가 지도"><g id="zg"><g id="gus"></g><g id="bds"></g></g></svg>
+  <canvas id="cv"></canvas>
+  <div class="loading" id="load">데이터 불러오는 중…</div>
+  <div class="tools"><button id="zin" aria-label="확대">+</button><button id="zout" aria-label="축소">−</button><button id="zreset" aria-label="서울 전체" style="font-size:15px">⤢</button></div>
+  <div class="legend">
+   <div><i style="background:var(--acc)"></i>도시민박</div>
+   <div><i style="background:var(--hos)"></i>호스텔</div>
+   <div id="lgC" hidden><i style="border:1.5px solid var(--gray)"></i>폐업·말소·휴업</div>
+   <div style="margin-top:6px" id="lgT">구 색 = 영업 중 업소 수</div>
+   <div class="ramp" id="ramp"></div><small><span id="lgMin">적음</span><span id="lgMax">많음</span></small>
+  </div>
+  <div class="pop" id="pop" role="dialog" aria-live="polite"></div>
+ </div>
+ <aside id="side"></aside>
+</div>
+</div>
+
+<section class="tbl"><div class="in">
+ <h2>25개 구 한눈에 비교</h2>
+ <p>제목을 누르면 그 기준으로 정렬돼요. 행을 누르면 지도가 그 구로 이동해요.</p>
+ <div class="scroll"><table class="gt"><thead><tr>
+  <th data-k="g">구</th><th data-k="a">도시민박</th><th data-k="b">호스텔</th><th data-k="bar" style="cursor:default">비중</th><th data-k="nw">12개월 신규</th><th data-k="cr">폐업 비율</th><th data-k="rev">예상 월 매출</th>
+ </tr></thead><tbody id="gt"></tbody></table></div>
+ <p class="src">출처: 행정안전부 「외국인관광 도시민박업」·「관광숙박업(호스텔업)」 인허가 조회서비스(공공데이터포털). 매일 갱신되며 원자료는 2일 전 기준이에요. 좌표가 없는 업소는 목록에만 나와요. 인허가 현황은 참고용이고, 실제 영업 여부와 매물의 허가 가능 여부는 관할 구청에 확인해야 해요.</p>
+</div></section>
+
+<div class="in"><div class="cta">
+ <div><h2>마음에 둔 매물이 있나요?</h2><p>주소만 알려 주시면 허가 가능 여부부터 예상 수익까지 같이 봐 드려요.</p></div>
+ <div class="bt"><a href="hostel.html">호스텔 매물 판별</a><a class="g" href="consult.html">컨설팅 신청</a></div>
+</div></div>
+
+<footer style="border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--muted)"><div class="in">
+  <p style="margin:0 0 4px"><b style="color:var(--ink)">주식회사 에이치런 (H RUN)</b> · 대표 안진영 · 사업자등록번호 472-88-03194</p>
+  <p style="margin:0">충청북도 청주시 청원구 오동로 132 (오동동) · <a href="mailto:ria@hrun.kr">ria@hrun.kr</a> · 카카오톡 채널 <a href="http://pf.kakao.com/_xcbxmNn/chat" target="_blank" rel="noopener">에이치런</a></p>
+</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+const API = 'https://script.google.com/macros/s/AKfycbyigxgYHAkV4UcliKuH1AeEQPhGcWMjutIHCQRQkJlXZFbDlU_CHr71et-ukdU9fBvP/exec';
+const STATIC_ASOF = '2026.12.10';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Math.round(n).toLocaleString('ko-KR');
+const won = n => (n < 0 ? '−' : '') + (Math.abs(n) >= 1e8 ? (Math.abs(n) / 1e8).toFixed(1) + '억' : fmt(Math.abs(n) / 1e4) + '만') + '원';
+const ST = ['영업 중', '휴업', '폐업'];
+const TODAY = new Date(); const Y1 = new Date(TODAY.getFullYear() - 1, TODAY.getMonth(), TODAY.getDate());
+const y1s = `${Y1.getFullYear()}-${String(Y1.getMonth() + 1).padStart(2, '0')}-${String(Y1.getDate()).padStart(2, '0')}`;
+let GUJ = null, GU = [], D = [], typeF = 'all', showClosed = false, q = '', selGu = -1, limit = 60, T = d3.zoomIdentity, P = [], hover = null, metric = 'cnt', sortK = 'a', ready = false;
+const mapc = $('#mapc'), svg = d3.select('#svg'), zg = d3.select('#zg'), cv = $('#cv'), ctx = cv.getContext('2d');
+const proj = d3.geoMercator(), path = d3.geoPath(proj);
+const C = { acc: '#c2683f', hos: '#2f2925', gray: '#b5a99c', lo: '#f3ece3', hi: '#c4ad95' };
+const typeOk = d => typeF === 'all' || d[0] === +typeF;
+const qOk = d => !q || (d[2] || '').toLowerCase().includes(q) || (d[3] || '').toLowerCase().includes(q);
+
+/* 예상 매출 기본값 — 구별로 직접 입력 (이 브라우저에만 저장) */
+const DEF = { adr: 120000, occ: 65, ops: 25 };
+let EST = {}; try { EST = JSON.parse(localStorage.getItem('hrun-est') || '{}'); } catch (e) {}
+const est = i => Object.assign({}, DEF, EST.all || {}, EST[i] || {});
+function revOf(i, o) {
+  const e = o || est(i), rent = o && o.rent != null ? o.rent : (e.rent || 0);
+  const sales = e.adr * 30 * e.occ / 100;
+  return { sales, rent, ops: sales * e.ops / 100, net: sales - rent - sales * e.ops / 100 };
+}
+
+let S = [];
+function stats() {
+  S = GU.map(() => ({ a: 0, b: 0, cl: 0, all: 0, nw: 0 }));
+  for (const d of D) {
+    const s = S[d[6]]; if (!s) continue; s.all++;
+    if (d[1] === 0) { d[0] ? s.b++ : s.a++; } else s.cl++;
+    if (d[4] >= y1s) s.nw++;
+  }
+}
+const cntOf = i => typeF === 'all' ? S[i].a + S[i].b : typeF === '0' ? S[i].a : S[i].b;
+const metricVal = i => metric === 'cnt' ? cntOf(i) : metric === 'new' ? S[i].nw : revOf(i).sales;
+const metricFmt = v => v == null ? '–' : metric === 'rev' ? won(v) : fmt(v);
+const MT = { cnt: '영업 중 업소 수', new: '최근 12개월 신규 인허가', rev: '예상 월 매출' };
+
+function fit() {
+  if (!GUJ) return;
+  const W = mapc.clientWidth, H = mapc.clientHeight;
+  proj.fitExtent([[20, 20], [W - 20, H - 20]], GUJ);
+  cv.width = W * devicePixelRatio; cv.height = H * devicePixelRatio;
+  d3.select('#gus').selectAll('path').attr('d', path);
+  placeBadges();
+  P = D.map(d => d[7] == null ? null : proj([d[7], d[8]]));
+  draw();
+}
+const NUDGE = { '중구': [2, 6], '종로구': [0, 14], '성동구': [0, 4], '서대문구': [0, 8], '동대문구': [2, 0], '용산구': [0, -4] };
+function bpos(i) { const c = path.centroid(GUJ.features[i]), n = NUDGE[GU[i]] || [0, 0]; return [c[0] + n[0], c[1] + n[1]]; }
+function placeBadges() {
+  const s = 1 / Math.sqrt(T.k);
+  d3.select('#bds').selectAll('g.bd').attr('transform', (f, i) => { const c = bpos(i); return `translate(${c[0]},${c[1]}) scale(${s})`; });
+}
+
+function paint() {
+  const vals = GU.map((_, i) => metricVal(i)), ok = vals.filter(v => v != null);
+  const mn = metric === 'rev' ? d3.min(ok) : 0, mx = d3.max(ok);
+  const sc = d3.scaleSqrt().domain([mn ?? 0, mx || 1]).range([0, 1]).clamp(true), ramp = d3.interpolateRgb(C.lo, C.hi);
+  d3.select('#gus').selectAll('path').attr('fill', (f, i) => vals[i] == null ? C.lo : ramp(sc(vals[i]))).classed('on', (f, i) => i === selGu);
+  const B = d3.select('#bds').selectAll('g.bd').classed('on', (f, i) => i === selGu);
+  B.select('.n').text((f, i) => metricFmt(vals[i]));
+  B.each(function () { const t = this.querySelector('.n'), w = t.getComputedTextLength() + 16; d3.select(this).select('rect').attr('x', -w / 2).attr('width', w); });
+  $('#ramp').style.background = `linear-gradient(90deg,${ramp(0)},${ramp(1)})`;
+  $('#lgT').textContent = '구 색 · 숫자 = ' + MT[metric];
+  $('#lgMin').textContent = metricFmt(mn); $('#lgMax').textContent = metricFmt(mx);
+}
+
+function draw() {
+  const W = mapc.clientWidth, H = mapc.clientHeight, dpr = devicePixelRatio;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+  const k = T.k, r = Math.max(1.5, Math.min(5.5, 1.4 * Math.sqrt(k))), cols = [C.acc, C.hos];
+  const pass = (closed, type) => {
+    ctx.beginPath();
+    for (let i = 0; i < D.length; i++) {
+      const d = D[i], p = P[i]; if (!p || (d[1] !== 0) !== closed || (!closed && d[0] !== type) || !typeOk(d) || !qOk(d)) continue;
+      const x = T.applyX(p[0]), y = T.applyY(p[1]); if (x < -6 || y < -6 || x > W + 6 || y > H + 6) continue;
+      const rr = closed ? r * .8 : r; ctx.moveTo(x + rr, y); ctx.arc(x, y, rr, 0, 6.2832);
+    }
+    if (closed) { ctx.strokeStyle = C.gray; ctx.lineWidth = 1; ctx.stroke(); }
+    else { ctx.fillStyle = cols[type]; ctx.globalAlpha = k < 2 ? .6 : .9; ctx.fill(); ctx.globalAlpha = 1; }
+  };
+  if (showClosed) pass(true);
+  pass(false, 0); pass(false, 1);
+  if (hover != null && P[hover]) {
+    ctx.beginPath(); ctx.arc(T.applyX(P[hover][0]), T.applyY(P[hover][1]), r + 6, 0, 6.2832);
+    ctx.strokeStyle = C.acc; ctx.lineWidth = 3; ctx.stroke();
+  }
+}
+
+function side() {
+  const g = selGu, s = g < 0 ? S.reduce((t, x) => { for (const k of ['a', 'b', 'cl', 'all', 'nw']) t[k] += x[k]; return t; }, { a: 0, b: 0, cl: 0, all: 0, nw: 0 }) : S[g];
+  const yrs = {}, y0 = 2012, yN = TODAY.getFullYear();
+  for (const d of D) if ((g < 0 || d[6] === g) && typeOk(d)) { const y = +String(d[4]).slice(0, 4); if (y >= y0) yrs[y] = (yrs[y] || 0) + 1; }
+  const ys = d3.range(y0, yN + 1), ym = d3.max(ys, y => yrs[y] || 0) || 1;
+  const e = est(g), rv = revOf(g), crate = s.all ? s.cl / s.all * 100 : 0, rows = [];
+  for (let i = 0; i < D.length; i++) { const d = D[i]; if ((g < 0 || d[6] === g) && typeOk(d) && qOk(d) && (showClosed || d[1] === 0)) rows.push(i); }
+  rows.sort((a, b) => (D[a][1] - D[b][1]) || (D[b][4] > D[a][4] ? 1 : D[b][4] < D[a][4] ? -1 : 0));
+  $('#side').innerHTML = `
+  <div class="rh"><h2>${g < 0 ? '서울 전체' : esc(GU[g])}</h2>${g < 0 ? '' : '<button id="back">서울 전체로</button>'}</div>
+  <div class="sec"><div class="big">
+   <div class="a"><b class="num">${fmt(s.a)}</b><span>도시민박 영업 중</span></div>
+   <div><b class="num">${fmt(s.b)}</b><span>호스텔 영업 중</span></div>
+   <div><b class="num">${fmt(s.nw)}</b><span>최근 12개월 신규</span></div>
+   <div><b class="num">${crate.toFixed(0)}%</b><span>폐업·말소 비율</span></div>
+  </div></div>
+  <div class="sec"><h3><span>연도별 신규 인허가${typeF === 'all' ? '' : typeF === '0' ? ' · 도시민박' : ' · 호스텔'}</span><span class="num">${yN}년 ${fmt(yrs[yN] || 0)}곳</span></h3>
+   <div class="yr" role="img" aria-label="연도별 신규 인허가 막대">${ys.map(y => `<div class="${y === yN ? 'hi' : ''}" style="height:${(yrs[y] || 0) / ym * 100}%" title="${y}년 ${yrs[y] || 0}곳"></div>`).join('')}</div>
+   <div class="yrx"><span>${y0}</span><span>${Math.round((y0 + yN) / 2)}</span><span>${yN}</span></div></div>
+  <div class="sec"><h3><span>예상 매출 빠른 계산</span><span>${g < 0 ? '서울 기본값' : esc(GU[g]) + ' 값'}</span></h3>
+   <div class="calc" id="calc">
+    <div class="f"><label for="cAdr">1박 요금 (원)</label><input id="cAdr" inputmode="numeric" value="${fmt(e.adr)}"></div>
+    <div class="f"><label for="cOcc">예약률 (%)</label><input id="cOcc" inputmode="numeric" value="${e.occ}"></div>
+    <div class="f"><label for="cRent">월세 (원)</label><input id="cRent" inputmode="numeric" value="${fmt(rv.rent)}"></div>
+    <div class="f"><label for="cOps">운영비 (매출 대비 %)</label><input id="cOps" inputmode="numeric" value="${e.ops}"></div>
+    <div class="out" id="cOut"></div>
+    <div class="row2"><button id="cSave">${g < 0 ? '서울 기본값으로 저장' : esc(GU[g]) + ' 값으로 저장'}</button>${EST[g] ? '<button class="g" id="cClear">기본값으로 되돌리기</button>' : ''}</div>
+    <p class="note">월 매출 = 1박 요금 × 30일 × 예약률. 순수익 = 매출 − 월세 − 운영비. 저장한 값은 이 브라우저에만 남아요. 세팅 비용·회수 기간까지 보려면 <a href="revenue.html">예상 매출 계산기</a>를 쓰세요.</p>
+   </div></div>
+  <div class="sec items"><h3><span>업소 ${fmt(rows.length)}곳${q ? ` · “${esc(q)}”` : ''}</span></h3>
+   ${rows.length ? rows.slice(0, limit).map(i => { const d = D[i]; return `<button class="it${d[1] ? ' closed' : ''}" data-k="${i}"><b>${esc(d[2] || '(상호 없음)')}</b><small><span class="tag t${d[0]}">${d[0] ? '호스텔' : '도시민박'}</span>${d[1] ? `<span class="tag tc">${esc(d[10] || ST[d[1]])}</span>` : ''}${esc(d[4])} 인허가${d[9] ? ' · ' + esc(d[9]) + '㎡' : ''}</small><small>${esc(d[3])}</small></button>`; }).join('') + (rows.length > limit ? `<button class="more" id="more">${fmt(rows.length - limit)}곳 더 보기</button>` : '') : '<p class="empty">조건에 맞는 업소가 없어요.</p>'}
+  </div>`;
+  calcOut();
+}
+const pnum = v => +String(v).replace(/[^\d.]/g, '') || 0;
+function calcOut() {
+  const o = { adr: pnum($('#cAdr').value), occ: pnum($('#cOcc').value), ops: pnum($('#cOps').value), rent: pnum($('#cRent').value) };
+  const r = revOf(selGu, o);
+  $('#cOut').innerHTML = `<div><b class="num">${won(r.sales)}</b><span>예상 월 매출</span></div><div><b class="num ${r.net >= 0 ? 'pos' : 'neg'}">${won(r.net)}</b><span>예상 월 순수익</span></div><div><b class="num">${won(r.sales * 12)}</b><span>연 매출</span></div><div><b class="num">${won(r.ops)}</b><span>월 운영비</span></div>`;
+}
+
+function table() {
+  const rows = GU.map((g, i) => ({ i, g, a: S[i].a, b: S[i].b, nw: S[i].nw, cr: S[i].all ? S[i].cl / S[i].all * 100 : 0, rev: revOf(i).sales }));
+  rows.sort((x, y) => sortK === 'g' ? x.g.localeCompare(y.g, 'ko') : (y[sortK] ?? -1e15) - (x[sortK] ?? -1e15));
+  const mx = d3.max(rows, r => r.a + r.b) || 1;
+  $('#gt').innerHTML = rows.map(r => `<tr data-i="${r.i}" class="${r.i === selGu ? 'on' : ''}"><td><b>${esc(r.g)}</b></td><td>${fmt(r.a)}</td><td>${fmt(r.b)}</td><td class="bar"><div class="bb"><i style="width:${r.a / mx * 100}%"></i><i style="width:${r.b / mx * 100}%"></i></div></td><td>${fmt(r.nw)}</td><td>${r.cr.toFixed(0)}%</td><td>${won(r.rev)}</td></tr>`).join('');
+  document.querySelectorAll('.gt th').forEach(t => t.classList.toggle('on', t.dataset.k === sortK));
+}
+
+function pop(i, at) {
+  const d = D[i], el = $('#pop'); hover = i; draw();
+  const addr = (d[3] || '').split(',')[0].replace(/\s*\(.*$/, '');
+  el.innerHTML = `<button class="x" aria-label="닫기">×</button><span class="tag t${d[0]}">${d[0] ? '호스텔업' : '외국인관광 도시민박업'}</span><span class="tag ${d[1] ? 'tc' : 't1'}">${esc(d[1] ? (d[10] || ST[d[1]]) : '영업 중')}</span>
+  <h3>${esc(d[2] || '(상호 없음)')}</h3><p>${esc(d[3])}</p><p>인허가 ${esc(d[4])}${d[5] ? ` · 폐업 ${esc(d[5])}` : ''}${d[9] ? ` · ${esc(d[9])}㎡` : ''}</p>
+  <div class="acts"><a class="nv dark" href="hostel.html?addr=${encodeURIComponent(addr)}">이 주소로 매물 판별</a><a class="nv" href="https://map.naver.com/p/search/${encodeURIComponent(addr)}" target="_blank" rel="noopener">네이버 지도</a></div>${P[i] ? '' : '<p style="margin-top:8px">좌표 정보가 없어 지도에 점이 없어요.</p>'}`;
+  const W = mapc.clientWidth, H = mapc.clientHeight;
+  el.style.display = 'block';
+  let x = at ? at[0] + 16 : 16, y = at ? at[1] - 24 : 16;
+  if (x + el.offsetWidth > W - 8) x = Math.max(8, (at ? at[0] - 16 : W) - el.offsetWidth);
+  if (y + el.offsetHeight > H - 8) y = H - el.offsetHeight - 8;
+  el.style.left = x + 'px'; el.style.top = Math.max(8, y) + 'px';
+}
+function closePop() { $('#pop').style.display = 'none'; hover = null; draw(); }
+
+const zoom = d3.zoom().scaleExtent([1, 60]).on('zoom', e => {
+  T = e.transform; zg.attr('transform', T); placeBadges();
+  d3.select('#bds').style('display', T.k > 6 ? 'none' : null);
+  zg.selectAll('.gu').attr('stroke-width', 1.4 / T.k);
+  if ($('#pop').style.display === 'block' && e.sourceEvent) closePop(); else draw();
+});
+svg.call(zoom).on('dblclick.zoom', null);
+function zoomGu(i) {
+  const [[x0, y0], [x1, y1]] = path.bounds(GUJ.features[i]), W = mapc.clientWidth, H = mapc.clientHeight;
+  const k = Math.min(40, .82 / Math.max((x1 - x0) / W, (y1 - y0) / H));
+  svg.transition().duration(650).call(zoom.transform, d3.zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2));
+}
+function refresh() { if (!ready) return; paint(); side(); table(); draw(); }
+function selectGu(i, move = true) {
+  selGu = i; limit = 60; closePop(); refresh();
+  if (move) { if (i >= 0) zoomGu(i); else svg.transition().duration(500).call(zoom.transform, d3.zoomIdentity); }
+}
+function zoomTo(i) {
+  if (!P[i]) { pop(i); return; }
+  const W = mapc.clientWidth, H = mapc.clientHeight, k = Math.max(T.k, 24);
+  svg.transition().duration(600).call(zoom.transform, d3.zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-P[i][0], -P[i][1])).on('end', () => pop(i, [W / 2, H / 2]));
+  if (innerWidth < 1000) mapc.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+svg.on('click', e => {
+  if (e.defaultPrevented || !ready) return;
+  const [mx, my] = d3.pointer(e, mapc), r = Math.max(7, 2 * Math.sqrt(T.k));
+  let best = -1, bd = r * r;
+  if (T.k >= 2) for (let i = 0; i < D.length; i++) {
+    const p = P[i], d = D[i]; if (!p || !typeOk(d) || !qOk(d) || (!showClosed && d[1])) continue;
+    const dx = T.applyX(p[0]) - mx, dy = T.applyY(p[1]) - my, dd = dx * dx + dy * dy;
+    if (dd < bd) { bd = dd; best = i; }
+  }
+  if (best >= 0) { pop(best, [mx, my]); return; }
+  closePop();
+  const t = e.target.closest('.gu'); if (t) selectGu(+t.dataset.i === selGu ? -1 : +t.dataset.i);
+});
+$('#pop').addEventListener('click', e => { if (e.target.closest('.x')) closePop(); });
+$('#side').addEventListener('click', e => {
+  if (e.target.closest('#back')) return selectGu(-1);
+  if (e.target.closest('#more')) { limit += 150; side(); return; }
+  if (e.target.closest('#cSave')) {
+    EST[selGu < 0 ? 'all' : selGu] = { adr: pnum($('#cAdr').value), occ: pnum($('#cOcc').value), ops: pnum($('#cOps').value), rent: pnum($('#cRent').value) };
+    try { localStorage.setItem('hrun-est', JSON.stringify(EST)); } catch (x) {} refresh(); return;
+  }
+  if (e.target.closest('#cClear')) { delete EST[selGu < 0 ? 'all' : selGu]; try { localStorage.setItem('hrun-est', JSON.stringify(EST)); } catch (x) {} refresh(); return; }
+  const b = e.target.closest('.it'); if (b) zoomTo(+b.dataset.k);
+});
+$('#side').addEventListener('input', e => { if (e.target.closest('#calc')) calcOut(); });
+$('#gt').addEventListener('click', e => { const r = e.target.closest('tr'); if (r) { selectGu(+r.dataset.i); mapc.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+document.querySelectorAll('.gt th[data-k]').forEach(t => t.addEventListener('click', () => { if (t.dataset.k !== 'bar') { sortK = t.dataset.k; table(); } }));
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+  typeF = b.dataset.t; document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b)); limit = 60; refresh();
+}));
+$('#metric').addEventListener('change', e => { metric = e.target.value; if (ready) paint(); });
+$('#showClosed').addEventListener('change', e => { showClosed = e.target.checked; $('#lgC').hidden = !showClosed; if (ready) { side(); draw(); } });
+let qt; $('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { q = e.target.value.trim().toLowerCase(); limit = 60; if (ready) { side(); draw(); } }, 180); });
+$('#zin').onclick = () => svg.transition().duration(300).call(zoom.scaleBy, 1.8);
+$('#zout').onclick = () => svg.transition().duration(300).call(zoom.scaleBy, 1 / 1.8);
+$('#zreset').onclick = () => selectGu(-1);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); });
+
+function useData(rows, label, live) {
+  D = rows; ready = true; stats();
+  const k = [0, 0, 0]; let nw = 0; for (const d of D) { if (d[1] === 0) k[d[0]]++; else k[2]++; if (d[4] >= y1s) nw++; }
+  $('#k0').textContent = fmt(k[0]); $('#k1').textContent = fmt(k[1]); $('#k2').textContent = fmt(k[2]); $('#k3').textContent = fmt(nw);
+  $('#asof').textContent = label; $('#live').classList.toggle('on', !!live);
+  const l = $('#load'); if (l) l.remove();
+  fit(); refresh();
+}
+const ymd = t => { const d = new Date(t); return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`; };
+
+(async () => {
+  try {
+    GUJ = await (await fetch('data/seoul-gu.json')).json();
+    GU = GUJ.features.map(f => f.properties.name);
+    d3.select('#gus').selectAll('path').data(GUJ.features).join('path').attr('class', 'gu').attr('data-i', (f, i) => i);
+    const Bg = d3.select('#bds').selectAll('g').data(GUJ.features).join('g').attr('class', 'bd');
+    Bg.append('rect').attr('y', -13).attr('height', 24).attr('rx', 12);
+    Bg.append('text').attr('class', 'n').attr('y', 4);
+    Bg.append('text').attr('class', 'g').attr('y', 25).text(f => f.properties.name);
+    new ResizeObserver(() => fit()).observe(mapc);
+  } catch (e) { $('#load').textContent = '지도를 불러오지 못했어요. 새로고침해 주세요.'; return; }
+  // 1) 저장본으로 먼저 보여 주고  2) 실시간 데이터가 오면 바꿔 끼움
+  const live = fetch(API + '?action=staymap').then(r => r.json()).catch(() => null);
+  try { useData(await (await fetch('data/stay-map.json')).json(), `저장본 · ${STATIC_ASOF} 기준 · 실시간 데이터 확인 중…`, false); }
+  catch (e) { $('#load').textContent = '실시간 데이터 불러오는 중…'; }
+  const j = await live;
+  if (j && j.ok && Array.isArray(j.rows) && j.rows.length > 1000) {
+    const keep = selGu; useData(j.rows, `실시간 · 행정안전부 인허가 데이터 ${ymd(j.at)} 갱신`, true); if (keep >= 0) selectGu(keep, false);
+  } else if (ready) $('#asof').textContent = `저장본 · ${STATIC_ASOF} 기준`;
+  else $('#load').textContent = '데이터를 불러오지 못했어요. 새로고침해 주세요.';
+})();
+}
+</script>
+</body>
+</html>
