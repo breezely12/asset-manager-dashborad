@@ -4,98 +4,90 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>에이치런 | 숙박사업 개발·컨설팅·운영</title>
-<meta name="description" content="에이치런은 부동산의 잠재력을 발견하고 차별화된 숙박 공간을 기획해 지속 가능한 수익을 만드는 호스피탈리티 전문 기업입니다. 시장 분석, 인허가 검토, 수익성 분석, 공간 기획, 브랜딩, 운영까지 함께합니다.">
+<meta name="description" content="호스텔·대형 숙소 창업 컨설팅. 숙소 60개를 직접 운영한 기준으로 매물 분석, 인허가, 공간 기획, 운영까지 함께합니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="에이치런">
 <meta property="og:title" content="에이치런 | 숙박사업 개발·컨설팅·운영">
-<meta property="og:image" content="https://hrun.kr/og.png">
+<meta property="og:image" content="https://hrun.kr/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="에이치런 — 매물부터 오픈까지, 숙소를 같이 만듭니다">
+<meta property="og:image:alt" content="에이치런: 같은 집의 공사 전과 후, 빈 공간을 수익 나는 숙소로">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://hrun.kr/og.png">
-<meta property="og:description" content="공간의 가치를 발견하고, 수익의 가능성을 실현합니다. 숙박사업의 시작부터 성장까지 함께하는 호스피탈리티 전문 기업 에이치런.">
+<meta name="twitter:image" content="https://hrun.kr/og.png?v=2">
+<meta property="og:description" content="호스텔·대형 숙소 창업 컨설팅. 숙소 60개를 직접 운영한 기준으로 매물 분석, 인허가, 공간 기획, 운영까지 함께합니다.">
 <meta property="og:url" content="https://hrun.kr/">
 <meta name="theme-color" content="#1d1d20">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f2925'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' font-size='30' fill='%23f6f2ec' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="theme.css?v=6">
-<link rel="stylesheet" href="gnav.css?v=5">
+<link rel="stylesheet" href="theme.css?v=7">
+<link rel="stylesheet" href="gnav.css?v=6">
 <style>
-/* Hallmark · shape: Site Board (a project wall) · genre: editorial · theme: Formwork (deal 2/3, seed airbnb-hostel-large-guesthouse-9ccd·2cf5467b·2026-12-14·r0) · redesign: full
- * hero: Poster, one house before and after under an ink plate · nav: ink bar, wordmark and one orange action · footer: colophon on paper-2 · imagery: photographs (H.run's own projects, black and white) · signature: the same house before and after the build · formwork: cast
- * axes: mid/display-condensed/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P3 H3 E3 S3 R2 V3 · weakest: R, the page keeps every section the owner wrote, so it runs long; each section is one composition, not a card grid */
-/* Hallmark · reworded "컨셉 제안 (AS-IS → TO-BE)" to "컨셉 제안 (지금 모습에서 바뀔 모습으로)" · 67 names capitals in small text */
-/* Hallmark · reworded hero "공간의 가치를 발견하고, 수익의 가능성을 실현합니다" to "빈 공간을 수익 나는 숙소로" · the owner said visitors cannot tell what the company does; the line comes from the page's own "We Turn Spaces into Profitable Hospitality", and the old line moves to the about section */
-/* Hallmark · dropped #wall, #win · gradient ids inside the drawn hero illustration, replaced by the company's own photographs (80) */
 
 *, *::before, *::after { box-sizing: border-box; }
 main h2 { font-size: var(--text-section); max-width: 18ch; }
 .wrap { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
 main section { padding-block: var(--space-3xl); }
-.rule-top { border-top: var(--rule-bar) solid var(--color-ink); padding-top: var(--space-lg); }
 .lab { font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
 .body { color: var(--color-ink-2); line-height: 1.7; max-width: 40em; }
-.fig { font-family: var(--font-outlier); font-variant-numeric: tabular-nums; }
+.fig { font-variant-numeric: tabular-nums; }
 
 /* buttons */
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-lg); font: 700 var(--text-md)/1 var(--font-body); text-decoration: none; border: 2px solid var(--color-ink); cursor: pointer; }
-.btn--primary { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent-deep); box-shadow: 0 3px 0 var(--color-accent-deep); transition: translate var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out); }
-.btn--primary:hover { background: color-mix(in oklab, var(--color-accent) 90%, white); }
-.btn--primary:active { translate: 0 3px; box-shadow: 0 0 0 var(--color-accent-deep); }
-.btn--secondary { background: var(--color-paper-2); color: var(--color-ink); box-shadow: inset 0 2px 3px color-mix(in oklab, var(--color-ink) 30%, transparent); }
-.btn--secondary:hover { background: var(--color-paper-3); }
-.btn--secondary:active { box-shadow: inset 0 3px 5px color-mix(in oklab, var(--color-ink) 40%, transparent); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-lg); font: 600 var(--text-md)/1 var(--font-body); text-decoration: none; border: 1px solid var(--color-ink); border-radius: var(--radius-control); cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out); }
+.btn:active { scale: 0.98; }
+.btn--primary { background: var(--color-ink); color: var(--color-plate); border-color: var(--color-ink); }
+.btn--primary:hover { background: var(--color-ink-2); }
+.btn--accent { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent); }
+.btn--accent:hover { background: var(--color-accent-deep); border-color: var(--color-accent-deep); }
+.btn--secondary { background: var(--color-plate); color: var(--color-ink); border-color: var(--color-paper-3); }
+.btn--secondary:hover { background: var(--color-paper-2); }
 .btn--ghost { background: transparent; color: var(--color-ink); border-color: var(--color-ink); }
 .btn--ghost:hover { background: color-mix(in oklab, var(--color-ink) 8%, transparent); }
 .btn--ghost:active { background: color-mix(in oklab, var(--color-ink) 14%, transparent); }
 .acts { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
-.tlink { color: var(--color-ink); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.tlink { color: var(--color-ink); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .tlink:hover { text-decoration-color: var(--color-accent); }
 
-/* photographs: black and white, square edge, ink frame */
+/* 사진: 실제 숙소, 둥근 모서리 */
 .ph { margin: 0; }
-.ph .f { position: relative; overflow: hidden; background: var(--color-paper-3); outline: 2px solid var(--color-ink); outline-offset: -2px; }
+.ph .f { position: relative; overflow: hidden; background: var(--color-paper-3); border-radius: var(--radius-card); }
 .ph img { width: 100%; height: 100%; object-fit: cover; }
 .ph figcaption { margin-top: var(--space-xs); font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
 
 /* hero: the same house, before and after */
-.hero { padding: 0; background: var(--color-paper-2); color: var(--color-ink); border-bottom: var(--rule-bar) solid var(--color-ink); }
+.hero { padding: 0; background: var(--color-paper-2); color: var(--color-ink); }
 .hero .in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: min(calc(100svh - 67px), 760px); }
 .hero .hcopy { align-self: stretch; display: flex; flex-direction: column; justify-content: center; color: var(--color-ink); padding: var(--space-2xl) var(--space-xl) var(--space-2xl) max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter))); }
-.hero h1 { color: var(--color-ink); font-size: clamp(2.6rem, 3.6vw + 1rem, 4.6rem); line-height: 1.08; max-width: 9ch; }
+.hero h1 { color: var(--color-ink); font-size: clamp(2.5rem, 3.4vw + 1rem, 4.25rem); line-height: 1.18; letter-spacing: -0.03em; }
 .hero .sent { margin-top: var(--space-lg); font-size: var(--text-lead); line-height: 1.6; color: color-mix(in oklab, var(--color-ink) 86%, transparent); max-width: 24em; }
 .hero .acts { margin-top: var(--space-xl); }
 .hero .pic { position: relative; margin: 0; overflow: hidden; }
 .hero .pic > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hero .before { color: var(--color-ink); position: absolute; left: var(--space-lg); bottom: var(--space-lg); width: 38%; margin: 0; border: 6px solid var(--color-plate); box-shadow: 0 6px 18px color-mix(in oklab, var(--color-ink) 18%, transparent); background: var(--color-plate); z-index: 1; }
-.hero .before img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.hero .tag { position: absolute; top: var(--space-md); left: var(--space-md); background: var(--color-ink); color: var(--color-plate-ink); font: 700 var(--text-sm)/1 var(--font-body); padding: var(--space-xs) var(--space-sm); z-index: 1; }
+.hero .before { color: var(--color-ink); position: absolute; left: var(--space-lg); bottom: var(--space-lg); width: 38%; margin: 0; border: 6px solid var(--color-plate); border-radius: 12px; overflow: hidden; box-shadow: 0 8px 24px color-mix(in oklab, var(--color-ink) 18%, transparent); background: var(--color-plate); z-index: 1; }
+.hero .before img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
+.hero .tag { position: absolute; top: var(--space-md); left: var(--space-md); background: var(--color-ink); color: var(--color-plate-ink); font: 600 var(--text-xs)/1 var(--font-body); padding: 6px var(--space-xs); border-radius: 4px; z-index: 1; }
 .hero .before .tag { top: 8px; left: 8px; }
-.hero .tag.after { background: var(--color-accent); color: var(--color-accent-ink); }
-.hero .cap { position: absolute; right: var(--space-md); bottom: var(--space-md); color: var(--color-plate-ink); font-size: var(--text-sm); background: var(--color-ink); padding: var(--space-xs) var(--space-sm); z-index: 1; }
+.hero .tag.after { background: var(--color-plate); color: var(--color-ink); }
+.hero .cap { position: absolute; right: var(--space-md); bottom: var(--space-md); color: var(--color-plate-ink); font-size: var(--text-sm); background: color-mix(in oklab, var(--color-ink) 78%, transparent); padding: var(--space-xs) var(--space-sm); border-radius: 4px; z-index: 1; }
 
-/* about: one figure cast as a plate */
+/* 회사 소개와 운영 실적 표 */
 .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl) var(--gap-columns); align-items: start; }
 .about h2 { font-size: var(--text-section); max-width: 14ch; }
 .about .body { margin-top: var(--space-lg); }
 .about .body + .body { margin-top: var(--space-md); }
-.about .say { margin-top: var(--space-lg); padding-left: var(--space-md); border-left: var(--rule-bar) solid var(--color-ink); color: var(--color-ink); font-weight: 700; line-height: 1.7; max-width: 40em; }
-.cast { background: var(--color-plate); border: var(--rule-bar) solid var(--color-ink); box-shadow: var(--shadow-card); padding: var(--space-xl); }
-.cast .big { display: flex; align-items: flex-end; gap: var(--space-md); border-bottom: var(--rule-bar) solid var(--color-ink); padding-bottom: var(--space-md); }
-.cast .big b { font: 700 clamp(7rem, 14vw, 12rem)/0.82 var(--font-display); color: var(--color-ink); }
-.cast .big span { font-size: var(--text-lg); font-weight: 700; color: var(--color-ink); padding-bottom: var(--space-sm); }
-.cast ul { list-style: none; margin: 0; padding: 0; }
-.cast li { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: var(--space-md); padding: var(--space-sm) 0; border-bottom: var(--rule-hair) solid var(--color-paper-3); align-items: baseline; }
-.cast li b { font: 500 var(--text-2xl)/1.1 var(--font-outlier); color: var(--color-ink); }
-.cast li span { color: var(--color-ink-2); }
-.cast .foot { margin-top: var(--space-md); color: var(--color-ink); font-weight: 700; }
+.about .say { margin-top: var(--space-lg); padding-left: var(--space-md); border-left: 2px solid var(--color-accent); color: var(--color-ink); font-weight: 600; line-height: 1.7; max-width: 40em; }
+.facts { background: var(--color-plate); border: 1px solid var(--color-paper-3); border-radius: var(--radius-card); padding: var(--space-lg) var(--space-xl); }
+.facts h3 { font-size: var(--text-md); color: var(--color-muted); font-weight: 600; }
+.facts dl { margin: var(--space-sm) 0 0; }
+.facts dl > div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: var(--space-md); padding: var(--space-md) 0; border-top: 1px solid var(--color-paper-3); align-items: baseline; }
+.facts dt { white-space: nowrap; font-size: var(--text-2xl); font-weight: 700; letter-spacing: -0.02em; color: var(--color-ink); font-variant-numeric: tabular-nums; }
+.facts dd { margin: 0; color: var(--color-ink-2); }
+.facts .foot { margin-top: var(--space-md); color: var(--color-ink-2); font-size: var(--text-sm); }
 
 /* work: the projects as the page */
 .work { background: var(--color-paper-2); }
+.band { border-top: 1px solid var(--color-paper-3); }
 .head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: end; margin-bottom: var(--space-xl); }
 .head p { color: var(--color-ink-2); line-height: 1.7; }
 .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); }
@@ -106,10 +98,10 @@ main section { padding-block: var(--space-3xl); }
 .more { margin-top: var(--space-xl); }
 
 /* service: the consulting pour sequence */
-.pour { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: var(--rule-bar) solid var(--color-ink); margin-top: var(--space-xl); }
+.pour { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--color-ink); margin-top: var(--space-xl); }
 .pour > div { padding: var(--space-lg) var(--space-lg) var(--space-lg) 0; }
 .pour > div + div { border-left: var(--rule-hair) solid var(--color-paper-3); padding-left: var(--space-lg); }
-.pour .n { font: 700 var(--text-display-s)/1 var(--font-display); color: var(--color-ink); }
+.pour .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--color-ink); color: var(--color-plate); font: 600 var(--text-sm)/1 var(--font-body); }
 .pour h3 { margin-top: var(--space-sm); font-size: var(--text-xl); }
 .pour p { margin-top: var(--space-xs); color: var(--color-ink-2); line-height: 1.6; }
 .pour ul { margin: var(--space-md) 0 0; padding: 0; list-style: none; }
@@ -119,35 +111,31 @@ main section { padding-block: var(--space-3xl); }
 .svc-acts .note { color: var(--color-ink-2); }
 
 /* business: five areas as an index */
-.idx { margin-top: var(--space-xl); border-top: var(--rule-bar) solid var(--color-ink); }
+.idx { margin-top: var(--space-xl); border-top: 1px solid var(--color-ink); }
 .idx > div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 5fr); gap: var(--space-md) var(--gap-columns); padding: var(--space-lg) 0; border-bottom: var(--rule-hair) solid var(--color-paper-3); }
 .idx h3 { font-size: var(--text-xl); line-height: 1.3; }
-.idx .lab { margin-top: var(--space-xs); }
 .idx p { color: var(--color-ink-2); line-height: 1.6; }
 .idx ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs) var(--space-md); color: var(--color-ink); font-size: var(--text-sm); }
 
 /* strength: six claims as rows on a plate */
 .str { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-xl) var(--gap-columns); }
 .rows > div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--space-md); padding: var(--space-md) 0; border-top: var(--rule-hair) solid var(--color-paper-3); }
-.rows > div:first-child { border-top: var(--rule-bar) solid var(--color-ink); }
+.rows > div:first-child { border-top: 1px solid var(--color-ink); }
 .rows h3 { font-size: var(--text-lg); line-height: 1.4; }
 .rows p { color: var(--color-ink-2); line-height: 1.65; }
 
-/* process: six stages in one line */
-.proc { padding: 0; margin-bottom: 0; margin-top: var(--space-xl); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: var(--rule-bar) solid var(--color-ink); }
-.proc li { list-style: none; padding: var(--space-md) var(--space-md) 0 0; }
-.proc li + li { border-left: var(--rule-hair) solid var(--color-paper-3); padding-left: var(--space-md); }
-.proc ol { margin: 0; padding: 0; display: contents; }
-.proc .n { font: 500 var(--text-sm)/1 var(--font-outlier); color: var(--color-muted); }
-.proc b { display: block; margin-top: var(--space-xs); font: 700 var(--text-xl)/1.1 var(--font-display); text-transform: uppercase; }
-.proc strong { display: block; margin-top: var(--space-2xs); font-size: var(--text-md); }
-.proc p { margin-top: var(--space-xs); color: var(--color-ink-2); font-size: var(--text-sm); line-height: 1.6; padding-bottom: var(--space-md); }
+/* 사업 개발 프로세스: 세로 목록 */
+.proc { padding: 0; margin: var(--space-xl) 0 0; list-style: none; border-top: 1px solid var(--color-ink); counter-reset: none; }
+.proc li { display: grid; grid-template-columns: 4rem minmax(0, 14rem) minmax(0, 1fr); gap: var(--space-md) var(--gap-columns); padding: var(--space-md) 0; border-bottom: 1px solid var(--color-paper-3); align-items: baseline; }
+.proc .n { font-size: var(--text-sm); font-weight: 600; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.proc strong { font-size: var(--text-lg); }
+.proc p { color: var(--color-ink-2); line-height: 1.6; }
 
 /* bedding: two plates */
 .bed { background: var(--color-paper); }
 .bed .twin { margin-top: var(--space-xl); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); }
-.plate { background: var(--color-plate); border: var(--rule-bar) solid var(--color-ink); box-shadow: var(--shadow-card); padding: var(--space-xl); }
-.plate h3 { font-size: var(--text-xl); padding-bottom: var(--space-md); border-bottom: var(--rule-bar) solid var(--color-ink); }
+.plate { background: var(--color-plate); border: 1px solid var(--color-paper-3); border-radius: var(--radius-card); padding: var(--space-xl); }
+.plate h3 { font-size: var(--text-xl); padding-bottom: var(--space-md); border-bottom: 1px solid var(--color-ink); }
 .plate dl { margin: 0; }
 .plate dl > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--space-md); padding: var(--space-sm) 0; border-bottom: var(--rule-hair) solid var(--color-paper-3); }
 .plate dt { font-size: var(--text-sm); color: var(--color-muted); font-weight: 500; }
@@ -155,41 +143,38 @@ main section { padding-block: var(--space-3xl); }
 .bed .acts { margin-top: var(--space-xl); }
 
 /* philosophy and vision on the ink band */
-.ink { background: var(--color-paper-2); color: var(--color-ink); }
-.ink h2 { color: var(--color-ink); font-size: var(--text-display-s); max-width: 18ch; }
+.ink { background: var(--color-paper); color: var(--color-ink); border-top: 1px solid var(--color-paper-3); }
+.ink h2 { color: var(--color-ink); max-width: 16ch; }
 .ink .vis { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-xl) var(--gap-columns); }
 .ink .vis p { color: color-mix(in oklab, var(--color-ink) 84%, transparent); line-height: 1.75; }
 .ink .vis p + p { margin-top: var(--space-md); }
-.ink .vis p.last { color: var(--color-ink); font-weight: 700; }
-.vals { padding: 0; margin-bottom: 0; margin-top: var(--space-2xl); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: var(--rule-bar) solid var(--color-ink); }
-.vals li { list-style: none; padding: var(--space-md) var(--space-md) 0 0; }
-.vals li + li { border-left: var(--rule-hair) solid color-mix(in oklab, var(--color-ink) 25%, transparent); padding-left: var(--space-md); }
-.vals b { display: block; font: 700 var(--text-xl)/1.2 var(--font-display); }
-.vals span { display: block; font-size: var(--text-sm); color: color-mix(in oklab, var(--color-ink) 70%, transparent); margin-top: var(--space-2xs); }
-.vals p { margin-top: var(--space-xs); font-size: var(--text-sm); line-height: 1.6; color: color-mix(in oklab, var(--color-ink) 84%, transparent); }
-.vals ul { margin: 0; padding: 0; display: contents; }
+.ink .vis p.last { color: var(--color-ink); font-weight: 600; }
+.vals { padding: 0; margin: var(--space-2xl) 0 0; list-style: none; border-top: 1px solid var(--color-ink); }
+.vals li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-md) var(--gap-columns); padding: var(--space-md) 0; border-bottom: 1px solid var(--color-paper-3); align-items: baseline; }
+.vh3 { margin-top: var(--space-2xl); font-size: var(--text-md); color: var(--color-muted); font-weight: 600; }
+.vals { margin-top: var(--space-sm) !important; }
+.vals b { font-size: var(--text-lg); font-weight: 700; }
+.vals p { color: var(--color-ink-2); line-height: 1.6; }
 
 /* contact */
 .close { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl) var(--gap-columns); }
 .close h2 { max-width: 16ch; }
 .close ul { margin: var(--space-lg) 0 0; padding: 0; list-style: none; }
-.close ul li { padding: var(--space-sm) 0; border-top: var(--rule-hair) solid var(--color-paper-3); font-weight: 700; }
+.close ul li { padding: var(--space-sm) 0; border-top: var(--rule-hair) solid var(--color-paper-3); font-weight: 600; }
 .close .body { margin-top: var(--space-lg); }
 .close .acts { margin-top: var(--space-xl); }
 .close dl { margin: 0; }
 .close dl > div { padding: var(--space-md) 0; border-top: var(--rule-hair) solid var(--color-paper-3); }
-.close dl > div:first-child { border-top: var(--rule-bar) solid var(--color-ink); }
+.close dl > div:first-child { border-top: 1px solid var(--color-ink); }
 .close dt { font-size: var(--text-sm); color: var(--color-muted); font-weight: 500; }
-.close dd { margin: var(--space-2xs) 0 0; font-weight: 700; }
+.close dd { margin: var(--space-2xs) 0 0; font-weight: 600; }
 .close dd a { color: var(--color-ink); }
 
 @media (max-width: 1080px) {
   .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pour, .proc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pour > div:nth-child(3), .proc li:nth-child(odd) { border-left: 0; padding-left: 0; }
-  .pour > div:nth-child(n+3), .proc li:nth-child(n+3) { border-top: var(--rule-hair) solid var(--color-paper-3); }
-  .vals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .vals li:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .pour { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pour > div:nth-child(3) { border-left: 0; padding-left: 0; }
+  .pour > div:nth-child(n+3) { border-top: var(--rule-hair) solid var(--color-paper-3); }
 }
 @media (max-width: 860px) {
   main section { padding-block: var(--space-2xl); }
@@ -201,14 +186,13 @@ main section { padding-block: var(--space-3xl); }
   .hero .cap { display: none; }
   .about, .head, .svc-acts, .str, .ink .vis, .close, .bed .twin { grid-template-columns: minmax(0, 1fr); }
   .idx > div { grid-template-columns: minmax(0, 1fr); }
-  .rows > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
-  .cast li { grid-template-columns: minmax(0, 1fr); gap: var(--space-3xs); }
+  .rows > div, .proc li, .vals li { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
+  .facts dl > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-3xs); }
 }
 @media (max-width: 520px) {
-  .grid4, .pour, .proc, .vals { grid-template-columns: minmax(0, 1fr); }
-  .pour > div, .proc li, .vals li { border-left: 0 !important; padding-left: 0 !important; }
-  .pour > div + div, .proc li + li { border-top: var(--rule-hair) solid var(--color-paper-3); }
-  .vals li + li { border-top: var(--rule-hair) solid color-mix(in oklab, var(--color-ink) 25%, transparent); }
+  .grid4, .pour { grid-template-columns: minmax(0, 1fr); }
+  .pour > div { border-left: 0 !important; padding-left: 0 !important; }
+  .pour > div + div { border-top: var(--rule-hair) solid var(--color-paper-3); }
   .idx ul { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
@@ -243,7 +227,7 @@ main section { padding-block: var(--space-3xl); }
 <section class="hero" aria-label="에이치런 소개">
   <div class="in">
     <div class="hcopy">
-      <h1>빈 공간을 수익 나는 숙소로</h1>
+      <h1>빈 공간을<br>수익 나는 숙소로</h1>
       <p class="sent">호스텔과 대형 숙소의 매물 분석부터 인허가, 공간 기획, 운영까지 숙박사업 전 과정을 함께합니다.</p>
       <div class="acts">
         <a class="btn btn--primary" href="consult.html">컨설팅 신청하기</a>
@@ -262,20 +246,21 @@ main section { padding-block: var(--space-3xl); }
 <section id="about">
   <div class="wrap about">
     <div>
-      <h2>공간의 가치를 발견하고, 수익의 가능성을 실현합니다</h2>
-      <p class="body">에이치런은 부동산의 잠재력을 발견하고, 차별화된 숙박 공간을 기획하며, 지속 가능한 수익을 만들어가는 호스피탈리티 전문 기업입니다. 부동산 시장 분석부터 인허가 검토, 수익성 분석, 공간 기획, 브랜딩, 마케팅, 운영 관리까지 숙박사업의 시작과 성장에 필요한 전 과정을 함께합니다.</p>
-      <p class="body">에이치런은 실제 숙박사업을 시작하고 성장시켜 온 실전 운영 경험을 기반으로 설립되었습니다. 수많은 숙소의 기획과 운영 과정에서 축적한 경험, 예약 및 매출 데이터, 고객의 소비 패턴과 관광시장에 대한 이해를 바탕으로 부동산에 새로운 사업적 가치를 더합니다. 이론에 머무르는 컨설팅이 아닌, 현장에서 검증하고 개선하는 실행 중심의 솔루션을 제공합니다.</p>
-      <p class="say">우리는 단순히 예쁜 숙소를 만드는 회사가 아닙니다. 고객이 선택하는 공간, 시장에서 경쟁력 있는 공간, 지속적으로 수익을 창출하는 공간을 만듭니다.</p>
+      <h2>숙소 60개를 직접 운영한 기준으로 매물을 봅니다</h2>
+      <p class="body">에이치런은 부동산의 잠재력을 발견하고, 게스트가 고르는 숙박 공간을 기획하며, 지속 가능한 수익을 만들어가는 호스피탈리티 전문 기업입니다. 부동산 시장 분석부터 인허가 검토, 수익성 분석, 공간 기획, 브랜딩, 마케팅, 운영 관리까지 숙박사업의 시작과 성장에 필요한 전 과정을 함께합니다.</p>
+      <p class="body">에이치런은 실제 숙박사업을 시작하고 성장시켜 온 실전 운영 경험을 기반으로 설립되었습니다. 수많은 숙소의 기획과 운영 과정에서 축적한 경험, 예약 및 매출 데이터, 고객의 소비 패턴과 관광시장에 대한 이해를 바탕으로 부동산에 새로운 사업적 가치를 더합니다. 보고서로 끝내지 않고, 현장에서 확인하고 고쳐 가며 오픈과 운영까지 함께합니다.</p>
+      <p class="say">예쁜 숙소보다 예약이 꾸준히 들어오고 매달 수익이 남는 숙소를 만듭니다.</p>
       <p class="body">건물주에게는 부동산의 새로운 수익 창출 기회를, 예비 창업자에게는 체계적인 숙박사업 진입 전략을, 기존 숙박사업자에게는 더 높은 경쟁력과 효율적인 운영 시스템을 제공합니다.</p>
     </div>
-    <div class="cast">
-      <div class="big"><b class="fig">60</b><span>숙소 60개 운영 경험</span></div>
-      <ul>
-        <li><b>5년</b><span>숙박사업 실전 운영 경험</span></li>
-        <li><b>2,500만 원</b><span>단일 숙소 월매출 달성 사례</span></li>
-        <li><b>원스톱</b><span>사업성 분석부터 운영까지 통합 솔루션</span></li>
-      </ul>
-      <p class="foot">에이치런의 경쟁력은 이론이 아닌 실제 운영 경험에서 시작됩니다.</p>
+    <div class="facts">
+      <h3>운영 실적</h3>
+      <dl>
+        <div><dt>60개</dt><dd>직접 운영해 본 숙소</dd></div>
+        <div><dt>5년</dt><dd>숙박사업 실전 운영</dd></div>
+        <div><dt>2,500만 원</dt><dd>단일 숙소 월매출 달성 사례</dd></div>
+        <div><dt>4단계</dt><dd>숙소 분석, 허가 세팅, 공간 기획, 매출 최적화를 한 팀이 맡습니다</dd></div>
+      </dl>
+      <p class="foot">컨설팅에 쓰는 숫자는 모두 직접 운영한 숙소의 예약·매출 기록에서 나옵니다.</p>
     </div>
   </div>
 </section>
@@ -323,22 +308,22 @@ main section { padding-block: var(--space-3xl); }
   </div>
 </section>
 
-<section id="business" class="work">
+<section id="business" class="band">
   <div class="wrap">
     <div class="head">
       <h2>주요 사업 영역</h2>
       <p>숙박사업의 시작과 성장에 필요한 전 과정을 다섯 개 영역으로 함께합니다.</p>
     </div>
     <div class="idx">
-      <div><div><h3>숙박사업 개발 및 기획</h3><p class="lab">Hospitality Development</p></div><p>부동산의 잠재력을 분석하고 경쟁력 있는 숙박사업으로 발전시킵니다.</p>
+      <div><div><h3>숙박사업 개발 및 기획</h3></div><p>부동산의 잠재력을 분석하고 경쟁력 있는 숙박사업으로 발전시킵니다.</p>
         <ul><li>입지 및 물건 분석</li><li>인허가 및 사업 가능성 검토</li><li>초기 투자비 및 예상 수익 분석</li><li>호스텔 개발 및 사업 기획</li><li>프리미엄 대형 숙소 개발</li><li>공간 구성 및 사업 콘셉트 설계</li></ul></div>
-      <div><div><h3>공간 기획 및 숙소 브랜딩</h3><p class="lab">Space Branding &amp; Design</p></div><p>고객에게 선택받는 공간에는 분명한 이유가 있습니다.</p>
+      <div><div><h3>공간 기획 및 숙소 브랜딩</h3></div><p>고객에게 선택받는 공간에는 분명한 이유가 있습니다.</p>
         <ul><li>타깃 고객 및 시장 분석</li><li>숙소 콘셉트 및 브랜드 개발</li><li>공간 구성 및 인테리어 기획</li><li>가구·침구·비품 스타일링</li><li>숙소 촬영 및 콘텐츠 기획</li><li>숙박 플랫폼 리스팅 구축</li></ul></div>
-      <div><div><h3>숙박시설 전문 운영 관리</h3><p class="lab">Hospitality Management</p></div><p>숙소의 경쟁력을 유지하고 안정적으로 운영합니다.</p>
+      <div><div><h3>숙박시설 전문 운영 관리</h3></div><p>숙소의 경쟁력을 유지하고 안정적으로 운영합니다.</p>
         <ul><li>에어비앤비·예약 플랫폼 관리</li><li>예약 및 게스트 커뮤니케이션</li><li>다이내믹 프라이싱</li><li>청소 및 시설 관리 시스템</li><li>리뷰 및 서비스 품질 관리</li><li>매출 분석 및 운영 정산</li></ul></div>
-      <div><div><h3>숙박사업 전문 컨설팅</h3><p class="lab">Business Consulting</p></div><p>실제 운영 경험과 데이터로 시행착오를 줄이고 성공 가능성을 높입니다.</p>
+      <div><div><h3>숙박사업 전문 컨설팅</h3></div><p>실제 운영 경험과 데이터로 시행착오를 줄이고 성공 가능성을 높입니다.</p>
         <ul><li>신규 숙박사업 창업 컨설팅</li><li>계약 전 물건 및 사업성 분석</li><li>투자금 대비 수익성 분석</li><li>숙소 오픈 및 운영 시스템 구축</li><li>기존 숙소 매출 개선</li><li>다점포 확장 전략 수립</li></ul></div>
-      <div><div><h3>숙박사업 교육 및 커뮤니티</h3><p class="lab">Education &amp; Community</p></div><p>현장에서 쌓은 경험과 노하우로 숙박사업자의 성장을 지원합니다.</p>
+      <div><div><h3>숙박사업 교육 및 커뮤니티</h3></div><p>현장에서 쌓은 경험과 노하우로 숙박사업자의 성장을 지원합니다.</p>
         <ul><li>숙박사업 실전 창업 교육</li><li>물건 분석 및 수익률 분석 교육</li><li>숙소 브랜딩 및 운영 교육</li><li>숙박사업자 네트워크 구축</li><li>시장 정보 및 인사이트 공유</li></ul></div>
     </div>
   </div>
@@ -358,16 +343,16 @@ main section { padding-block: var(--space-3xl); }
   </div>
 </section>
 
-<section id="process" class="work">
+<section id="process" class="band">
   <div class="wrap">
-    <h2>에이치런의 사업 개발 프로세스</h2>
+    <h2>매물 검토부터 운영까지 여섯 단계</h2>
     <ol class="proc">
-      <li><span class="n">1단계</span><b>Discovery</b><strong>가능성 발견</strong><p>입지, 건물, 관광 수요, 인허가 가능성을 분석합니다.</p></li>
-      <li><span class="n">2단계</span><b>Strategy</b><strong>사업 전략 수립</strong><p>투자비, 예상 매출, 운영비, 손익분기점을 분석하고 사업 모델을 설계합니다.</p></li>
-      <li><span class="n">3단계</span><b>Development</b><strong>공간 개발</strong><p>수요와 수익성을 고려해 공간을 기획하고 브랜드를 구축합니다.</p></li>
-      <li><span class="n">4단계</span><b>Launch</b><strong>숙소 오픈</strong><p>플랫폼 등록, 가격 전략, 운영 매뉴얼, 마케팅 등 오픈 시스템을 만듭니다.</p></li>
-      <li><span class="n">5단계</span><b>Management</b><strong>전문 운영</strong><p>예약, 고객 응대, 청소, 시설 관리 등 안정적인 운영 체계를 마련합니다.</p></li>
-      <li><span class="n">6단계</span><b>Growth</b><strong>수익 개선 및 성장</strong><p>운영 데이터를 분석해 매출을 개선하고 새로운 성장 기회를 찾습니다.</p></li>
+      <li><span class="n">1단계</span><strong>가능성 발견</strong><p>입지, 건물, 관광 수요, 인허가 가능성을 분석합니다.</p></li>
+      <li><span class="n">2단계</span><strong>사업 전략 수립</strong><p>투자비, 예상 매출, 운영비, 손익분기점을 분석하고 사업 모델을 설계합니다.</p></li>
+      <li><span class="n">3단계</span><strong>공간 개발</strong><p>수요와 수익성을 고려해 공간을 기획하고 브랜드를 구축합니다.</p></li>
+      <li><span class="n">4단계</span><strong>숙소 오픈</strong><p>플랫폼 등록, 가격 전략, 운영 매뉴얼, 마케팅 등 오픈 시스템을 만듭니다.</p></li>
+      <li><span class="n">5단계</span><strong>전문 운영</strong><p>예약, 고객 응대, 청소, 시설 관리 등 안정적인 운영 체계를 마련합니다.</p></li>
+      <li><span class="n">6단계</span><strong>수익 개선 및 성장</strong><p>운영 데이터를 분석해 매출을 개선하고 새로운 성장 기회를 찾습니다.</p></li>
     </ol>
   </div>
 </section>
@@ -391,7 +376,7 @@ main section { padding-block: var(--space-3xl); }
       </dl></div>
     </div>
     <div class="acts">
-      <a class="btn btn--primary" href="quote.html">주문하러 가기</a>
+      <a class="btn btn--secondary" href="quote.html">주문하러 가기</a>
       <a class="btn btn--secondary" href="quote.html#bedding">침구만 보기</a>
     </div>
   </div>
@@ -400,20 +385,20 @@ main section { padding-block: var(--space-3xl); }
 <section id="philosophy" class="ink">
   <div class="wrap">
     <div class="vis">
-      <h2>대한민국 숙박사업의 새로운 기준을 만듭니다</h2>
+      <h2>대형 숙소와 호스텔로 숙박 브랜드를 만들어 갑니다</h2>
       <div>
         <p>에이치런은 단순한 숙소 운영을 넘어 부동산, 관광, 공간, 기술을 연결하는 호스피탈리티 전문 기업으로 성장하고자 합니다.</p>
         <p>프리미엄 대형 숙소와 호스텔을 중심으로 차별화된 숙박 브랜드를 개발하고, 변화하는 관광시장에 대응하는 새로운 사업 모델을 연구합니다. 나아가 의료관광, 뷰티, 웰니스 등 다양한 관광산업과 숙박을 연결해 새로운 고객 경험과 사업 기회를 만들어가겠습니다.</p>
-        <p class="last">공간이 가진 가능성을 발견하고, 그 가능성을 지속 가능한 비즈니스로 완성하는 기업. 그것이 에이치런이 존재하는 이유입니다.</p>
+        <p class="last">빈 집과 공실을 합법적으로 허가받고, 예약이 꾸준한 숙소로 만들어, 매달 수익이 남는 사업으로 완성하는 것. 에이치런이 하는 일입니다.</p>
       </div>
     </div>
-    <h2 class="visually-hidden">우리가 일하는 방식</h2>
+    <h3 class="vh3">일하는 원칙</h3>
     <ul class="vals" aria-label="우리가 일하는 방식">
-      <li><b>합법성</b><span>Legal</span><p>지속 가능한 사업은 올바른 사업 구조에서 시작됩니다.</p></li>
-      <li><b>수익성</b><span>Profitability</span><p>아름다운 공간을 넘어 경제적 가치를 창출하는 공간을 만듭니다.</p></li>
-      <li><b>고객 경험</b><span>Hospitality</span><p>고객의 만족이 숙소의 브랜드가 되고, 브랜드의 경쟁력이 수익으로 이어집니다.</p></li>
-      <li><b>시스템</b><span>System</span><p>개인의 노동력에 의존하지 않고 지속적으로 성장하는 운영 구조를 만듭니다.</p></li>
-      <li><b>동반 성장</b><span>Partnership</span><p>일회성 컨설팅을 넘어 고객과 함께 성장하는 비즈니스 파트너를 지향합니다.</p></li>
+      <li><b>합법성</b><p>지속 가능한 사업은 올바른 사업 구조에서 시작됩니다.</p></li>
+      <li><b>수익성</b><p>아름다운 공간을 넘어 경제적 가치를 창출하는 공간을 만듭니다.</p></li>
+      <li><b>고객 경험</b><p>고객의 만족이 숙소의 브랜드가 되고, 브랜드의 경쟁력이 수익으로 이어집니다.</p></li>
+      <li><b>시스템</b><p>개인의 노동력에 의존하지 않고 지속적으로 성장하는 운영 구조를 만듭니다.</p></li>
+      <li><b>동반 성장</b><p>일회성 컨설팅을 넘어 고객과 함께 성장하는 비즈니스 파트너를 지향합니다.</p></li>
     </ul>
   </div>
 </section>
@@ -421,7 +406,7 @@ main section { padding-block: var(--space-3xl); }
 <section id="contact">
   <div class="wrap close">
     <div>
-      <h2>당신의 공간에는 아직 발견되지 않은 가치가 있습니다</h2>
+      <h2>매물 주소나 운영 중인 숙소를 알려 주세요</h2>
       <ul>
         <li>숙박사업을 시작하고 싶으신가요?</li>
         <li>보유한 부동산의 수익성을 높이고 싶으신가요?</li>
@@ -429,7 +414,7 @@ main section { padding-block: var(--space-3xl); }
       </ul>
       <p class="body">에이치런이 공간의 가능성부터 사업의 성장까지 함께하겠습니다. 관심 있는 지역이나 매물, 준비 단계를 함께 알려 주시면 더 빠르게 안내해 드릴 수 있습니다.</p>
       <div class="acts">
-        <a class="btn btn--primary" href="http://pf.kakao.com/_xcbxmNn/chat" target="_blank" rel="noopener">카카오톡으로 문의하기</a>
+        <a class="btn btn--accent" href="http://pf.kakao.com/_xcbxmNn/chat" target="_blank" rel="noopener">카카오톡으로 문의하기</a>
         <a class="btn btn--secondary" href="consult.html">컨설팅 신청서</a>
       </div>
     </div>
