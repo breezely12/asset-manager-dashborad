@@ -440,14 +440,11 @@ main section { padding-block: var(--space-3xl); }
 <script>{document.getElementById("y").textContent=new Date().getFullYear();}</script>
 <script>
 (()=>{const r=document.getElementById('heroSlides'); if(!r) return;
-const S=[...r.querySelectorAll('.slide')], c=r.querySelector('.cnt'); let i=0, t=null, stop=false;
-const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const S=[...r.querySelectorAll('.slide')], c=r.querySelector('.cnt'); let i=0, t=null;
 function go(n){S[i].classList.remove('on'); S[i].setAttribute('aria-hidden','true'); i=(n+S.length)%S.length; S[i].classList.add('on'); S[i].removeAttribute('aria-hidden'); c.textContent=(i+1)+' / '+S.length;}
-function play(){clearInterval(t); if(!stop&&!rm) t=setInterval(()=>go(i+1),7000);}
-function user(n){stop=true; clearInterval(t); go(n);}
+function play(){clearInterval(t); t=setInterval(()=>go(i+1),5000);}
+function user(n){go(n); play();}
 r.querySelector('.prev').onclick=()=>user(i-1); r.querySelector('.next').onclick=()=>user(i+1);
-r.addEventListener('mouseenter',()=>clearInterval(t)); r.addEventListener('mouseleave',play);
-r.addEventListener('focusin',()=>clearInterval(t));
 let x0=null; r.addEventListener('pointerdown',e=>{x0=e.clientX}); r.addEventListener('pointerup',e=>{if(x0===null)return; const d=e.clientX-x0; x0=null; if(Math.abs(d)>40) user(d<0?i+1:i-1);});
 document.addEventListener('visibilitychange',()=>document.hidden?clearInterval(t):play());
 play();})();
