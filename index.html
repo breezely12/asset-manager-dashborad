@@ -62,8 +62,16 @@ main section { padding-block: var(--space-3xl); }
 .hero h1 { color: var(--color-ink); font-size: clamp(2.5rem, 3.4vw + 1rem, 4.25rem); line-height: 1.18; letter-spacing: -0.03em; }
 .hero .sent { margin-top: var(--space-lg); font-size: var(--text-lead); line-height: 1.6; color: color-mix(in oklab, var(--color-ink) 86%, transparent); max-width: 24em; }
 .hero .acts { margin-top: var(--space-xl); }
-.hero .pic { position: relative; margin: 0; overflow: hidden; }
-.hero .pic > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero .pic { position: relative; margin: 0; overflow: hidden; touch-action: pan-y; }
+.hero .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 600ms var(--ease-out), visibility 0s 600ms; }
+.hero .slide.on { opacity: 1; visibility: visible; transition: opacity 600ms var(--ease-out); }
+.hero .slide > .aft { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero .cap { text-decoration: none; }
+.hero .cap:hover { text-decoration: underline; }
+.hero .ctl { position: absolute; top: var(--space-md); right: var(--space-md); z-index: 2; display: flex; align-items: center; gap: var(--space-2xs); background: var(--color-plate); border-radius: 999px; padding: 2px; box-shadow: 0 2px 8px color-mix(in oklab, var(--color-ink) 15%, transparent); }
+.hero .ctl button { width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: var(--color-ink); font-size: 22px; line-height: 1; cursor: pointer; }
+.hero .ctl button:hover { background: var(--color-paper-2); }
+.hero .ctl .cnt { min-width: 3.2em; text-align: center; font-size: var(--text-sm); font-weight: 600; font-variant-numeric: tabular-nums; }
 .hero .before { color: var(--color-ink); position: absolute; left: var(--space-lg); bottom: var(--space-lg); width: 38%; margin: 0; border: 6px solid var(--color-plate); border-radius: 12px; overflow: hidden; box-shadow: 0 8px 24px color-mix(in oklab, var(--color-ink) 18%, transparent); background: var(--color-plate); z-index: 1; }
 .hero .before img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
 .hero .tag { position: absolute; top: var(--space-md); left: var(--space-md); background: var(--color-ink); color: var(--color-plate-ink); font: 600 var(--text-xs)/1 var(--font-body); padding: 6px var(--space-xs); border-radius: 4px; z-index: 1; }
@@ -191,7 +199,7 @@ main section { padding-block: var(--space-3xl); }
   .hero h1 { max-width: none; }
   .hero .pic { aspect-ratio: 4 / 3; }
   .hero .before { width: 42%; left: var(--space-sm); bottom: var(--space-sm); }
-  .hero .cap { display: none; }
+  .hero .cap { left: var(--space-sm); right: auto; top: auto; bottom: auto; display: none; }
   .about, .head, .svc-acts, .str, .ink .vis, .close, .bed .twin { grid-template-columns: minmax(0, 1fr); }
   .idx > div { grid-template-columns: minmax(0, 1fr); }
   .rows > div, .idx2 li { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
@@ -242,12 +250,39 @@ main section { padding-block: var(--space-3xl); }
         <a class="btn btn--ghost" href="#business">사업 영역 보기</a>
       </div>
     </div>
-    <figure class="pic">
-      <img src="img/pf/3b057033-43aa-80bb-adbf-d9fc4cf10125-l.webp" alt="공사 후, 오래된 주택을 12인 숙소 거실로 바꾼 모습" fetchpriority="high">
-      <span class="tag after">공사 후</span>
-      <figure class="before"><img src="img/pf/3b057033-43aa-80cc-b6c0-e2342340aa40-s.webp" alt="공사 전, 같은 집의 오래된 거실"><span class="tag">공사 전</span></figure>
-      <figcaption class="cap">같은 집, 공사 전과 후: 구옥을 12인 대형 숙소로 전환</figcaption>
-    </figure>
+    <div class="pic" id="heroSlides" aria-roledescription="캐러셀" aria-label="컨설팅 사례 공사 전과 후">
+      <div class="slide on" role="group" aria-roledescription="슬라이드" aria-label="1 / 5: 구옥을 12인 대형 숙소로 전환">
+        <img class="aft" src="img/pf/3b057033-43aa-80bb-adbf-d9fc4cf10125-l.webp" alt="공사 후, 오래된 주택 거실을 12인 숙소 거실로 바꾼 모습" fetchpriority="high">
+        <span class="tag after">공사 후</span>
+        <figure class="before"><img src="img/pf/3b057033-43aa-80cc-b6c0-e2342340aa40-s.webp" alt="공사 전, 같은 공간"><span class="tag">공사 전</span></figure>
+        <a class="cap" href="portfolio.html#p2">같은 집, 공사 전과 후: 구옥을 12인 대형 숙소로 전환</a>
+      </div>
+      <div class="slide" role="group" aria-roledescription="슬라이드" aria-label="2 / 5: 노후 공간을 전체 시공으로 대형 숙소화" aria-hidden="true">
+        <img class="aft" src="img/pf/3b057033-43aa-8054-874b-d9c87525e387-l.webp" alt="공사 후, 낡은 주방을 전체 시공해 다이닝 공간으로 바꾼 모습" loading="lazy">
+        <span class="tag after">공사 후</span>
+        <figure class="before"><img src="img/pf/3b057033-43aa-8088-b5be-e7661465b526-s.webp" alt="공사 전, 같은 공간" loading="lazy"><span class="tag">공사 전</span></figure>
+        <a class="cap" href="portfolio.html#p4">같은 집, 공사 전과 후: 노후 공간을 전체 시공으로 대형 숙소화</a>
+      </div>
+      <div class="slide" role="group" aria-roledescription="슬라이드" aria-label="3 / 5: 구옥 구조를 살린 10인 이상 숙소" aria-hidden="true">
+        <img class="aft" src="img/pf/29257033-43aa-8023-8ec4-e7768729e217-l.webp" alt="공사 후, 목조 천장을 살려 꾸민 10인 숙소 거실" loading="lazy">
+        <span class="tag after">공사 후</span>
+        <figure class="before"><img src="img/pf/29257033-43aa-8129-a510-f9879d074b7d-s.webp" alt="공사 전, 같은 공간" loading="lazy"><span class="tag">공사 전</span></figure>
+        <a class="cap" href="portfolio.html#p3">같은 집, 공사 전과 후: 구옥 구조를 살린 10인 이상 숙소</a>
+      </div>
+      <div class="slide" role="group" aria-roledescription="슬라이드" aria-label="4 / 5: 최소 시공으로 투자비를 줄인 12인 숙소" aria-hidden="true">
+        <img class="aft" src="img/pf/3b057033-43aa-8062-a5b1-cfc554aef41d-l.webp" alt="공사 후, 최소 시공으로 꾸민 12인 숙소 거실" loading="lazy">
+        <span class="tag after">공사 후</span>
+        <figure class="before"><img src="img/pf/3b057033-43aa-80b3-8b8b-d905c1afdb88-s.webp" alt="공사 전, 같은 공간" loading="lazy"><span class="tag">공사 전</span></figure>
+        <a class="cap" href="portfolio.html#p5">같은 집, 공사 전과 후: 최소 시공으로 투자비를 줄인 12인 숙소</a>
+      </div>
+      <div class="slide" role="group" aria-roledescription="슬라이드" aria-label="5 / 5: 공실을 10인 프리미엄 숙소로 전환" aria-hidden="true">
+        <img class="aft" src="img/pf/3b057033-43aa-805f-bfe0-dbbd3e8cd7cc-l.webp" alt="공사 후, 비어 있던 상가 공간을 10인 숙소 라운지로 바꾼 모습" loading="lazy">
+        <span class="tag after">공사 후</span>
+        <figure class="before"><img src="img/pf/3b057033-43aa-80bd-9c03-d27e01b0da55-s.webp" alt="공사 전, 같은 공간" loading="lazy"><span class="tag">공사 전</span></figure>
+        <a class="cap" href="portfolio.html#p7">같은 집, 공사 전과 후: 공실을 10인 프리미엄 숙소로 전환</a>
+      </div>
+      <div class="ctl"><button type="button" class="prev" aria-label="이전 사례">&#8249;</button><span class="cnt" aria-live="polite">1 / 5</span><button type="button" class="next" aria-label="다음 사례">&#8250;</button></div>
+    </div>
   </div>
 </section>
 
@@ -403,5 +438,19 @@ main section { padding-block: var(--space-3xl); }
   <div><p><b>H.run, 공간을 넘어 비즈니스를 설계합니다.</b></p><p>© <span id="y">2026</span> H RUN</p></div>
 </div></footer>
 <script>{document.getElementById("y").textContent=new Date().getFullYear();}</script>
+<script>
+(()=>{const r=document.getElementById('heroSlides'); if(!r) return;
+const S=[...r.querySelectorAll('.slide')], c=r.querySelector('.cnt'); let i=0, t=null, stop=false;
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function go(n){S[i].classList.remove('on'); S[i].setAttribute('aria-hidden','true'); i=(n+S.length)%S.length; S[i].classList.add('on'); S[i].removeAttribute('aria-hidden'); c.textContent=(i+1)+' / '+S.length;}
+function play(){clearInterval(t); if(!stop&&!rm) t=setInterval(()=>go(i+1),7000);}
+function user(n){stop=true; clearInterval(t); go(n);}
+r.querySelector('.prev').onclick=()=>user(i-1); r.querySelector('.next').onclick=()=>user(i+1);
+r.addEventListener('mouseenter',()=>clearInterval(t)); r.addEventListener('mouseleave',play);
+r.addEventListener('focusin',()=>clearInterval(t));
+let x0=null; r.addEventListener('pointerdown',e=>{x0=e.clientX}); r.addEventListener('pointerup',e=>{if(x0===null)return; const d=e.clientX-x0; x0=null; if(Math.abs(d)>40) user(d<0?i+1:i-1);});
+document.addEventListener('visibilitychange',()=>document.hidden?clearInterval(t):play());
+play();})();
+</script>
 </body>
 </html>
