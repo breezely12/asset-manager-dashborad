@@ -1,12 +1,86 @@
-/* 에이치런 공통 테마 — 기존 베이지·잉크브라운·테라코타 색, 글꼴은 Pretendard 하나로 통일 */
+/* Hallmark · shape: kept per page (home rebuilt) · genre: editorial · theme: Formwork (deal 2/3, seed airbnb-hostel-large-guesthouse-9ccd·2cf5467b·2026-12-14·r0) · redesign: full
+ * hero: per page · nav: ink bar, wordmark left, one orange action · footer: colophon on paper-2 · imagery: photographs (H.run portfolio, black and white) · signature: one house before and after · formwork: cast
+ * axes: mid/display-condensed/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P2 H3 E2 S3 R2 V3 · weakest: P, the tool pages keep their own layouts and take only the system; the home page carries the composition */
+/* Hallmark · waive 24b · the tool pages keep their own measured spacing · the system layer changes colour, type and edges, not their layouts */
+/* 에이치런 공통 시스템 (Formwork): 모든 고객용 페이지가 이 파일을 읽습니다. 예전 색 이름(--bg, --ink 등)은 아래에서 새 색으로 연결됩니다. */
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Archivo:wght@400;500;700&family=Archivo+Narrow:wght@500&family=Black+Han+Sans&display=swap");
 
-:root{
-  --bg:#f6f2ec; --paper:#fffdf9; --cat:#efe6dc; --ink:#2f2925; --muted:#7a6c5f;
-  --line:#e4dbd0; --acc:#a8876a; --acc2:#7d6249; --pt:#c2683f;
-  --sans:"Pretendard","Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;
-  --serif:var(--sans);
+:root {
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dur-micro: 120ms; --dur-short: 220ms;
+  --container: 1280px; --gutter: 64px; --gap-columns: 32px;
+
+  --color-paper: oklch(96.5% 0.012 80); --color-paper-2: oklch(93% 0.016 78); --color-paper-3: oklch(86% 0.018 76);
+  --color-plate: oklch(99.3% 0.004 80); --color-plate-ink: oklch(98.5% 0.006 80);
+  --color-ink: oklch(24% 0.012 60); --color-ink-2: oklch(38% 0.014 60); --color-muted: oklch(48% 0.014 60);
+  --color-rule: oklch(86% 0.018 76);
+  --color-accent: oklch(68% 0.19 42); --color-accent-ink: oklch(99% 0.004 80); --color-focus: oklch(42% 0.15 38);
+  --color-accent-deep: oklch(52% 0.16 40);
+  --color-error: oklch(48% 0.19 27); --color-success: oklch(42% 0.12 150);
+  --texture-opacity: 0.05;
+  /* 한글: 제목 Black Han Sans, 본문 Pretendard / 영문·숫자: Oswald, Archivo */
+  --font-display: "Oswald", "Black Han Sans", "Pretendard", ui-sans-serif, sans-serif;
+  --font-body: "Archivo", "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", ui-sans-serif, sans-serif;
+  --font-outlier: "Archivo Narrow", "Pretendard", ui-sans-serif, sans-serif;
+  --radius-card: 0; --rule-hair: 1px; --rule-bar: 3px;
+  --shadow-card: 4px 4px 0 var(--color-paper-3);
+  --tracking-display: -0.005em;
+
+  /* 예전 페이지들이 쓰던 색 이름 → 새 색 */
+  --bg: var(--color-paper); --paper: var(--color-plate); --cat: var(--color-paper-2);
+  --ink: var(--color-ink); --muted: var(--color-muted); --mute: var(--color-muted);
+  --line: var(--color-paper-3); --soft: var(--color-paper-2);
+  --acc: var(--color-ink-2); --acc2: var(--color-ink); --pt: var(--color-accent-deep); --accS: color-mix(in oklab, var(--color-accent) 18%, var(--color-plate));
+  --amber: color-mix(in oklab, var(--color-accent) 22%, var(--color-plate)); --gray: var(--color-paper-3);
+  --sans: var(--font-body); --serif: var(--font-body);
 }
-html body,html body :is(h1,h2,h3,h4,button,input,select,textarea,.btn){font-family:var(--sans)}
-html body h1,html body h2{font-weight:800;letter-spacing:-.025em}
-html body :is(b,strong,td,th,.num,input){font-variant-numeric:tabular-nums}
+
+html, body { overflow-x: clip; }
+body { margin: 0; }
+html { scrollbar-color: var(--color-muted) var(--color-paper); }
+html body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); word-break: keep-all; }
+html body :is(button, input, select, textarea) { font-family: var(--font-body); }
+html body :is(h1, h2) { font-family: var(--font-display); font-weight: 700; font-synthesis: none; letter-spacing: var(--tracking-display); text-transform: uppercase; line-height: 1.08; text-wrap: balance; color: var(--color-ink); }
+html body h3 { font-family: var(--font-body); font-weight: 700; letter-spacing: 0; }
+html body :is(b, strong, td, th, .num, input) { font-variant-numeric: tabular-nums; }
+::selection { background: color-mix(in oklab, var(--color-accent) 35%, transparent); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+/* 콘크리트는 곧은 거푸집에 붓는다: 모서리 0 */
+html body *:not(.keep-round), html body *::before, html body *::after { border-radius: 0 !important; }
+/* 흐린 그림자·유리 효과 없음 */
+html body * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+*, *::before, *::after { box-sizing: border-box; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+a { text-underline-offset: 0.16em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-color: var(--color-accent); }
+
+/* 버튼: 주황 기본 + 눌린 보조 */
+.btn, .cta a, .btn-primary { font-weight: 700; }
+.btn.dark, .btn.pri, .btn-primary, button.dark, .go {
+  background: var(--color-accent) !important; color: var(--color-accent-ink) !important; border-color: var(--color-accent-deep) !important;
+  box-shadow: 0 3px 0 var(--color-accent-deep) !important;
+  transition: translate var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.btn.dark:active, .btn.pri:active, .btn-primary:active, button.dark:active, .go:active { translate: 0 3px; box-shadow: 0 0 0 var(--color-accent-deep) !important; }
+:is(button, .btn):disabled { background: var(--color-paper-2) !important; color: var(--color-muted) !important; box-shadow: none !important; cursor: not-allowed; }
+input[type=text], input[type=tel], input[type=email], input[type=number], input[type=search], input[type=date], input[type=password], select, textarea {
+  background: var(--color-plate); border-color: var(--color-ink-2); box-shadow: inset 0 1px 2px color-mix(in oklab, var(--color-ink) 10%, transparent);
+}
+
+/* 사진: 흑백, 진한 대비 */
+
+/* 공통 아랫단 */
+.site-foot { background: var(--color-paper-2); border-top: var(--rule-bar) solid var(--color-ink); color: var(--color-ink-2); font-size: var(--text-sm); }
+.site-foot .in, .site-foot > div { max-width: var(--container); margin-inline: auto; padding: var(--space-xl) var(--gutter); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-lg) var(--gap-columns); }
+.site-foot b { color: var(--color-ink); }
+.site-foot p { margin: 0 0 var(--space-2xs); }
+
+@media (max-width: 60rem) { :root { --gutter: 24px; } .site-foot .in, .site-foot > div { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --gap-columns: 16px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }

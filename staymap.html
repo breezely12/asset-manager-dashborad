@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>서울 숙박 인허가 지도 | 에이치런</title>
-<meta name="description" content="서울 25개 자치구의 외국인관광 도시민박업·호스텔업 인허가 업소를 지도에 표시하고, 구별 영업 중 업소 수·최근 12개월 신규·폐업 비율·예상 매출을 비교합니다. 행정안전부 인허가 데이터를 매일 반영합니다.">
+<meta name="description" content="서울 25개 자치구의 외국인관광 도시민박업·호스텔업 인허가 업소를 지도에 표시하고, 구별 영업 중 업소 수·최근 12개월 신규·폐업 비율·예상 매출을 비교합니다. 인허가 데이터를 매일 반영합니다.">
 <meta name="theme-color" content="#f6f2ec">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="에이치런">
@@ -151,8 +151,8 @@ a{color:inherit}
 .cta a{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;background:#fff;color:var(--ink)}
 .cta a.g{background:none;color:#fff;border:1px solid #6b5d51}
 </style>
-<link rel="stylesheet" href="theme.css?v=4">
-<link rel="stylesheet" href="gnav.css?v=3">
+<link rel="stylesheet" href="theme.css?v=6">
+<link rel="stylesheet" href="gnav.css?v=5">
 <script src="gnav.js?v=3" defer></script>
 </head>
 <body>
@@ -203,7 +203,7 @@ a{color:inherit}
   <option value="new">최근 12개월 신규</option>
   <option value="rev">예상 월 매출</option>
  </select>
- <label class="chk"><input type="checkbox" id="showClosed"> 폐업·말소 표시</label>
+ <label class="chk"><input type="checkbox" id="showClosed" checked> 폐업·말소 표시</label>
  <div class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="업소명·동네 검색 (예: 연남동)" autocomplete="off" aria-label="업소명·동네 검색"></div>
 </div></div>
 
@@ -216,7 +216,7 @@ a{color:inherit}
   <div class="legend">
    <div><i style="background:var(--acc)"></i>도시민박</div>
    <div><i style="background:var(--hos)"></i>호스텔</div>
-   <div id="lgC" hidden><i style="border:1.5px solid var(--gray)"></i>폐업·말소·휴업</div>
+   <div id="lgC"><i style="border:1.5px solid var(--gray)"></i>폐업·말소·휴업</div>
    <div style="margin-top:6px" id="lgT">구 색 = 영업 중 업소 수</div>
    <div class="ramp" id="ramp"></div><small><span id="lgMin">적음</span><span id="lgMax">많음</span></small>
   </div>
@@ -232,7 +232,7 @@ a{color:inherit}
  <div class="scroll"><table class="gt"><thead><tr>
   <th data-k="g">구</th><th data-k="a">도시민박</th><th data-k="b">호스텔</th><th data-k="bar" style="cursor:default">비중</th><th data-k="nw">12개월 신규</th><th data-k="cr">폐업 비율</th><th data-k="rev">예상 월 매출</th>
  </tr></thead><tbody id="gt"></tbody></table></div>
- <p class="src">출처: 행정안전부 「외국인관광 도시민박업」·「관광숙박업(호스텔업)」 인허가 조회서비스(공공데이터포털). 매일 갱신되며 원자료는 2일 전 기준이에요. 좌표가 없는 업소는 목록에만 나와요. 인허가 현황은 참고용이고, 실제 영업 여부와 매물의 허가 가능 여부는 관할 구청에 확인해야 해요.</p>
+ <p class="src">인허가 데이터는 매일 갱신돼요. 좌표가 없는 업소는 목록에만 나와요. 인허가 현황은 참고용이고, 실제 영업 여부와 매물의 허가 가능 여부는 관할 구청에 확인해야 해요.</p>
 </div></section>
 
 <div class="in"><div class="cta">
@@ -258,7 +258,7 @@ const won = n => (n < 0 ? '−' : '') + (Math.abs(n) >= 1e8 ? (Math.abs(n) / 1e8
 const ST = ['영업 중', '휴업', '폐업'];
 const TODAY = new Date(); const Y1 = new Date(TODAY.getFullYear() - 1, TODAY.getMonth(), TODAY.getDate());
 const y1s = `${Y1.getFullYear()}-${String(Y1.getMonth() + 1).padStart(2, '0')}-${String(Y1.getDate()).padStart(2, '0')}`;
-let GUJ = null, GU = [], D = [], typeF = 'all', showClosed = false, q = '', selGu = -1, limit = 60, P = [], hover = null, metric = 'cnt', sortK = 'a', ready = false;
+let GUJ = null, GU = [], D = [], typeF = 'all', showClosed = true, q = '', selGu = -1, limit = 60, P = [], hover = null, metric = 'cnt', sortK = 'a', ready = false;
 let map = null, polys = [], badges = [], dotOv = null;
 const mapc = $('#mapc');
 const C = { acc: '#c2683f', hos: '#2f2925', gray: '#8f8174', lo: '#f3ece3', hi: '#b89c80' };
@@ -504,7 +504,7 @@ const ymd = t => { const d = new Date(t); return `${d.getFullYear()}.${String(d.
   catch (e) { $('#load').textContent = '실시간 데이터 불러오는 중…'; }
   const j = await live;
   if (j && j.ok && Array.isArray(j.rows) && j.rows.length > 1000) {
-    const keep = selGu; useData(j.rows, `실시간 · 행정안전부 인허가 데이터 ${ymd(j.at)} 갱신`, true); if (keep >= 0) selectGu(keep, false);
+    const keep = selGu; useData(j.rows, `실시간 · ${ymd(j.at)} 갱신`, true); if (keep >= 0) selectGu(keep, false);
   } else if (ready) $('#asof').textContent = `저장본 · ${STATIC_ASOF} 기준`;
   else $('#load').textContent = '데이터를 불러오지 못했어요. 새로고침해 주세요.';
 })();
