@@ -52,9 +52,13 @@ a{color:inherit}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 22px}
 .filters button{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:8px 14px;font:600 14.5px inherit;font-family:inherit;color:var(--muted);cursor:pointer}
 .filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);padding-bottom:20px}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}}
+.rail{position:relative;width:100vw;margin-left:calc(50% - 50vw)}
+.grid{display:flex;gap:clamp(14px,2vw,24px);overflow-x:auto;scrollbar-width:none;padding:6px max(20px,4vw) 24px;-webkit-overflow-scrolling:touch}
+.grid::-webkit-scrollbar{display:none}
+.grid .card{flex:0 0 clamp(250px,27vw,340px)}
+.rail .arw{all:unset;cursor:pointer;position:absolute;top:calc(50% - 34px);width:46px;height:46px;border-radius:99px;background:rgba(255,253,249,.94);box-shadow:0 4px 16px rgba(47,41,37,.18);display:grid;place-items:center;font-size:24px;z-index:2}
+.rail .arw:hover{background:#fff}.rail .arw.l{left:max(8px,1.5vw)}.rail .arw.r{right:max(8px,1.5vw)}
+@media(hover:none){.rail .arw{display:none}}
 .card{all:unset;cursor:pointer;display:block;border-radius:16px;overflow:hidden;background:var(--paper);border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(47,41,37,.12)}
 .card:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
@@ -147,7 +151,7 @@ dialog::backdrop{background:rgba(30,26,23,.5)}
 
 <main class="in">
   <div class="filters" role="group" aria-label="룸 수로 보기" id="filters"></div>
-  <div class="grid" id="grid"></div>
+  <div class="rail"><button class="arw l" type="button" aria-label="이전 숙소">‹</button><div class="grid" id="grid" aria-label="포트폴리오 숙소 목록"></div><button class="arw r" type="button" aria-label="다음 숙소">›</button></div>
 
   <section class="cta">
     <div>
@@ -184,12 +188,40 @@ dialog::backdrop{background:rgba(30,26,23,.5)}
   let cur = 'all';
   $('filters').innerHTML = F.map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${k === cur}">${l} <small>${DATA.filter(p => pass(p, k)).length}</small></button>`).join('');
   function draw() {
-    $('grid').innerHTML = DATA.map((p, i) => ({ p, i })).filter(({ p }) => pass(p, cur)).map(({ p, i }) => `
-      <button class="card" type="button" data-i="${i}" aria-label="${esc(p.title)} 자세히 보기">
+    const list = DATA.map((p, i) => ({ p, i })).filter(({ p }) => pass(p, cur));
+    const html = (clone) => list.map(({ p, i }) => `
+      <button class="card" type="button" data-i="${i}" ${clone ? 'aria-hidden="true" tabindex="-1"' : `aria-label="${esc(p.title)} 자세히 보기"`}>
         <div class="ph"><img src="${img(p.cover, 800)}" alt="${esc(p.title)}" loading="lazy" decoding="async"><span class="rm">${roomsLabel(p.rooms)}</span></div>
         <div class="bd"><div class="meta">${esc(p.style)}</div><h2>${esc(p.title)}</h2><div class="tags">${p.tags.map(t => '#' + esc(t)).join(' ')}</div></div>
       </button>`).join('');
+    loop = list.length >= 3;
+    $('grid').innerHTML = html(false) + (loop ? html(true) : '');
+    pos = 0; $('grid').scrollLeft = 0;
   }
+  // 옆으로 흘러가는 숙소 목록 (마우스를 올리거나 손가락을 대면 멈춤)
+  const G = $('grid'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let loop = false, pos = 0, paused = false, resumeT = 0, lastT = 0;
+  const half = () => G.scrollWidth / 2;
+  function tick(t) {
+    const dt = lastT ? Math.min(t - lastT, 64) / 1000 : 0; lastT = t;
+    if (loop && !paused && !reduce && !document.hidden) {
+      pos += 38 * dt; if (pos >= half()) pos -= half();
+      G.scrollLeft = pos;
+    }
+    requestAnimationFrame(tick);
+  }
+  const pause = () => { paused = true; clearTimeout(resumeT); };
+  const resume = (ms) => { clearTimeout(resumeT); resumeT = setTimeout(() => { pos = G.scrollLeft; paused = false; }, ms); };
+  G.addEventListener('pointerenter', pause); G.addEventListener('pointerleave', () => resume(600));
+  G.addEventListener('touchstart', pause, { passive: true }); G.addEventListener('touchend', () => resume(2500), { passive: true });
+  G.addEventListener('focusin', pause); G.addEventListener('focusout', () => resume(600));
+  G.addEventListener('scroll', () => { if (!paused || !loop) return; if (G.scrollLeft >= half()) G.scrollLeft -= half(); else if (G.scrollLeft <= 0) G.scrollLeft += half(); pos = G.scrollLeft; }, { passive: true });
+  document.querySelectorAll('.rail .arw').forEach(b => b.addEventListener('click', () => {
+    pause(); const w = (G.querySelector('.card')?.offsetWidth || 300) + 20;
+    if (loop && b.classList.contains('l') && G.scrollLeft < w) G.scrollLeft += half();
+    G.scrollBy({ left: b.classList.contains('l') ? -w : w, behavior: 'smooth' }); resume(3000);
+  }));
+  requestAnimationFrame(tick);
   $('filters').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cur = b.dataset.f; $('filters').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); });
   draw();
 
