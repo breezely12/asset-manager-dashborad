@@ -197,6 +197,25 @@ main section { padding-block: var(--space-3xl); }
 .close dd { margin: var(--space-2xs) 0 0; font-weight: 600; }
 .close dd a { color: var(--color-ink); }
 
+
+/* 겹치기: 사진을 화면 전체에 깔고 문구를 왼쪽 위에 올림 (PC) */
+@media (min-width: 861px) {
+  .hero .in { grid-template-columns: minmax(0, 1fr); position: relative; }
+  .hero .pic, .hero .hcopy { grid-area: 1 / 1; }
+  .hero .pic { min-height: min(calc(100svh - 67px), 760px); }
+  .hero .pic::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(90deg, color-mix(in oklab, var(--color-ink) 82%, transparent) 0%, color-mix(in oklab, var(--color-ink) 62%, transparent) 30%, color-mix(in oklab, var(--color-ink) 0%, transparent) 50%); }
+  .hero .hcopy { position: relative; z-index: 3; max-width: 46%; pointer-events: none; color: var(--color-plate); }
+  .hero .hcopy a { pointer-events: auto; }
+  .hero h1 { color: var(--color-plate); text-shadow: 0 2px 16px color-mix(in oklab, var(--color-ink) 40%, transparent); }
+  .hero .sent { color: color-mix(in oklab, var(--color-plate) 90%, transparent); }
+  .hero .btn--primary { background: var(--color-plate); color: var(--color-ink); border-color: var(--color-plate); }
+  .hero .btn--primary:hover { background: var(--color-paper-2); }
+  .hero .btn--ghost { color: var(--color-plate) !important; border-color: var(--color-plate) !important; }
+  .hero .btn--ghost:hover { background: color-mix(in oklab, var(--color-plate) 14%, transparent) !important; }
+  .hero .slide .before .tag { left: auto; right: var(--space-lg); }
+  .hero .slide .cap { top: auto; left: auto; right: var(--space-md); bottom: var(--space-lg); }
+  .hero .arrow, .hero .slide::after, .hero .slide .tag, .hero .ctl { z-index: 4; }
+}
 @media (max-width: 1080px) {
   .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pour { grid-template-columns: repeat(2, minmax(0, 1fr)); }
