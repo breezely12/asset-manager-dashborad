@@ -140,7 +140,7 @@ dialog::backdrop{background:rgba(30,26,23,.5)}
 <section class="hero"><div class="in">
   <span class="eyebrow">포트폴리오 · 컨설팅 사례</span>
   <h1>매물에서 수익 숙소까지,<br>에이치런이 컨설팅한 숙소</h1>
-  <p>계약 전 매물 분석과 사업성 검토, 객실·수용 인원 구성, 공사 범위와 예산 조율, 시공 관리, 오픈 세팅까지 현장에서 함께한 숙소들입니다. 사진을 눌러 공사 전후를 비교하고, 지금 에어비앤비에서 운영 중인 숙소도 둘러보세요.</p>
+  <p>계약 전 매물 분석과 사업성 검토, 객실·수용 인원 구성, 공사 범위와 예산 조율, 시공 관리, 오픈 세팅까지 현장에서 함께한 숙소들입니다. 사진을 눌러 공사 전후를 비교해 보세요.</p>
   <ul class="stats" id="stats"></ul>
   <p class="credit">Designed by <b>730 studio</b> · 스타일링 협업</p>
 </div></section>
@@ -177,16 +177,16 @@ dialog::backdrop{background:rgba(30,26,23,.5)}
   const roomsLabel = n => `${n} Rooms`;
 
   const maxR = Math.max(...DATA.map(p => p.rooms)), totalPhotos = DATA.reduce((a, p) => a + p.after.length, 0);
-  $('stats').innerHTML = `<li><b>${DATA.length}곳</b><span>포트폴리오 숙소</span></li><li><b>2~${maxR}룸</b><span>투룸부터 대형 숙소까지</span></li><li><b>최대 ${Math.max(12, ...LIVE.map(p => p.guests))}인</b><span>단체 수요형 숙소 다수</span></li><li><b>${LIVE.length}곳</b><span>에어비앤비 운영 중</span></li>`;
+  $('stats').innerHTML = `<li><b>${DATA.length}곳</b><span>포트폴리오 숙소</span></li><li><b>2~${maxR}룸</b><span>투룸부터 대형 숙소까지</span></li><li><b>최대 ${Math.max(12, ...LIVE.map(p => p.guests))}인</b><span>단체 수요형 숙소 다수</span></li>`;
 
-  const F = [['all', '전체'], ['live', '에어비앤비 운영 중'], ['2', '투룸'], ['3', '쓰리룸'], ['4', '포룸 이상']];
-  const pass = (p, k) => k === 'all' || (k === 'live' ? p.live : k === '4' ? p.rooms >= 4 : p.rooms === +k);
+  const F = [['all', '전체'], ['2', '투룸'], ['3', '쓰리룸'], ['4', '포룸 이상']];
+  const pass = (p, k) => k === 'all' || (k === '4' ? p.rooms >= 4 : p.rooms === +k);
   let cur = 'all';
   $('filters').innerHTML = F.map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${k === cur}">${l} <small>${DATA.filter(p => pass(p, k)).length}</small></button>`).join('');
   function draw() {
     $('grid').innerHTML = DATA.map((p, i) => ({ p, i })).filter(({ p }) => pass(p, cur)).map(({ p, i }) => `
       <button class="card" type="button" data-i="${i}" aria-label="${esc(p.title)} 자세히 보기">
-        <div class="ph"><img src="${img(p.cover, 800)}" alt="${esc(p.title)}" loading="lazy" decoding="async"><span class="rm">${roomsLabel(p.rooms)}</span>${p.live ? '<span class="lv">운영 중</span>' : ''}</div>
+        <div class="ph"><img src="${img(p.cover, 800)}" alt="${esc(p.title)}" loading="lazy" decoding="async"><span class="rm">${roomsLabel(p.rooms)}</span></div>
         <div class="bd"><div class="meta">${esc(p.style)}</div><h2>${esc(p.title)}</h2><div class="tags">${p.tags.map(t => '#' + esc(t)).join(' ')}</div></div>
       </button>`).join('');
   }
@@ -201,7 +201,7 @@ dialog::backdrop{background:rgba(30,26,23,.5)}
       <div class="dtop"><button class="x" type="button" data-close aria-label="닫기">×</button><b>${roomsLabel(p.rooms)} · ${esc(p.style)}</b>
         <div class="nav"><button type="button" data-go="-1">‹ 이전</button><button type="button" data-go="1">다음 ›</button></div></div>
       <div class="dhead"><div><span class="eyebrow">${roomsLabel(p.rooms)} · ${esc(p.style)}</span><h2 id="dTitle">${esc(p.title)}</h2><div class="tags">${p.tags.map(t => '#' + esc(t)).join(' ')}</div></div>
-        ${p.live ? `<div class="scope"><b>숙소 정보</b><ul><li>${esc(p.style)}</li><li>침실 ${p.rooms}개 · 욕실 ${esc(p.bath)}개 · 최대 ${p.guests}인</li><li>에어비앤비에서 운영 중</li></ul></div>` : `<div class="scope"><b>컨설팅 범위</b><ul>${p.scope.map(s => `<li>${esc(s)}</li>`).join('')}<li>매물 분석 · 객실 구성 · 공사 범위·예산 조율 · 시공 관리 · 오픈 세팅</li></ul><p style="margin:10px 0 0;font-size:13.5px;color:var(--acc2)">Designed by <b style="color:var(--ink)">730 studio</b></p></div>`}</div>
+        ${p.live ? `<div class="scope"><b>숙소 정보</b><ul><li>${esc(p.style)}</li><li>침실 ${p.rooms}개 · 욕실 ${esc(p.bath)}개 · 최대 ${p.guests}인</li></ul></div>` : `<div class="scope"><b>컨설팅 범위</b><ul>${p.scope.map(s => `<li>${esc(s)}</li>`).join('')}<li>매물 분석 · 객실 구성 · 공사 범위·예산 조율 · 시공 관리 · 오픈 세팅</li></ul><p style="margin:10px 0 0;font-size:13.5px;color:var(--acc2)">Designed by <b style="color:var(--ink)">730 studio</b></p></div>`}</div>
       ${p.before.length ? `<section class="sec before"><h3><span>BEFORE</span>공사 전</h3><div class="bef">${p.before.map((t, k) => `<button type="button" data-lb="b${k}"><img src="${img(t, 600)}" alt="공사 전 ${k + 1}" loading="lazy"></button>`).join('')}</div></section>` : ''}
       <section class="sec"><h3>${p.live ? '<span>PHOTO</span>숙소 사진' : '<span>AFTER</span>완성'}</h3><div class="gal">${p.after.map((t, k) => `<button type="button" data-lb="a${k}"><img src="${img(t, 900)}" alt="완성 사진 ${k + 1}" loading="lazy"></button>`).join('')}</div></section>
       <section class="cta" style="margin-bottom:0"><div><h2>비슷한 매물을 검토 중이신가요?</h2><p>계약 전 사업성 분석부터 오픈까지 에이치런이 함께합니다.</p></div><div class="btns"><a class="btn dark" href="consult.html">컨설팅 신청</a></div></section>`;
