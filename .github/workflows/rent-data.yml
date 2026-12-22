@@ -1,0 +1,38 @@
+name: 월세 시세 데이터 갱신
+
+on:
+  schedule:
+    - cron: "23 19 * * *" # 매일 04:23 (한국 시간)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rent-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: 실거래 받기
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          TZ: Asia/Seoul
+        run: |
+          mkdir out
+          python3 scripts/update_rent.py out/rent.json
+      - name: rent-data 브랜치에 최신본만 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd out
+          git init -q -b rent-data
+          git add rent.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "월세 실거래 데이터 갱신"
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" rent-data
