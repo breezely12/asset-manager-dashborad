@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>숙소용 월세 시세</title>
+<title>적정 월세 체크리스트</title>
 <meta name="description" content="서울 8개 구의 빌라·다가구 전월세 실거래와 비교해, 보고 있는 숙소 매물의 월세가 시세보다 높은지 낮은지 확인합니다.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="숙소용 월세 시세">
+<meta property="og:title" content="적정 월세 체크리스트">
 <meta property="og:description" content="서울 8개 구의 빌라·다가구 전월세 실거래와 비교해, 보고 있는 숙소 매물의 월세가 시세보다 높은지 낮은지 확인합니다.">
 <meta property="og:locale" content="ko_KR">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239ad5ee'/%3E%3Cpath d='M16 20h32v44H16z' fill='%23b4452d'/%3E%3Cpath d='M14 14h36v7H14z' fill='%231c7f54'/%3E%3Cpath d='M22 28h8v9h-8zM34 28h8v9h-8zM22 44h8v9h-8zM34 44h8v9h-8z' fill='%23ffd43b'/%3E%3C/svg%3E">
@@ -35,7 +35,7 @@ button,select,input{font:inherit;color:inherit}:focus-visible{outline:3px solid 
 <div class="note" id="demo" hidden><div class="in">지금 숫자는 예시 데이터예요. 실제 거래가 아니니 판단에 쓰지 마세요.</div></div>
 <div class="note" id="warn" role="alert" hidden><div class="in" id="wt"></div></div>
 <section id="top"><div class="in">
-<div class="row bar"><div><h1>숙소용 월세 시세</h1><div class="sub" id="meta" style="color:inherit">불러오는 중</div></div>
+<div class="row bar"><div><h1>적정 월세 체크리스트</h1><div class="sub" id="meta" style="color:inherit">불러오는 중</div></div>
 <div class="row"><select id="mon" aria-label="조회 기간"><option value="3">최근 3개월</option><option value="6" selected>최근 6개월</option><option value="12">최근 12개월</option></select><button class="btn p loc" id="get">실거래 받기</button><button class="btn loc" id="keybtn">인증키</button></div></div>
 <div id="setup" class="loc" hidden><b>인증키 넣기</b><ol><li><a href="https://www.data.go.kr/data/15126473/openapi.do" target="_blank" rel="noopener">연립다세대 전월세</a>와 <a href="https://www.data.go.kr/data/15126472/openapi.do" target="_blank" rel="noopener">단독/다가구 전월세</a>를 각각 활용신청합니다.</li><li>공공데이터포털 마이페이지에서 개인 API 인증키를 복사해 붙여넣습니다. 키는 이 컴퓨터에만 저장됩니다.</li></ol><div class="row"><input id="key" type="password" autocomplete="off" aria-label="인증키" placeholder="인증키"><button class="btn p" id="savekey">저장하고 받기</button></div></div>
 <div class="hero"><form id="q"><div class="say">
