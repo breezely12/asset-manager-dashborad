@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>숙소용 월세 시세 | 에이치런</title>
+<meta name="description" content="서울 8개 구의 빌라·다가구 전월세 실거래와 비교해, 보고 있는 숙소 매물의 월세가 시세보다 높은지 낮은지 확인합니다.">
+<meta name="theme-color" content="#9ad5ee">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="에이치런">
+<meta property="og:title" content="숙소용 월세 시세 | 에이치런">
+<meta property="og:description" content="서울 8개 구의 빌라·다가구 전월세 실거래와 비교해, 보고 있는 숙소 매물의 월세가 시세보다 높은지 낮은지 확인합니다.">
+<meta property="og:image" content="https://hrun.kr/og.png?v=2">
+<meta property="og:url" content="https://hrun.kr/rent.html">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f2925'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' font-size='30' fill='%23f6f2ec' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="theme.css?v=7">
+<link rel="stylesheet" href="gnav.css?v=6">
+<script src="gnav.js?v=3" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap">
+<style>
+/* 서울 빌라 골목: 맑은 하늘, 붉은 벽돌, 옥상 초록 방수페인트, 노란 임대 간판 */
+:root{color-scheme:light dark;--sky:light-dark(#9ad5ee,#14293c);--bg:light-dark(#fff,#0d1a26);--ink:light-dark(#10252f,#e9f2f5);--sub:light-dark(#47606b,#a3b8c2);--line:light-dark(#d3dde1,#2a3d4b);--brick:light-dark(#b4452d,#a5432d);--pale:light-dark(#d98f78,#613429);--win:light-dark(#fbe3d6,#2b1a18);--roof:light-dark(#1c7f54,#2b9a69);--sign:#ffd43b;--road:light-dark(#33424a,#070f17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;overflow-x:clip}
+.in{max-width:1240px;margin:0 auto;padding-inline:20px}h1,h2,.say,.ver,.big,text.b{font-family:"Do Hyeon","Apple SD Gothic Neo",sans-serif;font-weight:400}
+h1{font-size:22px;margin:0}h2{font-size:34px;line-height:1.1;margin:0}p{margin:0}a{color:inherit}
+button,select,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.btn{min-height:44px;padding:0 16px;border:2px solid var(--ink);background:none;border-radius:4px;cursor:pointer}.btn.p{background:var(--ink);color:var(--bg)}.btn:disabled{opacity:.6}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.sub{color:var(--sub);font-size:14px}.num{font-variant-numeric:tabular-nums}
+/* 공통 theme.css보다 이 페이지의 색과 제목 글꼴을 우선 */
+html body{background:var(--bg);color:var(--ink)}html body :is(h1,h2),html body .say :is(select,input){font-family:"Do Hyeon","Pretendard",sans-serif;font-weight:400;letter-spacing:0;color:var(--ink)}html body .say :is(select,input){background:#ffffff70;box-shadow:none}html body .opt :is(select,input[type=number]),html body #mon{background:transparent;box-shadow:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<header class="gnav"><div class="gi">
+  <a class="glogo" href="./"><i>H</i>에이치런</a>
+  <button class="gham" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="gm"><span></span><span></span><span></span></button>
+  <ul class="gm" id="gm">
+    <li><a href="./#about">회사 소개</a></li>
+    <li><a href="./#service">컨설팅</a></li>
+    <li><a href="portfolio.html">포트폴리오</a></li>
+    <li><button type="button" aria-expanded="false">사업성 분석</button>
+      <ul class="sub">
+        <li><a href="revenue.html">예상 매출<small>요금·예약률로 월 순수익·회수 기간</small></a></li>
+        <li><a href="hostel.html">호스텔 매물 판별<small>주소로 용도지역·건축물대장 확인</small></a></li>
+        <li><a href="staymap.html">서울 숙박 인허가 지도<small>구별 도시민박·호스텔 허가 현황</small></a></li>
+      </ul></li>
+    <li><button type="button" aria-expanded="false">창업 지원</button>
+      <ul class="sub">
+        <li><a href="buylist.html">호스트 물품 구매리스트<small>욕실·주방·청소 필수품 체크</small></a></li>
+        <li><a href="quote.html">매트리스·침구 주문<small>수량 넣으면 견적 확인·주문 신청</small></a></li>
+      </ul></li>
+    <li><a href="./#contact">문의</a></li>
+    <li class="gm-cta"><a href="consult.html">컨설팅 신청</a></li>
+  </ul>
+  <a class="gcta" href="consult.html">컨설팅 신청</a>
+</div></header>
+<style>
+#top{background:var(--sky);padding-top:18px}#top .bar{justify-content:space-between}#mon{height:44px;border:2px solid var(--ink);border-radius:4px;background:transparent;padding:0 10px}#mon option,.say option,#cap2 option{background:var(--bg);color:var(--ink)}
+.note{background:var(--sign);color:#10252f;padding:10px 0;font-size:15px}#setup{background:var(--bg);padding:20px;margin-top:16px;border-radius:4px}#setup ol{margin:8px 0 14px;padding-left:20px}#key{flex:1 1 220px;height:44px;border:2px solid var(--ink);border-radius:4px;background:var(--bg);padding:0 12px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 56px;padding-block:34px 10px;align-items:start}
+.say{font-size:clamp(25px,3.3vw,38px);line-height:1.75}.say select,.say input{font-size:inherit;height:1.45em;line-height:1.3;padding:0 6px;border:0;border-bottom:3px solid var(--ink);background:light-dark(#ffffff70,#ffffff14);border-radius:3px 3px 0 0;field-sizing:content;max-width:100%}.say select{appearance:none;cursor:pointer}.say input{width:4.2em;width:auto;min-width:2.2em;text-align:center;-moz-appearance:textfield}
+@supports not (field-sizing:content){.say input{width:3.6em}}.say input::-webkit-inner-spin-button{appearance:none}.say span{white-space:nowrap}
+.opt{margin-top:14px;font-size:15px}.opt label{display:flex;gap:7px;align-items:center;min-height:44px}.opt input[type=number]{width:64px;height:36px;font-size:16px;border:2px solid var(--ink);border-radius:4px;background:transparent;text-align:center}.opt select{height:36px;font-size:16px;border:2px solid var(--ink);border-radius:4px;background:transparent;padding:0 6px}.opt input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}
+.ver{font-size:clamp(38px,5vw,60px);line-height:1.08;margin:4px 0 14px}#why{font-size:18px;max-width:34em}#why b{font-weight:700}
+#town{display:block;width:100%;height:330px}#town text{font-size:13px;fill:#e9f2f5}#cap{background:var(--road);color:#c3d1d8;font-size:14px;padding:0 0 16px}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr);padding-top:24px}#town{height:290px}}
+</style>
+<div class="note" id="demo" hidden><div class="in">지금 숫자는 예시 데이터예요. 실제 거래가 아니니 판단에 쓰지 마세요.</div></div>
+<div class="note" id="warn" role="alert" hidden><div class="in" id="wt"></div></div>
+<section id="top"><div class="in">
+<div class="row bar"><div><h1>숙소용 월세 시세</h1><div class="sub" id="meta" style="color:inherit">불러오는 중</div></div>
+<div class="row"><select id="mon" aria-label="조회 기간"><option value="3">최근 3개월</option><option value="6" selected>최근 6개월</option><option value="12">최근 12개월</option></select><button class="btn p loc" id="get">실거래 받기</button><button class="btn loc" id="keybtn">인증키</button></div></div>
+<div id="setup" class="loc" hidden><b>인증키 넣기</b><ol><li><a href="https://www.data.go.kr/data/15126473/openapi.do" target="_blank" rel="noopener">연립다세대 전월세</a>와 <a href="https://www.data.go.kr/data/15126472/openapi.do" target="_blank" rel="noopener">단독/다가구 전월세</a>를 각각 활용신청합니다.</li><li>공공데이터포털 마이페이지에서 개인 API 인증키를 복사해 붙여넣습니다. 키는 이 컴퓨터에만 저장됩니다.</li></ol><div class="row"><input id="key" type="password" autocomplete="off" aria-label="인증키" placeholder="인증키"><button class="btn p" id="savekey">저장하고 받기</button></div></div>
+<div class="hero"><form id="q"><div class="say">
+<select id="g" aria-label="구"></select> <select id="u" aria-label="동"></select> <select id="k" aria-label="유형"></select><br>
+<span><span id="al">전용</span> <input id="a" type="number" inputmode="decimal" min="5" max="500" step="0.01" value="33" aria-label="면적 제곱미터">㎡</span><br>
+<span>보증금 <input id="d" type="number" inputmode="numeric" min="0" value="2000" aria-label="보증금 만원">만원에</span> <span>월세 <input id="r" type="number" inputmode="numeric" min="0" value="100" aria-label="월세 만원">만원</span></div>
+<div class="row opt"><label>보증금 환산율 연 <input id="rate" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="5.5">%</label><label>비교 보증금 <select id="cap2"><option value="3000">3천만원 이하</option><option value="5000" selected>5천만원 이하</option><option value="10000">1억원 이하</option><option value="0">제한 없음</option></select></label><label><input type="checkbox" id="renew">갱신 계약 포함</label><label><input type="checkbox" id="je">전세 포함</label></div></form>
+<div aria-live="polite"><div class="ver" id="ver"></div><p id="why"></p></div></div></div>
+<svg id="town" role="img" aria-label="비슷한 거래의 환산월세 분포"></svg></section>
+<div id="cap"><div class="in" id="capt"></div></div>
+
+<style>
+.sec{padding-block:56px 0}.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:22px}
+#agg>*{display:grid;grid-template-columns:9em 5em minmax(0,1fr) 6.5em;gap:16px;align-items:center;width:100%;min-height:52px;padding:6px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left}#agg button{cursor:pointer}#agg button:hover .nm{text-decoration:underline}
+.nm{font-size:18px;font-weight:600}.big{font-size:26px;text-align:right}.tr{position:relative;height:24px}.tr i{position:absolute;top:3px;bottom:3px;background:var(--brick);border-top:4px solid var(--roof)}.tr b{position:absolute;top:0;bottom:0;width:3px;background:var(--bg)}.tr u{position:absolute;top:-10px;bottom:-10px;width:4px;margin-left:-2px;background:var(--sign);box-shadow:0 0 0 1px #10252f}.few{opacity:.5}
+@media(max-width:640px){#agg>*{grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px;padding:10px 0}.tr{grid-column:1/-1;grid-row:2}}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px;white-space:nowrap}th,td{padding:11px 12px 11px 0;border-top:1px solid var(--line);text-align:right}th{font-weight:500;color:var(--sub);font-size:14px;border:0}.l{text-align:left}td.c{font-weight:700}
+#foot{margin-top:56px;background:var(--brick);color:#fff;padding:28px 0 36px;font-size:15px}#foot p{max-width:62em;margin-bottom:8px}
+</style>
+<section class="sec in"><div class="head"><div><h2 id="tt">구별 시세</h2><p class="sub" id="ts"></p></div><button class="btn" id="bk" hidden>전체 구 보기</button></div><div id="agg"></div></section>
+<section class="sec in"><div class="head"><h2 id="lt">비교한 거래</h2><div class="row"><button class="btn" id="csv">CSV 저장</button><a class="btn loc" style="display:inline-flex;align-items:center;text-decoration:none" href="/api/web">웹용 데이터 저장</a></div></div><div class="scroll"><table id="list"></table></div></section>
+<footer id="foot"><div class="in"><p>환산월세는 월세에 보증금 × 환산율 ÷ 12를 더한 값입니다. 환산율 5.5%는 임의로 둔 기본값이니 쓰시는 기준으로 바꾸세요.</p><p>빌라는 전용면적, 다가구는 계약면적이라 두 유형의 면적은 서로 비교되지 않습니다. 보증금이 큰 반전세는 환산율에 따라 결과가 크게 달라져 기본으로 5천만원 이하만 비교합니다. 매물 보증금이 크면 그 1.5배까지 넓힙니다. 전세를 포함하면 이 상한은 적용되지 않습니다. 최근 달은 신고가 덜 들어와 거래가 적게 보일 수 있습니다.</p><p>주거용 임대차 신고 자료입니다. 숙박업·민박 등록 가능 여부와 임대인 동의는 따로 확인하세요. 출처: 국토교통부 실거래가, 공공데이터포털.</p><div style="border-top:1px solid #ffffff55;margin-top:20px;padding-top:18px">
+  <p style="margin:0 0 4px"><b >주식회사 에이치런 (H RUN)</b> · 대표 안진영 · 사업자등록번호 472-88-03194</p>
+  <p style="margin:0">충청북도 청주시 청원구 오동로 132 (오동동) · <a href="mailto:ria@hrun.kr">ria@hrun.kr</a> · 카카오톡 채널 <a href="http://pf.kakao.com/_xcbxmNn/chat" target="_blank" rel="noopener">에이치런</a></p>
+</div></div></footer>
+<script>{
+const WEB=true;
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),n0=x=>Math.round(x).toLocaleString('ko-KR');
+const F=['g','u','k','a','d','r','rate','cap2','renew','je','mon'];
+let D={rows:[],gu:{},kind:{}},ALL=null,used=[],open='',me=0;
+const val=i=>+$(i).value||0,conv=x=>x.r+x.d*val('rate')/1200;
+const qt=(a,p)=>{const s=[...a].sort((x,y)=>x-y),i=(s.length-1)*p,l=Math.floor(i);return s[l]+(s[Math.min(l+1,s.length-1)]-s[l])*(i-l)};
+const keep=()=>{try{localStorage.hrun=JSON.stringify(Object.fromEntries(F.map(i=>[i,$(i).type==='checkbox'?$(i).checked:$(i).value])))}catch{}};
+const kept=(()=>{try{return JSON.parse(localStorage.hrun)||{}}catch{return{}}})();
+for(const i of F)if(i in kept&&!['g','u','k'].includes(i)){if($(i).type==='checkbox')$(i).checked=kept[i];else $(i).value=kept[i]}
+const post=async(u,b)=>{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json','X-Hrun':'1'},body:JSON.stringify(b)}),j=await r.json();if(!r.ok)throw Error(j.error);return j};
+const warn=m=>{$('warn').hidden=!m;$('wt').textContent=m||''};
+const capD=()=>!val('cap2')||$('je').checked?Infinity:Math.max(val('cap2'),val('d')*1.5);
+const capT=()=>capD()===Infinity?'':`보증금 ${n0(capD())}만원 이하, `;
+const pool=tol=>{const a=val('a'),m=capD();return D.rows.filter(x=>x.k===$('k').value&&($('renew').checked||x.c!=='갱신')&&($('je').checked||x.r>0)&&x.d<=m&&Math.abs(x.a-a)<=a*tol)};
+const dongs=want=>{const s=[...new Set(D.rows.filter(x=>x.g===$('g').value).map(x=>x.u))].sort((a,b)=>a.localeCompare(b,'ko')),o=want??$('u').value;$('u').innerHTML='<option value="">전체 동</option>'+s.map(x=>`<option>${esc(x)}</option>`).join('');if(s.includes(o))$('u').value=o};
+const pick=()=>{const g=$('g').value,u=$('u').value,f=(t,w)=>pool(t).filter(x=>x.g===g&&(!w||x.u===w));
+ if(u)for(const t of[.2,.3]){const s=f(t,u);if(s.length>=10)return{s,where:u,t}}
+ const s=f(.2,'');return s.length>=10?{s,where:D.gu[g]+' 전체',t:.2,wide:!!u}:{s:f(.3,''),where:D.gu[g]+' 전체',t:.3,wide:!!u}};
+const town=()=>{const S=$('town'),W=S.clientWidth,H=S.clientHeight,G=H-46,v=used.map(conv);let o='';
+ const road=`<rect y="${G}" width="${W}" height="${H-G}" style="fill:var(--road)"/>`;
+ if(!v.length){S.innerHTML=road;$('capt').textContent='';return}
+ const lo0=Math.min(qt(v,.01),me),hi0=Math.max(qt(v,.99),me),pad=Math.max(16,(W-1240)/2+20),most=Math.max(8,Math.min(32,Math.floor((W-2*pad)/30),Math.round(2.2*Math.sqrt(v.length))));
+ const step=[1,2,5,10,20,25,50,100,200,500,1000,2000,5000].find(s=>Math.floor(hi0/s)-Math.floor(lo0/s)+1<=most)||10000,b0=Math.floor(lo0/step),N=Math.floor(hi0/step)-b0+1;
+ const B=Array(N).fill(0),ix=x=>Math.max(0,Math.min(N-1,Math.floor(x/step)-b0));v.forEach(x=>B[ix(x)]++);
+ const cw=Math.min(74,(W-2*pad)/N),x0=(W-cw*N)/2,fh=Math.max(17,Math.min(28,Math.floor((G-90)/Math.max(...B)))),maxF=Math.floor((G-82)/fh),unit=Math.max(1,Math.ceil(Math.max(...B)/maxF)),q1=qt(v,.25),q3=qt(v,.75),md=qt(v,.5),mi=ix(me);
+ const X=x=>x0+Math.max(0,Math.min(N,(x/step-b0)))*cw;
+ B.forEach((n,i)=>{const x=x0+i*cw+1.5,w=cw-3,fl=Math.ceil(n/unit),h=fl*fh+5,y=G-h,mid=ix(q1)<=i&&i<=ix(q3),lit=i===mi;if(!n)return;
+  if(i%3===1&&w>16)o+=`<rect x="${x+w*.55}" y="${y-13}" width="${Math.min(13,w*.35)}" height="9" rx="2" fill="#2c6fb3"/>`;
+  o+=`<g><title>${n0((b0+i)*step)}~${n0((b0+i+1)*step)}만원, ${n}건</title><rect x="${x}" y="${y}" width="${w}" height="${h}" style="fill:var(${mid||lit?'--brick':'--pale'})"/><rect x="${x-1}" y="${y-4}" width="${w+2}" height="5" style="fill:var(--roof)"/>`;
+  const c=Math.max(1,Math.floor(w/13)),g=w/c;for(let f=0;f<fl;f++)for(let j=0;j<c;j++)o+=`<rect x="${(x+g*j+g/2-3.5).toFixed(1)}" y="${y+5+f*fh}" width="7" height="${Math.round(fh*.5)}" style="fill:var(${lit?'--sign':'--win'})"/>`;o+='</g>'});
+ const top=G-(B[mi]?Math.ceil(B[mi]/unit)*fh+9:0),sx=X(me),t='이 매물 '+n0(me)+'만원',sw=t.length*13+18,bx=Math.max(8,Math.min(W-sw-8,sx-sw/2)),by=Math.max(6,top-62);
+ o+=`<path d="M${sx} ${by+30}V${top}" style="stroke:var(--ink)" stroke-width="3"/><rect x="${bx}" y="${by}" width="${sw}" height="34" rx="2" fill="#ffd43b" stroke="#10252f" stroke-width="2"/><text class="b" x="${bx+sw/2}" y="${by+24}" text-anchor="middle" style="fill:#10252f;font-size:20px">${t}</text>`;
+ o+=road;const ev=Math.max(1,Math.ceil(52/cw));for(let i=0;i<=N;i+=ev)o+=`<text x="${x0+i*cw}" y="${G+17}" text-anchor="middle">${n0((b0+i)*step)}</text>`;
+ const mx=X(md);o+=`<path d="M${mx} ${G}v26" stroke="#ffd43b" stroke-width="3"/><text x="${Math.max(60,Math.min(W-60,mx))}" y="${G+40}" text-anchor="middle" style="font-size:14px;font-weight:700">중간 ${n0(md)}만원</text>`;
+ S.innerHTML=o;$('capt').textContent=`가로는 환산월세(만원), 건물 한 층은 거래 ${unit===1?'1건':'최대 '+unit+'건'}입니다. 진한 벽돌은 거래의 가운데 절반이 모인 가격대예요.`};
+const agg=()=>{const P=pool(.2).filter(x=>!open||x.g===open),m={};for(const x of P)(m[open?x.u:x.g]??=[]).push(x);
+ $('tt').textContent=open?D.gu[open]+' 동별 시세':'구별 시세';$('bk').hidden=!open;
+ $('ts').textContent=`${D.kind[$('k').value]||''} ${val('a')}㎡ ±20%, ${capT()||'보증금 제한 없음, '}환산월세 중간값입니다. 막대는 거래의 가운데 절반, 노란 선은 이 매물이에요.`+(open?'':' 구를 누르면 동별로 볼 수 있어요.');
+ const L=Object.entries(m).map(([k,s])=>{const v=s.map(conv);return{k,n:v.length,c:qt(v,.5),a:qt(v,.25),b:qt(v,.75)}}).sort((a,b)=>(b.n>=10)-(a.n>=10)||a.c-b.c);
+ const E=L.filter(x=>x.n>=10),Z=E.length?E:L,lo=Math.min(me,...Z.map(x=>x.a))*.95,hi=Math.max(me,...Z.map(x=>x.b))*1.03,p=x=>Math.max(0,Math.min(100,(x-lo)/((hi-lo)||1)*100));
+ $('agg').innerHTML=L.map(x=>{const t=open?'div':'button';return`<${t} ${open?'':`data-g="${esc(x.k)}"`} class="${x.n<10?'few':''}"><span class="nm">${esc(open?x.k:D.gu[x.k])}</span><span class="sub num">${n0(x.n)}건${x.n<10?', 적음':''}</span><span class="tr"><i style="left:${p(x.a)}%;width:${Math.max(.5,p(x.b)-p(x.a))}%"></i><b style="left:${p(x.c)}%"></b><u style="left:${p(me)}%"></u></span><span class="big">${n0(x.c)}만원</span></${t}>`}).join('')||'<p>표시할 거래가 없어요. 면적이나 기간을 바꿔 보세요.</p>'};
+const HD=['계약일','위치','건물','면적㎡','보증금','월세','환산월세','층','건축','계약'],cell=x=>[x.t,D.gu[x.g]+' '+x.u,x.n,x.a,n0(x.d),n0(x.r),n0(conv(x)),x.f||'–',x.b||'–',x.c||'미표기'];
+const draw=()=>{keep();$('al').textContent=$('k').value==='SH'?'계약':'전용';const c=pick();used=c.s.sort((a,b)=>b.t.localeCompare(a.t));me=val('r')+val('d')*val('rate')/1200;const v=used.map(conv);
+ if(!D.rows.length){$('ver').textContent='아직 받은 거래가 없어요';$('why').textContent=WEB?'데이터를 불러오지 못했어요. 새로고침해 주세요.':'위의 실거래 받기를 누르면 8개 구의 거래를 가져옵니다.'}
+ else if(!v.length){$('ver').textContent='비슷한 거래가 없어요';$('why').textContent='면적이나 지역, 기간을 바꿔 보세요.'}
+ else{const md=qt(v,.5),pc=Math.round((v.filter(x=>x<me).length+v.filter(x=>x===me).length/2)/v.length*100),fair=md-val('d')*val('rate')/1200;
+ $('ver').textContent=v.length<10?'거래가 적어 판단하기 어려워요':pc<25?'시세보다 낮은 편이에요':pc>75?'시세보다 높은 편이에요':'시세 범위 안이에요';
+ $('why').innerHTML=(fair>0?`보증금 ${n0(val('d'))}만원이면 <b>월세 ${n0(fair)}만원</b>이 중간입니다. `:'')+`${esc(c.where)} ${esc(D.kind[$('k').value])} 중 ${capT()}면적 ±${c.t*100}% 안의 거래 ${n0(v.length)}건과 비교했고, 그중 ${pc}%가 이 매물보다 쌉니다.`+(c.wide?` ${esc($('u').value)}은 거래가 10건이 안 돼 구 전체로 넓혔어요.`:'')}
+ town();agg();$('lt').textContent=`비교한 거래 ${n0(used.length)}건`;
+ $('list').innerHTML='<thead><tr>'+HD.map((h,i)=>`<th class="${i<3||i>8?'l':''}">${h}</th>`).join('')+'</tr></thead><tbody class="num">'+used.slice(0,100).map(x=>'<tr>'+cell(x).map((t,i)=>`<td class="${i<3||i>8?'l':i===6?'c':''}">${esc(t)}</td>`).join('')+'</tr>').join('')+'</tbody>'+(used.length>100?'<caption class="sub" style="caption-side:bottom;text-align:left;padding-top:12px">최근 100건만 표시합니다. 저장하거나 복사하면 전부 담겨요.</caption>':'')};
+const cut=n=>{const t=new Date(D.at*1000),i=t.getFullYear()*12+t.getMonth()-n+1;return Math.floor(i/12)+'-'+String(i%12+1).padStart(2,'0')};
+const load=async()=>{
+ if(WEB){if(!ALL){const j=await(await fetch('data/rent.json')).json(),h=j.shift();ALL={...h,rows:j.map(([k,g,u,n,a,t,d,r,f,b,c])=>({k,g,u,n,a,t,d,r,f,b,c}))}}D=ALL;const c=cut(+$('mon').value);D={...ALL,rows:ALL.rows.filter(x=>x.t>=c)};$('demo').hidden=!ALL.demo}
+ else D=await(await fetch('/api/data?months='+$('mon').value)).json();
+ const g=$('g').value||kept.g,k=$('k').value||kept.k,op=o=>Object.entries(o).map(([c,n])=>`<option value="${esc(c)}">${esc(n)}</option>`).join('');$('g').innerHTML=op(D.gu);$('k').innerHTML=op(D.kind);$('g').value=D.gu[g]?g:'11440';if(D.kind[k])$('k').value=k;
+ $('meta').textContent=D.rows.length?`전월세 ${n0(D.rows.length)}건, ${new Date(D.at*1000).toLocaleDateString('ko-KR',{dateStyle:'long'})} 수집`+(D.missing?`, 못 받은 구간 ${D.missing}개`:''):'서울 8개 구, 빌라와 다가구';dongs($('u').value||kept.u);draw()};
+const stat=async()=>{const s=await(await fetch('/api/status')).json();$('get').disabled=s.running;$('get').textContent=s.running?`받는 중 ${s.done}/${s.total}`:'실거래 받기';return s};
+const watch=async()=>{let s;while((s=await stat()).running)await new Promise(r=>setTimeout(r,700));$('demo').hidden=!s.demo;if(!s.hasKey&&!s.demo)$('setup').hidden=false;warn(s.errors.slice(0,3).join(' / ')+(s.errors.length>3?` 외 ${s.errors.length-3}건`:''));await load()};
+const get=async()=>{try{await post('/api/collect',{months:+$('mon').value});await watch()}catch(e){warn(e.message);$('setup').hidden=false}};
+$('get').onclick=get;$('mon').onchange=()=>{keep();load()};$('keybtn').onclick=()=>{$('setup').hidden=!$('setup').hidden};
+$('savekey').onclick=async()=>{try{await post('/api/key',{key:$('key').value});$('key').value='';$('setup').hidden=true;warn('');get()}catch(e){warn(e.message)}};
+$('q').onsubmit=e=>e.preventDefault();$('q').oninput=e=>{if(e.target.id==='g')dongs('');draw()};
+$('agg').onclick=e=>{const b=e.target.closest('[data-g]');if(b){open=b.dataset.g;agg();$('tt').scrollIntoView({block:'center'})}};$('bk').onclick=()=>{open='';agg()};
+const table=()=>[HD,...used.map(x=>[x.t,D.gu[x.g]+' '+x.u,x.n,x.a,x.d,x.r,conv(x).toFixed(1),x.f,x.b,x.c])],safe=s=>{s=String(s??'');return/^[=+\-@]/.test(s)?"'"+s:s};
+if(WEB){document.querySelectorAll('.loc').forEach(e=>e.remove());$('csv').textContent='표 복사'}
+$('csv').onclick=async()=>{if(WEB){try{await navigator.clipboard.writeText(table().map(r=>r.map(s=>safe(s).replace(/[\t\n]/g,' ')).join('\t')).join('\n'));$('csv').textContent='복사했어요'}catch{$('csv').textContent='복사하지 못했어요'}setTimeout(()=>$('csv').textContent='표 복사',1800);return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+table().map(r=>r.map(s=>'"'+safe(s).replace(/"/g,'""')+'"').join(',')).join('\r\n')],{type:'text/csv'}));a.download='월세_비교거래.csv';a.click()};
+addEventListener('claude:export',e=>e.detail.setRows('#list',used.map(x=>Object.fromEntries(cell(x).map((t,i)=>[HD[i],String(t??'')])))));
+const ro=new ResizeObserver(()=>{if(D.rows.length)town()});ro.observe($('town'));
+(WEB?load():watch()).catch(()=>warn(WEB?'데이터를 불러오지 못했어요. 새로고침해 주세요.':'프로그램과 연결이 끊겼어요. 터미널에서 다시 실행해 주세요.'));
+}</script></body></html>
