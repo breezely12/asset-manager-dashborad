@@ -1,19 +1,12 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>숙소용 월세 시세 | 에이치런</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>숙소용 월세 시세</title>
 <meta name="description" content="서울 8개 구의 빌라·다가구 전월세 실거래와 비교해, 보고 있는 숙소 매물의 월세가 시세보다 높은지 낮은지 확인합니다.">
-<meta name="theme-color" content="#9ad5ee">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="에이치런">
-<meta property="og:title" content="숙소용 월세 시세 | 에이치런">
+<meta property="og:title" content="숙소용 월세 시세">
 <meta property="og:description" content="서울 8개 구의 빌라·다가구 전월세 실거래와 비교해, 보고 있는 숙소 매물의 월세가 시세보다 높은지 낮은지 확인합니다.">
-<meta property="og:image" content="https://hrun.kr/og.png?v=2">
-<meta property="og:url" content="https://hrun.kr/rent.html">
 <meta property="og:locale" content="ko_KR">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f2925'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' font-size='30' fill='%23f6f2ec' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="theme.css?v=7">
-<link rel="stylesheet" href="gnav.css?v=6">
-<script src="gnav.js?v=3" defer></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239ad5ee'/%3E%3Cpath d='M16 20h32v44H16z' fill='%23b4452d'/%3E%3Cpath d='M14 14h36v7H14z' fill='%231c7f54'/%3E%3Cpath d='M22 28h8v9h-8zM34 28h8v9h-8zM22 44h8v9h-8zM34 44h8v9h-8z' fill='%23ffd43b'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap">
 <style>
 /* 서울 빌라 골목: 맑은 하늘, 붉은 벽돌, 옥상 초록 방수페인트, 노란 임대 간판 */
@@ -26,33 +19,8 @@ h1{font-size:22px;margin:0}h2{font-size:34px;line-height:1.1;margin:0}p{margin:0
 button,select,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .btn{min-height:44px;padding:0 16px;border:2px solid var(--ink);background:none;border-radius:4px;cursor:pointer}.btn.p{background:var(--ink);color:var(--bg)}.btn:disabled{opacity:.6}
 .row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.sub{color:var(--sub);font-size:14px}.num{font-variant-numeric:tabular-nums}
-/* 공통 theme.css보다 이 페이지의 색과 제목 글꼴을 우선 */
-html body{background:var(--bg);color:var(--ink)}html body :is(h1,h2),html body .say :is(select,input){font-family:"Do Hyeon","Pretendard",sans-serif;font-weight:400;letter-spacing:0;color:var(--ink)}html body .say :is(select,input){background:#ffffff70;box-shadow:none}html body .opt :is(select,input[type=number]),html body #mon{background:transparent;box-shadow:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<header class="gnav"><div class="gi">
-  <a class="glogo" href="./"><i>H</i>에이치런</a>
-  <button class="gham" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="gm"><span></span><span></span><span></span></button>
-  <ul class="gm" id="gm">
-    <li><a href="./#about">회사 소개</a></li>
-    <li><a href="./#service">컨설팅</a></li>
-    <li><a href="portfolio.html">포트폴리오</a></li>
-    <li><button type="button" aria-expanded="false">사업성 분석</button>
-      <ul class="sub">
-        <li><a href="revenue.html">예상 매출<small>요금·예약률로 월 순수익·회수 기간</small></a></li>
-        <li><a href="hostel.html">호스텔 매물 판별<small>주소로 용도지역·건축물대장 확인</small></a></li>
-        <li><a href="staymap.html">서울 숙박 인허가 지도<small>구별 도시민박·호스텔 허가 현황</small></a></li>
-      </ul></li>
-    <li><button type="button" aria-expanded="false">창업 지원</button>
-      <ul class="sub">
-        <li><a href="buylist.html">호스트 물품 구매리스트<small>욕실·주방·청소 필수품 체크</small></a></li>
-        <li><a href="quote.html">매트리스·침구 주문<small>수량 넣으면 견적 확인·주문 신청</small></a></li>
-      </ul></li>
-    <li><a href="./#contact">문의</a></li>
-    <li class="gm-cta"><a href="consult.html">컨설팅 신청</a></li>
-  </ul>
-  <a class="gcta" href="consult.html">컨설팅 신청</a>
-</div></header>
 <style>
 #top{background:var(--sky);padding-top:18px}#top .bar{justify-content:space-between}#mon{height:44px;border:2px solid var(--ink);border-radius:4px;background:transparent;padding:0 10px}#mon option,.say option,#cap2 option{background:var(--bg);color:var(--ink)}
 .note{background:var(--sign);color:#10252f;padding:10px 0;font-size:15px}#setup{background:var(--bg);padding:20px;margin-top:16px;border-radius:4px}#setup ol{margin:8px 0 14px;padding-left:20px}#key{flex:1 1 220px;height:44px;border:2px solid var(--ink);border-radius:4px;background:var(--bg);padding:0 12px}
@@ -89,10 +57,7 @@ html body{background:var(--bg);color:var(--ink)}html body :is(h1,h2),html body .
 </style>
 <section class="sec in"><div class="head"><div><h2 id="tt">구별 시세</h2><p class="sub" id="ts"></p></div><button class="btn" id="bk" hidden>전체 구 보기</button></div><div id="agg"></div></section>
 <section class="sec in"><div class="head"><h2 id="lt">비교한 거래</h2><div class="row"><button class="btn" id="csv">CSV 저장</button><a class="btn loc" style="display:inline-flex;align-items:center;text-decoration:none" href="/api/web">웹용 데이터 저장</a></div></div><div class="scroll"><table id="list"></table></div></section>
-<footer id="foot"><div class="in"><p>환산월세는 월세에 보증금 × 환산율 ÷ 12를 더한 값입니다. 환산율 5.5%는 임의로 둔 기본값이니 쓰시는 기준으로 바꾸세요.</p><p>빌라는 전용면적, 다가구는 계약면적이라 두 유형의 면적은 서로 비교되지 않습니다. 보증금이 큰 반전세는 환산율에 따라 결과가 크게 달라져 기본으로 5천만원 이하만 비교합니다. 매물 보증금이 크면 그 1.5배까지 넓힙니다. 전세를 포함하면 이 상한은 적용되지 않습니다. 최근 달은 신고가 덜 들어와 거래가 적게 보일 수 있습니다.</p><p>주거용 임대차 신고 자료입니다. 숙박업·민박 등록 가능 여부와 임대인 동의는 따로 확인하세요. 출처: 국토교통부 실거래가, 공공데이터포털.</p><div style="border-top:1px solid #ffffff55;margin-top:20px;padding-top:18px">
-  <p style="margin:0 0 4px"><b >주식회사 에이치런 (H RUN)</b> · 대표 안진영 · 사업자등록번호 472-88-03194</p>
-  <p style="margin:0">충청북도 청주시 청원구 오동로 132 (오동동) · <a href="mailto:ria@hrun.kr">ria@hrun.kr</a> · 카카오톡 채널 <a href="http://pf.kakao.com/_xcbxmNn/chat" target="_blank" rel="noopener">에이치런</a></p>
-</div></div></footer>
+<footer id="foot"><div class="in"><p>환산월세는 월세에 보증금 × 환산율 ÷ 12를 더한 값입니다. 환산율 5.5%는 임의로 둔 기본값이니 쓰시는 기준으로 바꾸세요.</p><p>빌라는 전용면적, 다가구는 계약면적이라 두 유형의 면적은 서로 비교되지 않습니다. 보증금이 큰 반전세는 환산율에 따라 결과가 크게 달라져 기본으로 5천만원 이하만 비교합니다. 매물 보증금이 크면 그 1.5배까지 넓힙니다. 전세를 포함하면 이 상한은 적용되지 않습니다. 최근 달은 신고가 덜 들어와 거래가 적게 보일 수 있습니다.</p><p>주거용 임대차 신고 자료입니다. 숙박업·민박 등록 가능 여부와 임대인 동의는 따로 확인하세요. 출처: 국토교통부 실거래가, 공공데이터포털.</p></div></footer>
 <script>{
 const WEB=true;
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),n0=x=>Math.round(x).toLocaleString('ko-KR');
