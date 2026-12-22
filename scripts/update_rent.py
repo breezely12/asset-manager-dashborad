@@ -3,7 +3,8 @@
 
 .github/workflows/rent-data.yml 이 매일 실행하고, 결과를 rent-data 브랜치에 올린다.
 인증키는 저장소 비밀값 DATA_GO_KR_KEY 로만 받는다. 화면은 gh-pages 브랜치의 rent.html.
-하나라도 못 받거나 건수가 이상하면 실패로 끝내 이전 데이터를 그대로 둔다.
+국토부 서버가 가끔 응답을 끊으므로 실패한 구간(유형·구·월)은 뒤로 미뤄 다시 받고, 끝내 못 받은
+구간만 직전 데이터로 채운다. 못 받은 구간이 많거나 건수가 이상하면 실패로 끝내 이전 데이터를 둔다.
 """
 import datetime as dt
 import json
@@ -18,7 +19,9 @@ from concurrent.futures import ThreadPoolExecutor
 
 API = os.environ.get("RENT_API_BASE") or "https://apis.data.go.kr/1613000"
 MONTHS = 12
-RETRIES = 7  # 국토부 서버가 가끔 응답을 끊어서 간격을 늘려 가며 다시 시도
+RETRIES = 3
+PASS_WAITS = (0, 60, 180, 300)  # 실패한 구간만 모아 이만큼 쉬고 다시 시도 (초)
+MAX_REUSED = 40  # 전체 192구간 중 직전 데이터로 채워도 되는 최대 수
 WAIT = float(os.environ.get("RENT_WAIT") or 2)
 MIN_ROWS = int(os.environ.get("RENT_MIN_ROWS") or 50000)  # 평소 약 87,000건
 
@@ -127,35 +130,65 @@ def compact(v):
     return int(v) if isinstance(v, float) and v == int(v) else v
 
 
-def main(path):
+def load_prev(path):
+    """직전 데이터를 구간별로 나눈다. 담고 있던 달이 아니면 None 을 돌려주는 함수를 반환."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        t = dt.datetime.fromtimestamp(data[0]["at"])
+    except (OSError, ValueError, KeyError, IndexError, TypeError):
+        return lambda job: None
+    now = t.year * 12 + t.month - 1
+    covered = {"%04d%02d" % ((now - n) // 12, (now - n) % 12 + 1) for n in range(MONTHS)}
+    parts = {}
+    for r in data[1:]:
+        parts.setdefault((r[0], r[1], r[5][:7].replace("-", "")), []).append(r)
+    return lambda job: parts.get(job, []) if job[2] in covered else None
+
+
+def main(path, prev_path):
     key = (os.environ.get("DATA_GO_KR_KEY") or "").strip()
     if "%" in key:
         key = urllib.parse.unquote(key)
     if not re.fullmatch(r"[A-Za-z0-9+/=_\-]{20,200}", key):
         sys.exit("DATA_GO_KR_KEY 비밀값이 없거나 형식이 맞지 않습니다.")
     jobs = [(k, g, ym) for ym in months_back(MONTHS) for g in GU for k in KIND]
+    done, left, stop = {}, jobs, []
 
     def one(job):
-        k, g, ym = job
+        if stop:
+            return
         try:
-            return fetch_month(key, k, g, ym)
+            done[job] = [[compact(x[c]) for c in "kgunatdrfbc"] for x in fetch_month(key, *job)]
         except ApiError as e:
-            raise ApiError("%s %s %s: %s" % (GU[g], KIND[k], ym, e), e.fatal) from None
+            if e.fatal:
+                stop.append(str(e))
 
-    ex = ThreadPoolExecutor(3)
-    try:
-        rows = [x for part in ex.map(one, jobs) for x in part]
-    except ApiError as e:
-        ex.shutdown(wait=False, cancel_futures=True)
-        sys.exit("수집 실패, 이전 데이터를 유지합니다. %s" % e)
+    for n, wait in enumerate(PASS_WAITS, 1):
+        time.sleep(wait * WAIT / 2)
+        with ThreadPoolExecutor(2) as ex:
+            list(ex.map(one, left))
+        if stop:
+            sys.exit("수집 실패, 이전 데이터를 유지합니다. %s" % stop[0])
+        left = [j for j in jobs if j not in done]
+        print("%d차: 남은 구간 %d개" % (n, len(left)), flush=True)
+        if not left:
+            break
+    prev = load_prev(prev_path)
+    for job in left:
+        old = prev(job)
+        if old is None or len(left) > MAX_REUSED:
+            sys.exit("수집 실패, 이전 데이터를 유지합니다. 못 받은 구간 %d개 (예: %s %s %s)"
+                     % (len(left), GU[job[1]], KIND[job[0]], job[2]))
+        done[job] = old
+    rows = [r for j in jobs for r in done[j]]
     if len(rows) < MIN_ROWS:
         sys.exit("건수가 너무 적어 중단합니다: %d건" % len(rows))
-    head = {"at": time.time(), "missing": 0, "gu": GU, "kind": KIND, "demo": False}
-    lines = [head] + [[compact(x[c]) for c in "kgunatdrfbc"] for x in rows]
+    head = {"at": time.time(), "missing": 0, "reused": len(left), "gu": GU, "kind": KIND, "demo": False}
     with open(path, "w", encoding="utf-8") as f:
-        f.write("[" + ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in lines) + "]")
-    print("%d건 저장" % len(rows))
+        f.write("[" + ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in [head] + rows) + "]")
+    print("%d건 저장, 직전 데이터로 채운 구간 %d개" % (len(rows), len(left)))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], sys.argv[2])

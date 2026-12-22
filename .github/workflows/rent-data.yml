@@ -29,7 +29,8 @@ jobs:
           TZ: Asia/Seoul
         run: |
           mkdir out
-          python3 scripts/update_rent.py out/rent.json
+          curl -fsSL --retry 3 -o prev.json "https://raw.githubusercontent.com/${{ github.repository }}/rent-data/rent.json" || true
+          python3 scripts/update_rent.py out/rent.json prev.json
       - name: rent-data 브랜치에 최신본만 올리기
         env:
           GH_TOKEN: ${{ github.token }}
