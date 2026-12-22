@@ -18,6 +18,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 API = os.environ.get("RENT_API_BASE") or "https://apis.data.go.kr/1613000"
 MONTHS = 12
+RETRIES = 7  # 국토부 서버가 가끔 응답을 끊어서 간격을 늘려 가며 다시 시도
+WAIT = float(os.environ.get("RENT_WAIT") or 2)
 MIN_ROWS = int(os.environ.get("RENT_MIN_ROWS") or 50000)  # 평소 약 87,000건
 
 
@@ -97,15 +99,15 @@ def fetch_month(key, kind, gu, ym):
         q = urllib.parse.urlencode({"serviceKey": key, "LAWD_CD": gu, "DEAL_YMD": ym,
                                     "pageNo": page, "numOfRows": PER_PAGE})
         url = "%s/%s/get%s?%s" % (API, svc, svc, q)
-        for attempt in range(3):
+        for attempt in range(RETRIES):
             try:
                 code, body = http_get(url)
                 got, count, total = parse(body, code, kind, gu)
                 break
             except ApiError as e:
-                if e.fatal or attempt == 2:
+                if e.fatal or attempt == RETRIES - 1:
                     raise
-                time.sleep(1.5 * (attempt + 1))
+                time.sleep(min(60, WAIT * 2 ** attempt))
         rows += got
         seen += count
         if count == 0 or seen >= total:
@@ -140,7 +142,7 @@ def main(path):
         except ApiError as e:
             raise ApiError("%s %s %s: %s" % (GU[g], KIND[k], ym, e), e.fatal) from None
 
-    ex = ThreadPoolExecutor(4)
+    ex = ThreadPoolExecutor(3)
     try:
         rows = [x for part in ex.map(one, jobs) for x in part]
     except ApiError as e:
