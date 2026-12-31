@@ -95,7 +95,6 @@ fieldset{border:0;margin:0;padding:0}
 .bath header{display:flex;flex-direction:column;align-items:flex-start}.bath header i{width:54px;height:54px;border-radius:50%;background:var(--a);display:grid;place-items:center;margin-bottom:12px}
 .bath svg{width:36px;fill:none;stroke:var(--c);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
 .bath header strong{color:var(--a);font-size:21px;line-height:1.2;font-weight:800}.bath h3{font-size:24px;line-height:1.35;margin:4px 0 6px;font-weight:800;white-space:nowrap}.bath p{margin:0;font-weight:700}.bath header p{font-size:14px;line-height:1.5}
-.stay{margin-top:auto;padding-top:14px;color:var(--a);font-size:22px;line-height:1.25;font-weight:800;overflow-wrap:anywhere}
 .bath ol{margin:0;padding:18px 0 0;border-top:2px solid var(--k);list-style:none;counter-reset:n;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
 .bath li{counter-increment:n;position:relative;padding-inline-start:36px}.bath li::before{content:counter(n)".";position:absolute;inset-inline-start:0;top:0;font-size:22px;line-height:1.1;font-weight:800}
 .bath li b{display:block;font-size:16.5px;line-height:1.4;font-weight:800;white-space:nowrap}.bath small{font-size:12.5px}.bath li p{font-size:12.5px;line-height:1.42;color:var(--m);white-space:nowrap}.bath em{font-style:normal;color:var(--n);font-weight:800}
@@ -180,7 +179,7 @@ const BATH=[["변기에 아무것도 버리지 마세요", "화장지, 물티슈
  ["샤워 후 물기를 정리해 주세요", "환기, 미끄럼 주의", "After showering, ventilate and wipe up water. Slippery floor.", "シャワー後は換気と水気の拭き取りを。足元注意。", "淋浴后请通风并擦干水渍，小心地滑。"],
  ["부주의로 막힌 경우 수리비 {30만 원} 청구 가능", "", "Misuse may incur a {KRW 300,000} repair charge.", "不注意で詰まると、修理費{30万ウォン}を請求する場合があります。", "使用不当造成堵塞时，可能收取{30万韩元}维修费。"]];
 const mon=t=>t.replace(/\{(.*?)\}/g,'<em>$1</em>');
-const bathCard=()=>`<article class="bath ${S.set}"><div class="fr"><header><i><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M26 14h26v44H26zM26 58h68c0 18-11 30-28 32v16H36V88c-7-7-10-17-10-30z"/></svg></i><strong lang="en">TOILET GUIDE</strong><h3>화장실 이용 안내</h3><p lang="ja">トイレのご利用案内</p><p lang="zh-Hans">卫生间使用须知</p><b class="stay"></b></header><ol>${BATH.map(([a,b,e,j,z])=>`<li><b>${mon(a)}${b?` <small>(${b})</small>`:''}</b><p lang="en">${mon(e)}</p><p lang="ja">${mon(j)}</p><p lang="zh-Hans">${mon(z)}</p></li>`).join('')}</ol></div></article>`;
+const bathCard=()=>`<article class="bath ${S.set}"><div class="fr"><header><i><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M26 14h26v44H26zM26 58h68c0 18-11 30-28 32v16H36V88c-7-7-10-17-10-30z"/></svg></i><strong lang="en">TOILET GUIDE</strong><h3>화장실 이용 안내</h3><p lang="ja">トイレのご利用案内</p><p lang="zh-Hans">卫生间使用须知</p></header><ol>${BATH.map(([a,b,e,j,z])=>`<li><b>${mon(a)}${b?` <small>(${b})</small>`:''}</b><p lang="en">${mon(e)}</p><p lang="ja">${mon(j)}</p><p lang="zh-Hans">${mon(z)}</p></li>`).join('')}</ol></div></article>`;
 const NUMS=[['living','거실','원룸처럼 거실이 없으면 1로 두세요'],['bath','화장실',''],['door','현관문',''],['fall','낙상 주의가 필요한 곳','계단, 욕실 앞처럼 미끄러운 곳. 없으면 0']];
 const ITEMS=[['이름판','숙소마다 1개',()=>1],['와이파이','거실마다 1개',q=>q.living],['화장실 이용 안내','화장실마다 1개',q=>q.bath],['낙상 주의','필요한 곳마다 1개',q=>q.fall],['실내 금연','거실마다 1개',q=>q.living],['밤에는 조용히','현관문마다 1개',q=>q.door]];
 const KEY='hrun-nameplate';
@@ -237,8 +236,7 @@ function inks(){
   warn();
 }
 function warn(){$('warn').textContent=contrast(nameInk(),color().bg)<2.4?'판과 글씨 색이 비슷해서 잘 안 보입니다. 다른 색을 골라 주세요.':''}
-const stay=()=>{document.querySelectorAll('.stay').forEach(e=>{e.textContent=S.name.trim()&&S.name.trim()!=='Stay Name'?S.name.trim():'숙소 이름'})};
-const wifi=()=>{stay();$('o-wid').textContent=S.wid||'와이파이 이름';$('o-wpw').textContent=wpw||'비밀번호'};
+const wifi=()=>{$('o-wid').textContent=S.wid||'와이파이 이름';$('o-wpw').textContent=wpw||'비밀번호'};
 const SET={white:{b:'#f1f0ec',k:'#262626',i:'#262626',l:'#c8322b',t:'#b3261e'},black:{b:'#1f1f1f',k:'#ffffff',i:'#ffffff',t:'#c9c9c9'},beige:{b:'#f0e4de',k:'#2a2523',i:'#9a6f35',t:'#7d5826',e:'#c9a46a'}};
 // 와이파이 안내판 100x150mm, 300dpi
 async function wifiImage(){
@@ -279,7 +277,7 @@ function start(d){
   $('sets').innerHTML=Object.keys(SETN).map(k=>`<label><input type="radio" name="set" id="set-${k}" value="${k}"${k===S.set?' checked':''}><i style="background:${SET[k].b};color:${SET[k].l||SET[k].i}">WIFI</i><span>${SETN[k]}</span></label>`).join('');
   fonts();inks();signs();preview();
 }
-$('name').addEventListener('input',e=>{const a=lang();S.name=e.target.value;a!==lang()?fonts():names();stay();keep();preview()});
+$('name').addEventListener('input',e=>{const a=lang();S.name=e.target.value;a!==lang()?fonts():names();keep();preview()});
 for(const k of['top','bot'])$(k).addEventListener('input',e=>{S[k]=e.target.value;keep();preview()});
 $('fonts').addEventListener('change',e=>{S[lang()]=+e.target.value;keep();preview()});
 $('colors').addEventListener('change',e=>{S.color=e.target.value;keep();inks();preview()});
