@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>에이치런 컨설팅 무료서비스</title>
+<meta name="claude:search" content="에이치런 컨설팅 무료서비스의 신청 페이지. 숙소 현관 이름판의 글씨체, 판 색상, 글씨 색상을 고르는 페이지. 이름을 입력하고 글씨체와 색(빨강, 검정, 화이트, 베이지)을 누르면 아크릴 이름판이 바로 바뀌어 보인다. 어울리는 실내 안내판 5종을 함께 보여 주고, 신청서 복사와 이미지 저장이 된다. 거실, 화장실, 현관문 수를 넣으면 안내판 수량이 자동으로 계산되어 신청서로 복사된다. 간판 디자인 선택기, 사인 미리보기.">
+<meta name="robots" content="noindex">
+<meta name="description" content="숙소 이름판과 안내판을 직접 고르고 신청하세요. 제작비·배송비 모두 무료입니다.">
+<meta property="og:title" content="에이치런 컨설팅 무료서비스">
+<meta property="og:description" content="숙소 이름판·안내판 신청, 제작비·배송비 무료">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@600&family=Caveat:wght@700&family=East+Sea+Dokdo&family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Jua&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&family=Pacifico&family=Playfair+Display:wght@700&family=Noto+Sans+JP&family=Noto+Sans+SC&family=Yellowtail&display=swap">
+<style>
+@font-face{font-family:NanumSquare;font-weight:400 700;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@kfonts/nanum-square@0.2.0/NanumSquareB.woff2) format('woff2')}
+@font-face{font-family:NanumSquare;font-weight:800;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@kfonts/nanum-square@0.2.0/NanumSquareEB.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171615);--ink:light-dark(#1f1d1c,#f3f0ed);--mute:light-dark(#625c58,#b5aea9);--line:light-dark(#d9d4d0,#45403d);--red:light-dark(#961e28,#f08a90);--wall:light-dark(#b7b0a8,#5b5550)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2{line-height:1.2;margin:0}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr)}
+.stage{background:var(--wall);display:grid;place-items:center;padding:clamp(20px,4vw,64px);min-height:min(78vh,720px)}
+canvas{width:100%;max-width:760px;aspect-ratio:3/2;filter:drop-shadow(0 3px 3px #0005) drop-shadow(0 18px 24px #0004)}
+.ctl{padding:clamp(20px,3vw,40px);display:grid;gap:22px;align-content:center}
+.ctl h2{font-size:26px}.sz{margin:4px 0 0;color:var(--mute)}
+.hd{background:#961e28;color:#fff;padding:18px clamp(16px,4vw,64px);display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline}.hd h1{font-size:clamp(24px,3.4vw,34px)}.hd p{margin:0;font-size:16px}.hd .free{margin-inline-start:auto;background:#fff;color:#961e28;font-weight:700;padding:4px 14px;border-radius:99px}@media(max-width:600px){.hd .free{margin-inline-start:0}}
+label.t,legend{font-weight:600;padding:0;margin-bottom:8px;display:block}
+input[type=text],input[type=tel]{width:100%;min-height:48px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:transparent;font-size:17px}
+fieldset{border:0;margin:0;padding:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.opts label{position:relative;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:76px;display:grid;align-content:center;gap:2px}
+.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts label:has(:checked){border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.opts label:has(:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+.opts b{font-weight:400;font-size:26px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opts span{font-size:14px;color:var(--mute)}
+.sw{grid-template-columns:repeat(4,minmax(0,1fr))}
+#inks{grid-template-columns:repeat(5,minmax(0,1fr))}#inks label{min-height:0}#inks i{height:30px}#inks span{white-space:nowrap;font-size:13px}
+.sw label{padding:8px 4px;text-align:center}
+.sw i{display:block;height:40px;border-radius:6px;border:1px solid #0003}
+.sw span{color:var(--ink)}
+#warn{margin:8px 0 0;font-size:15px;color:var(--red);font-weight:600}#warn:empty{display:none}
+.tx{display:grid;gap:10px}.tx label{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:8px}
+.act{display:flex;flex-wrap:wrap;gap:8px}
+.act button,.act a{min-height:48px;display:inline-flex;align-items:center;text-decoration:none;padding:0 20px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:600}
+.act .pri{background:#961e28;border-color:#961e28;color:#fff}
+#msg{margin:0;min-height:24px;font-size:15px;color:var(--mute);flex-basis:100%}
+@media(min-width:861px){.stage{place-items:start center}canvas{position:sticky;top:max(24px,calc(50vh - 220px))}}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.stage{min-height:0;position:sticky;top:0;z-index:2;padding:16px}canvas{max-width:400px}}
+</style>
+<header class="hd"><h1>에이치런 컨설팅 무료서비스</h1><p>숙소 이름판·안내판 신청</p><p class="free">제작비·배송비 모두 무료</p></header>
+<main>
+  <div class="stage"><canvas id="cv" width="1134" height="756" role="img" aria-label="이름판 미리보기"></canvas></div>
+  <div class="ctl">
+    <div><h2>숙소 이름판 고르기</h2><p class="sz">크기 가로 30 × 세로 20cm</p></div>
+    <fieldset><legend>이름판 문구</legend><div class="tx"><label>위 문구<input type="text" id="top" maxlength="40" autocomplete="off" placeholder="비워 두면 안 나옵니다"></label><label>숙소 이름<input type="text" id="name" maxlength="24" autocomplete="off" placeholder="한글이나 영문으로 적어 주세요"></label><label>아래 문구<input type="text" id="bot" maxlength="40" autocomplete="off" placeholder="비워 두면 안 나옵니다"></label></div></fieldset>
+    <fieldset><legend>글씨체</legend><div class="opts" id="fonts"></div></fieldset>
+    <fieldset><legend>판 색상</legend><div class="opts sw" id="colors"></div></fieldset>
+    <fieldset><legend>글씨 색상</legend><div class="opts sw" id="inks"></div><p id="warn" aria-live="polite"></p></fieldset>
+    <div class="act"><a class="pri" href="#order">수량 넣고 신청하기</a><button id="save" hidden>이미지 저장</button><p id="msg" aria-live="polite"></p></div>
+  </div>
+</main>
+<style>
+.set{padding:clamp(28px,4vw,56px) clamp(16px,4vw,64px);max-width:1500px;margin:auto}
+.set h2{font-size:26px}
+.set>p{margin:6px 0 20px;color:var(--mute)}
+.sc{max-width:560px;margin-bottom:20px}#sets{grid-template-columns:repeat(3,minmax(0,1fr))}#sets i{display:grid;place-items:center;font:600 15px Barlow,sans-serif}
+.wf{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:end;margin-bottom:20px;max-width:900px}
+.wf button{min-height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:600}
+.wf p{margin:0;font-size:15px;color:var(--mute);grid-column:1/-1}.wf p:empty{display:none}
+.s dl{margin:0;display:grid;gap:2px}.s dt{font-size:12px;color:var(--m)}.s dd{margin:0 0 8px;font-weight:700;font-size:18px;line-height:1.3;overflow-wrap:anywhere;word-break:break-all}
+#signs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.s{--b:#f1f0ec;--k:#262626;--i:#262626;--l:#c8322b;--m:#4a4a4a;background:var(--b);color:var(--k);border:1px solid #0002;border-radius:18px;padding:28px 12px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;aspect-ratio:2/3;font-family:NanumSquare,"Noto Sans KR",sans-serif;position:relative}
+.s.black{--b:#1f1f1f;--k:#fff;--i:#fff;--l:transparent;--m:#dcdcdc}
+.s.beige{--b:#f0e4de;--k:#2a2523;--i:#9a6f35;--l:transparent;--m:#574a43}
+.s.beige::after{content:"";position:absolute;inset:7px;border:1px solid #c9a46a;border-radius:12px}
+.s svg{width:27%;height:auto;margin-top:5%;stroke:var(--i);color:var(--i);fill:none;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.s h3{margin:0;font:800 28px/1.1 NanumSquare,"Noto Sans KR",sans-serif;letter-spacing:.03em}
+.s hr{width:70px;height:3px;border:0;margin:0;background:var(--l)}
+.s.black hr,.s.beige hr{display:none}
+.s b{font-size:17px;line-height:1.4}
+.s p{margin:0;font-size:14px;line-height:1.5;color:var(--m)}
+.s .g{margin-top:14px;font-weight:700}.s [lang=ja]{font-family:'Noto Sans JP','Noto Sans KR',sans-serif}.s [lang=zh-Hans]{font-family:'Noto Sans SC','Noto Sans KR',sans-serif}.s dl.w dt{font-size:15px}.s dl.w dd{font-size:26px;margin-bottom:16px}
+.s div{margin:auto 0;display:grid;gap:3px;width:100%}.s b,.s p,.s h3{white-space:nowrap}
+.bath{--b:#f1f0ec;--k:#262626;--m:#3d3d3d;--a:#a81f2a;--c:#fff;--n:#c8322b;background:var(--b);color:var(--k);border:1px solid #0002;padding:16px;font-family:NanumSquare,"Noto Sans KR",sans-serif;display:grid}
+.bath.black{--b:#1f1f1f;--k:#fff;--m:#e2e2e2;--a:#fff;--c:#1f1f1f;--n:#ff9d96}.bath.beige{--b:#f0e4de;--k:#2a2523;--m:#4a3f39;--a:#8a6330;--n:#a3341f}
+.fr{border:7px solid var(--a);border-radius:30px;padding:20px;display:grid;gap:18px}
+.bath header{display:flex;flex-direction:column;align-items:flex-start}.bath header i{width:54px;height:54px;border-radius:50%;background:var(--a);display:grid;place-items:center;margin-bottom:12px}
+.bath svg{width:36px;fill:none;stroke:var(--c);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.bath header strong{color:var(--a);font-size:21px;line-height:1.2;font-weight:800}.bath h3{font-size:24px;line-height:1.35;margin:4px 0 6px;font-weight:800;white-space:nowrap}.bath p{margin:0;font-weight:700}.bath header p{font-size:14px;line-height:1.5}
+.stay{margin-top:auto;padding-top:14px;color:var(--a);font-size:22px;line-height:1.25;font-weight:800;overflow-wrap:anywhere}
+.bath ol{margin:0;padding:18px 0 0;border-top:2px solid var(--k);list-style:none;counter-reset:n;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.bath li{counter-increment:n;position:relative;padding-inline-start:36px}.bath li::before{content:counter(n)".";position:absolute;inset-inline-start:0;top:0;font-size:22px;line-height:1.1;font-weight:800}
+.bath li b{display:block;font-size:16.5px;line-height:1.4;font-weight:800;white-space:nowrap}.bath small{font-size:12.5px}.bath li p{font-size:12.5px;line-height:1.42;color:var(--m);white-space:nowrap}.bath em{font-style:normal;color:var(--n);font-weight:800}
+.bath [lang=ja]{font-family:'Noto Sans JP','Noto Sans CJK JP',sans-serif}.bath [lang=zh-Hans]{font-family:'Noto Sans SC','Noto Sans CJK SC',sans-serif}
+@media(min-width:800px){.bath{grid-column:span 2}.fr{grid-template-columns:190px minmax(0,1fr)}.bath ol{padding:0 0 0 20px;border-top:0;border-inline-start:2px solid var(--k)}}
+@media(max-width:560px){.bath{padding:10px}.fr{padding:16px 14px;border-width:5px}.bath li{padding-inline-start:28px}.bath small{display:block}}
+#signs{grid-auto-flow:dense}
+</style>
+<section class="set"><h2>같이 쓰는 실내 안내판</h2><p>크기 가로 10 × 세로 15cm, 화장실용은 가로 21 × 세로 15cm. 이름판 색과 상관없이 따로 고를 수 있습니다.</p>
+<fieldset class="sc"><legend>안내판 색상</legend><div class="opts sw" id="sets"></div></fieldset>
+<div class="wf"><div><label class="t" for="wid">와이파이 이름 (ID)</label><input type="text" id="wid" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: SUNNY_5G"></div>
+<div><label class="t" for="wpw">와이파이 비밀번호</label><input type="text" id="wpw" maxlength="63" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="대소문자 그대로"></div>
+<button id="wsave" hidden>와이파이 안내판 저장</button><p id="wmsg" aria-live="polite"></p></div>
+<div id="signs"></div></section>
+<style>
+.ord{background:light-dark(#f3ece8,#221f1d);scroll-margin-top:0}
+.ord .in{max-width:1500px;margin:auto;padding:clamp(28px,4vw,56px) clamp(16px,4vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:start}
+.ord h2{font-size:26px;margin-bottom:6px}
+.ord p{margin:0;color:var(--mute)}
+.n{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.n label{font-weight:600}.n small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.n span{display:flex;flex:none}
+.n button,.n input{width:44px;height:44px;border:1px solid var(--line);background:var(--bg);text-align:center;font-size:18px;padding:0;border-radius:0;appearance:textfield;-moz-appearance:textfield}
+.n input{width:52px;border-inline:0;font-weight:700}.n input::-webkit-inner-spin-button{appearance:none}
+.n button{cursor:pointer}.n button:first-child{border-radius:10px 0 0 10px}.n button:last-child{border-radius:0 10px 10px 0}
+.q{width:100%;border-collapse:collapse;margin:0 0 18px}
+.q th,.q td{text-align:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.q thead th{font-size:14px;color:var(--mute);font-weight:400}
+.q td:nth-child(2){color:var(--mute);font-size:15px}
+.q th:last-child,.q td:last-child{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.q .z{opacity:.5}.q tfoot td{font-weight:700;font-size:20px;color:var(--ink);border:0}
+.ord .act{margin-top:14px}.me{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.me .wide{grid-column:1/-1;display:grid;gap:8px}.me .wide .t{margin:0}
+.pv{margin-top:14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.pv summary{min-height:48px;padding:12px 14px;cursor:pointer;font-weight:600}.pv div{padding:0 14px 14px;display:grid;gap:6px}.pv p{font-size:15px}
+.ag{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;font-weight:600}.ag input{width:22px;height:22px;flex:none;accent-color:#961e28}
+#done{border:2px solid #961e28;border-radius:12px;padding:20px;margin-top:16px;background:var(--bg)}#done h3{margin:0 0 6px;font-size:21px}
+@media(max-width:860px){.ord .in{grid-template-columns:minmax(0,1fr)}.ord{scroll-margin-top:290px}}
+</style>
+<section class="ord" id="order"><div class="in">
+<div><h2>수량 계산</h2><p>숙소에 있는 개수를 넣으면 안내판 수량이 자동으로 정해집니다.</p>
+<div id="nums"></div></div>
+<div><h2>신청 내용</h2>
+<table class="q"><thead><tr><th>종류</th><th>기준</th><th>수량</th></tr></thead><tbody id="qb"></tbody><tfoot><tr><td colspan="2">합계</td><td id="sum"></td></tr></tfoot></table>
+<div class="me"><div><label class="t" for="who">신청하는 분 이름</label><input type="text" id="who" maxlength="30" autocomplete="name" placeholder="홍길동"></div><div><label class="t" for="tel">전화번호</label><input type="tel" id="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000"></div>
+<div class="wide"><label class="t" for="addr">배송 주소</label><input type="text" id="addr" maxlength="120" autocomplete="street-address" placeholder="도로명 주소 (예: 서울 중구 명동길 00)"><input type="text" id="addr2" maxlength="80" autocomplete="off" aria-label="상세 주소" placeholder="상세 주소 (동·호수, 층)"></div></div>
+<input type="text" id="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<details class="pv"><summary>개인정보 수집·이용 안내 보기</summary><div>
+<p><b>수집하는 정보:</b> 이름, 전화번호, 배송 주소, 숙소 이름, 와이파이 이름·비밀번호</p>
+<p><b>이용 목적:</b> 이름판·안내판 제작, 배송, 신청 관련 연락</p>
+<p><b>전달 대상:</b> 제작 업체와 택배사에 제작·배송에 필요한 정보만 전달합니다.</p>
+<p><b>보관 기간:</b> 배송 완료 후 1년까지 보관한 뒤 파기합니다.</p>
+<p><b>동의 거부:</b> 동의하지 않을 수 있으며, 이 경우 신청이 어렵습니다.</p></div></details>
+<label class="ag"><input type="checkbox" id="agree"><span>개인정보 수집·이용에 동의합니다. (필수)</span></label>
+<div class="act"><a class="pri" id="mail" target="_blank" rel="noopener" href="https://mail.google.com/">메일로 신청하기</a><button id="copy">신청서 복사</button><p id="how" style="flex-basis:100%;font-size:15px">Gmail 창이 열리면 <b>보내기</b>를 눌러 주세요. Gmail을 쓰지 않으면 신청서를 복사해 <b id="to"></b> 으로 보내 주세요.</p><p id="omsg" aria-live="polite" style="flex-basis:100%"></p></div><div id="done" tabindex="-1" hidden><h3>신청이 접수됐습니다</h3><p id="donet"></p></div></div>
+</div></section>
+<footer class="ft"><p>주식회사 에이치런 · <a href="mailto:ria@hrun.kr">ria@hrun.kr</a> · <a href="https://hrun.kr/">hrun.kr</a></p></footer>
+<style>.ft{padding:22px clamp(16px,4vw,64px);font-size:14px;color:var(--mute)}.ft p{margin:0}.ft a{color:inherit}</style>
+<script>
+{
+const $=i=>document.getElementById(i);
+const COLORS=[
+ {id:'red',n:'빨강',bg:'#961e28',name:'#fbf4f1',sm:'#fbf4f1'},
+ {id:'black',n:'검정',bg:'#1f1f1f',name:'#f7f1ee',sm:'#f7f1ee'},
+ {id:'white',n:'화이트',bg:'#f1f0ec',name:'#262626',sm:'#262626'},
+ {id:'beige',n:'베이지',bg:'#f0e4de',name:'#9a6f35',sm:'#4a3c33'}];
+const INKS=[{id:'auto',n:'추천'},
+ {id:'white',n:'화이트',c:'#fbf4f1'},{id:'cream',n:'크림',c:'#f3dfb4'},{id:'black',n:'검정',c:'#262626'},{id:'gray',n:'그레이',c:'#8c8782'},{id:'gold',n:'골드',c:'#b0803c'},{id:'mustard',n:'머스터드',c:'#e0a526'},{id:'orange',n:'오렌지',c:'#d9622b'},{id:'red',n:'빨강',c:'#961e28'},{id:'pink',n:'핑크',c:'#eba9ad'},{id:'brown',n:'브라운',c:'#5e3a26'},{id:'green',n:'그린',c:'#1f4a3d'},{id:'sky',n:'하늘',c:'#9cc3dc'},{id:'blue',n:'블루',c:'#2456a6'},{id:'navy',n:'네이비',c:'#1c2b4a'}];
+// tilt: 기울기(도), max: 가장 큰 글자 크기
+const FONTS={
+ en:[{f:'Yellowtail',w:400,n:'필기체',tilt:-6,max:230},{f:'Pacifico',w:400,n:'둥근 필기체',tilt:-4,max:180},{f:'Caveat',w:700,n:'손글씨',tilt:-4,max:250},{f:'Playfair Display',w:700,n:'클래식',tilt:0,max:170},{f:'Barlow',w:600,n:'모던',tilt:0,max:170}],
+ ko:[{f:'Nanum Pen Script',w:400,n:'펜 손글씨',tilt:-4,max:260},{f:'East Sea Dokdo',w:400,n:'붓글씨',tilt:-4,max:270},{f:'Gowun Batang',w:700,n:'명조',tilt:0,max:180},{f:'Jua',w:400,n:'둥근 글씨',tilt:0,max:190},{f:'Noto Sans KR',w:700,n:'고딕',tilt:0,max:170}]};
+const SETN={white:'화이트+레드',black:'검정',beige:'베이지+골드'};
+const SIGNS=[
+ ['WIFI','<path d="M12 48a68 68 0 0 1 96 0M29 66a44 44 0 0 1 62 0M45 83a21 21 0 0 1 30 0"/><circle cx="60" cy="98" r="4" fill="currentColor"/>','',''],
+ ['BATH'],
+ ['WATCH YOUR STEP','<circle cx="36" cy="26" r="9" fill="currentColor" stroke-width="3"/><path d="M42 44l14 28" stroke-width="13"/><path d="M44 46l24-8 12-14M40 48l-18 12-2 18M12 106h96"/><path d="M56 74l24-6 22-14M56 74l22 14 24-4" stroke-width="9"/>','낙상 주의','Slippery floor','낙상 사고에 대해 호스트는 책임지지 않습니다',['小心地滑', '足元注意', 'The host is not responsible for falls', '如发生滑倒摔伤，房东概不负责', '転倒事故について、ホストは責任を負いません']],
+ ['NO SMOKING','<circle cx="60" cy="60" r="50"/><path d="M28 66h48v12H28zM85 66v12M84 56c0-8-10-6-10-14 0-5 4-7 4-11" stroke-width="5"/><path d="M25 25l70 70"/>','실내 금연','No smoking indoors','전자담배 포함',['室内禁止吸烟', '室内禁煙', 'E-cigarettes included', '包括电子烟', '電子タバコを含む']],
+ ['QUIET HOURS','<path d="M14 48h18l26-22v68L32 72H14zM76 48l26 26M102 48L76 74"/>','21:00 – 08:00 밤에는 조용히 해 주세요','Please keep quiet at night','이웃이 함께 사는 건물입니다',['夜间请保持安静', '夜間はお静かに', 'Neighbors live in this building', '本楼有邻居居住', '近隣の方が住んでいます']]];
+// 화장실 이용 안내 (가로 21 × 세로 15cm). {…}는 강조하는 금액
+const BATH=[["변기에 아무것도 버리지 마세요", "화장지, 물티슈, 생리대는 휴지통에", "Nothing in the toilet, not even toilet paper. Please use the bin.", "紙も流さず、すべてゴミ箱へ捨ててください。", "请勿向马桶丢任何东西，厕纸也请扔进垃圾桶。"],
+ ["막히면 물을 다시 내리지 마세요", "바로 호스트에게 메시지", "If blocked, do not flush again. Message your host right away.", "詰まったら再度流さず、すぐホストへご連絡ください。", "堵塞时请勿再次冲水，请立即联系房东。"],
+ ["겨울에는 물을 한 방울씩 틀어 두세요", "12월~1월 동파 방지", "Dec–Jan: keep the tap dripping so the pipes do not freeze.", "12月〜1月は凍結防止のため、水を少し出したままに。", "12月至1月请让水龙头保持滴水，防止水管冻裂。"],
+ ["샤워 후 물기를 정리해 주세요", "환기, 미끄럼 주의", "After showering, ventilate and wipe up water. Slippery floor.", "シャワー後は換気と水気の拭き取りを。足元注意。", "淋浴后请通风并擦干水渍，小心地滑。"],
+ ["부주의로 막힌 경우 수리비 {30만 원} 청구 가능", "", "Misuse may incur a {KRW 300,000} repair charge.", "不注意で詰まると、修理費{30万ウォン}を請求する場合があります。", "使用不当造成堵塞时，可能收取{30万韩元}维修费。"]];
+const mon=t=>t.replace(/\{(.*?)\}/g,'<em>$1</em>');
+const bathCard=()=>`<article class="bath ${S.set}"><div class="fr"><header><i><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M26 14h26v44H26zM26 58h68c0 18-11 30-28 32v16H36V88c-7-7-10-17-10-30z"/></svg></i><strong lang="en">TOILET GUIDE</strong><h3>화장실 이용 안내</h3><p lang="ja">トイレのご利用案内</p><p lang="zh-Hans">卫生间使用须知</p><b class="stay"></b></header><ol>${BATH.map(([a,b,e,j,z])=>`<li><b>${mon(a)}${b?` <small>(${b})</small>`:''}</b><p lang="en">${mon(e)}</p><p lang="ja">${mon(j)}</p><p lang="zh-Hans">${mon(z)}</p></li>`).join('')}</ol></div></article>`;
+const NUMS=[['living','거실','원룸처럼 거실이 없으면 1로 두세요'],['bath','화장실',''],['door','현관문',''],['fall','낙상 주의가 필요한 곳','계단, 욕실 앞처럼 미끄러운 곳. 없으면 0']];
+const ITEMS=[['이름판','숙소마다 1개',()=>1],['와이파이','거실마다 1개',q=>q.living],['화장실 이용 안내','화장실마다 1개',q=>q.bath],['낙상 주의','필요한 곳마다 1개',q=>q.fall],['실내 금연','거실마다 1개',q=>q.living],['밤에는 조용히','현관문마다 1개',q=>q.door]];
+const KEY='hrun-nameplate';
+let S={name:'Stay Name',en:0,ko:0,color:'red',ink:'auto',top:'A HOUSE WHERE JOURNEYS BEGIN',bot:'GUEST HOUSE',wid:'',set:'white',who:'',tel:'',addr:'',addr2:'',q:{living:1,bath:1,door:1,fall:0}},wpw='',dl=null,job=0;
+
+const lang=()=>/[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(S.name)?'ko':'en';
+const font=()=>FONTS[lang()][S[lang()]];
+const color=()=>COLORS.find(c=>c.id===S.color);
+const ink=()=>INKS.find(c=>c.id===S.ink);
+const nameInk=()=>ink().c||color().name,smallInk=nameInk; // 작은 문구는 이름과 항상 같은 색
+const lum=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+const contrast=(a,b)=>{const[x,y]=[lum(a),lum(b)].sort((p,q)=>q-p);return(x+.05)/(y+.05)};
+const shown=()=>S.name.trim()||'Stay Name';
+const say=t=>{$('msg').textContent=t};
+
+async function paint(cv,k){
+  const f=font(),c=color(),ni=nameInk(),si=smallInk(),name=shown(),x=cv.getContext('2d');
+  const nf=s=>`${f.w} ${s}px "${f.f}","Noto Sans KR",sans-serif`,sf='600 34px Barlow,"Noto Sans KR",sans-serif';
+  try{await Promise.all([document.fonts.load(nf(60),name),document.fonts.load(sf,S.top+S.bot+'A')])}catch{}
+  return ()=>{
+    x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,1134,756);
+    x.fillStyle=c.bg;x.beginPath();x.roundRect(0,0,1134,756,56);x.fill();
+    x.textAlign='center';x.textBaseline='alphabetic';
+    x.fillStyle=si;x.font=sf;
+    if('letterSpacing' in x)x.letterSpacing='1.4px';
+    x.fillText(S.top,567,118,960);x.fillText(S.bot,567,662,960);
+    if('letterSpacing' in x)x.letterSpacing='0px';
+    let s=f.max;x.font=nf(s);const w=x.measureText(name).width;
+    if(w>900){s=Math.max(40,s*900/w);x.font=nf(s)}
+    const m=x.measureText(name);
+    x.save();x.translate(567,378);x.rotate(f.tilt*Math.PI/180);x.fillStyle=ni;
+    x.fillText(name,0,(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);x.restore();
+  };
+}
+async function preview(){
+  const j=++job,d=await paint($('cv'),1);if(j===job)d();
+  $('cv').setAttribute('aria-label',`이름판 미리보기: ${shown()}, ${font().n}, 판 ${color().n}, 글씨 ${ink().n}`);
+}
+function fonts(){
+  const L=lang();
+  $('fonts').innerHTML=FONTS[L].map((f,i)=>`<label><input type="radio" name="font" id="font-${L}-${i}" value="${i}"${i===S[L]?' checked':''}><b style="font-family:'${f.f}','Noto Sans KR';font-weight:${f.w}"></b><span>${f.n}</span></label>`).join('');
+  names();
+}
+const names=()=>document.querySelectorAll('#fonts b').forEach(b=>{b.textContent=shown()});
+function signs(){
+  $('signs').innerHTML=SIGNS.map(([t,i,k,e,m,x])=>t==='BATH'?bathCard():`<article class="s ${S.set}"><svg viewBox="0 0 120 120" aria-hidden="true">${i}</svg><h3>${t}</h3><hr>${k?`<div><b>${k}</b><p>${e}</p><p lang="zh-Hans">${x[0]}</p><p lang="ja">${x[1]}</p><p class="g">${m}</p><p>${x[2]}</p><p lang="zh-Hans">${x[3]}</p><p lang="ja">${x[4]}</p></div>`:'<div><dl class="w"><dt>ID</dt><dd id="o-wid"></dd><dt>PASSWORD</dt><dd id="o-wpw"></dd></dl></div>'}</article>`).join('');
+  wifi();fit();
+}
+function fit(){
+  document.querySelectorAll('.s b,.s p,.s h3,.bath li b,.bath li p').forEach(e=>{e.style.fontSize='';const w=e.clientWidth;if(e.scrollWidth>w)e.style.fontSize=Math.floor(parseFloat(getComputedStyle(e).fontSize)*w/e.scrollWidth*10)/10-.1+'px'});
+}
+function inks(){
+  $('inks').innerHTML=INKS.map(c=>`<label><input type="radio" name="ink" id="ink-${c.id}" value="${c.id}"${c.id===S.ink?' checked':''}><i style="background:${c.c||color().name}"></i><span>${c.n}</span></label>`).join('');
+  warn();
+}
+function warn(){$('warn').textContent=contrast(nameInk(),color().bg)<2.4?'판과 글씨 색이 비슷해서 잘 안 보입니다. 다른 색을 골라 주세요.':''}
+const stay=()=>{document.querySelectorAll('.stay').forEach(e=>{e.textContent=S.name.trim()&&S.name.trim()!=='Stay Name'?S.name.trim():'숙소 이름'})};
+const wifi=()=>{stay();$('o-wid').textContent=S.wid||'와이파이 이름';$('o-wpw').textContent=wpw||'비밀번호'};
+const SET={white:{b:'#f1f0ec',k:'#262626',i:'#262626',l:'#c8322b',t:'#b3261e'},black:{b:'#1f1f1f',k:'#ffffff',i:'#ffffff',t:'#c9c9c9'},beige:{b:'#f0e4de',k:'#2a2523',i:'#9a6f35',t:'#7d5826',e:'#c9a46a'}};
+// 와이파이 안내판 100x150mm, 300dpi
+async function wifiImage(){
+  const p=SET[S.set],v=document.createElement('canvas');v.width=1181;v.height=1772;
+  const x=v.getContext('2d'),k=1181/454,ko='NanumSquare,"Noto Sans KR","Noto Sans SC","Noto Sans JP",sans-serif';
+  try{await Promise.all([document.fonts.load('800 50px NanumSquare','WIFI'),document.fonts.load(`800 30px ${ko}`,S.wid+wpw),document.fonts.load(`400 17px ${ko}`,'와이파이')])}catch{}
+  x.scale(k,k);x.fillStyle=p.b;x.beginPath();x.roundRect(0,0,454,681,36);x.fill();
+  if(p.e){x.strokeStyle=p.e;x.lineWidth=2;x.beginPath();x.roundRect(15,15,424,651,24);x.stroke()}
+  x.save();x.translate(157,48);x.scale(140/120,140/120);x.strokeStyle=x.fillStyle=p.i;x.lineWidth=7;x.lineCap='round';
+  x.stroke(new Path2D('M12 48a68 68 0 0 1 96 0M29 66a44 44 0 0 1 62 0M45 83a21 21 0 0 1 30 0'));
+  x.beginPath();x.arc(60,98,7.5,0,7);x.fill();x.restore();
+  x.textAlign='center';const T=(t,y,f,c)=>{x.font=f;x.fillStyle=c;x.fillText(t,227,y)};
+  T('WIFI',258,'800 50px NanumSquare,sans-serif',p.k);
+  if(p.l){x.fillStyle=p.l;x.fillRect(152,286,150,5)}
+  const big=(t,y)=>{let z=32;x.font=`800 ${z}px ${ko}`;const w=x.measureText(t).width;if(w>380)z=z*380/w;T(t,y,`800 ${z}px ${ko}`,p.k)};
+  T('ID',385,`400 17px ${ko}`,p.t);big(S.wid,423);T('PASSWORD',479,`400 17px ${ko}`,p.t);big(wpw,517);
+  T('와이파이 · 无线网络 · ワイファイ',595,`400 17px ${ko}`,p.k);
+  return new Promise(r=>v.toBlob(r,'image/png'));
+}
+const total=()=>ITEMS.reduce((a,i)=>a+i[2](S.q),0);
+function qty(){
+  $('qb').innerHTML=ITEMS.map(([n,b,c])=>`<tr class="${c(S.q)?'':'z'}"><td>${n}</td><td>${b}</td><td>${c(S.q)}개</td></tr>`).join('');
+  $('sum').textContent=total()+'개';
+}
+function setN(k,v){S.q[k]=Math.min(30,Math.max(0,Math.floor(+v)||0));keep();qty()}
+function keep(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
+function start(d){
+  let o=d&&d.color?d:null;
+  if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
+  if(o){for(const k in S.q)if(Number.isInteger(o.q?.[k])&&o.q[k]>=0&&o.q[k]<=30)S.q[k]=o.q[k];
+    for(const k of['name','top','bot','wid','who','tel','addr','addr2'])if(typeof o[k]==='string')S[k]=o[k];
+    for(const k of['en','ko'])if(FONTS[k][o[k]])S[k]=o[k];
+    if(COLORS.some(c=>c.id===o.color))S.color=o.color;if(INKS.some(c=>c.id===o.ink))S.ink=o.ink;S.set=SETN[o.set]?o.set:SETN[o.color]?o.color:'white'}
+  $('name').value=S.name;$('top').value=S.top;$('bot').value=S.bot;$('wid').value=S.wid;$('who').value=S.who;$('tel').value=S.tel;$('addr').value=S.addr;$('addr2').value=S.addr2;
+  $('nums').innerHTML=NUMS.map(([k,n,h])=>`<div class="n"><label for="n-${k}">${n} 수${h?`<small>${h}</small>`:''}</label><span><button data-k="${k}" data-d="-1" aria-label="${n} 줄이기">−</button><input type="number" inputmode="numeric" min="0" max="30" id="n-${k}" data-k="${k}" value="${S.q[k]}"><button data-k="${k}" data-d="1" aria-label="${n} 늘리기">+</button></span></div>`).join('').replace('낙상 주의가 필요한 곳 수','낙상 주의가 필요한 곳');
+  qty();
+  $('colors').innerHTML=COLORS.map(c=>`<label><input type="radio" name="color" id="color-${c.id}" value="${c.id}"${c.id===S.color?' checked':''}><i style="background:${c.bg}"></i><span>${c.n}</span></label>`).join('');
+  $('sets').innerHTML=Object.keys(SETN).map(k=>`<label><input type="radio" name="set" id="set-${k}" value="${k}"${k===S.set?' checked':''}><i style="background:${SET[k].b};color:${SET[k].l||SET[k].i}">WIFI</i><span>${SETN[k]}</span></label>`).join('');
+  fonts();inks();signs();preview();
+}
+$('name').addEventListener('input',e=>{const a=lang();S.name=e.target.value;a!==lang()?fonts():names();stay();keep();preview()});
+for(const k of['top','bot'])$(k).addEventListener('input',e=>{S[k]=e.target.value;keep();preview()});
+$('fonts').addEventListener('change',e=>{S[lang()]=+e.target.value;keep();preview()});
+$('colors').addEventListener('change',e=>{S.color=e.target.value;keep();inks();preview()});
+$('sets').addEventListener('change',e=>{S.set=e.target.value;keep();signs()});
+$('inks').addEventListener('change',e=>{S.ink=e.target.value;keep();warn();preview()});
+$('wid').addEventListener('input',e=>{S.wid=e.target.value;keep();wifi()});
+$('wpw').addEventListener('input',e=>{wpw=e.target.value;wifi()}); // 비밀번호는 저장하지 않음
+$('wsave').onclick=async()=>{
+  const m=t=>{$('wmsg').textContent=t};
+  if(!S.wid.trim()||!wpw.trim())return m('와이파이 이름과 비밀번호를 모두 적어 주세요.');
+  m('이미지 만드는 중…');
+  try{await dl.save({filename:`와이파이_${shown().replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'숙소'}.png`,data:await wifiImage()});m('저장했습니다. 가로 10 × 세로 15cm 인쇄 크기입니다.')}
+  catch(e){m(e&&e.code==='declined'?'저장을 취소했습니다.':'저장하지 못했습니다. 화면을 캡처해 주세요.')}
+};
+$('nums').addEventListener('click',e=>{const d=e.target.dataset;if(!d.d)return;setN(d.k,S.q[d.k]+ +d.d);$('n-'+d.k).value=S.q[d.k]});
+$('nums').addEventListener('input',e=>setN(e.target.dataset.k,e.target.value));
+$('nums').addEventListener('change',e=>{e.target.value=S.q[e.target.dataset.k]});
+$('who').addEventListener('input',e=>{S.who=e.target.value;keep()});
+for(const k of['addr','addr2'])$(k).addEventListener('input',e=>{S[k]=e.target.value;keep()});
+const telOk=()=>/^0\d{8,10}$/.test(S.tel.replace(/\D/g,''));
+$('tel').addEventListener('input',e=>{S.tel=e.target.value;keep()});
+$('tel').addEventListener('change',e=>{const m=e.target.value.replace(/\D/g,'').match(/^(02|0\d{2})(\d{3,4})(\d{4})$/);if(m){S.tel=e.target.value=m.slice(1).join('-');keep()}});
+const MAIL='ria@hrun.kr'; // 신청서를 받을 에이치런 메일
+$('to').textContent=MAIL;
+function form(){
+  const c=color(),miss=[];
+  if(!S.name.trim()||S.name.trim()==='Stay Name')miss.push('숙소 이름');
+  if(S.q.living&&!(S.wid.trim()&&wpw.trim()))miss.push('와이파이 이름·비밀번호');
+  if(!S.who.trim())miss.push('신청하는 분 이름');
+  if(!telOk())miss.push('전화번호');
+  if(S.addr.trim().length<5)miss.push('배송 주소');
+  if(!$('agree').checked)miss.push('개인정보 동의');
+  const t=`[숙소 안내판 신청]\n신청자: ${S.who.trim()||'미입력'}\n전화번호: ${S.tel.trim()||'미입력'}\n배송 주소: ${[S.addr.trim(),S.addr2.trim()].filter(Boolean).join(', ')||'미입력'}\n개인정보 동의: ${$('agree').checked?'동의':'미동의'}\n\n■ 이름판 1개 (가로 30 × 세로 20cm)\n이름: ${shown()}\n글씨체: ${font().n} (${font().f})\n판 색상: ${c.n} (${c.bg})\n글씨 색상: ${ink().n} (${nameInk()})\n위 문구: ${S.top||'없음'}\n아래 문구: ${S.bot||'없음'}\n\n■ 실내 안내판 (${SETN[S.set]}, 가로 10 × 세로 15cm, 화장실용만 가로 21 × 세로 15cm)\n${ITEMS.slice(1).filter(i=>i[2](S.q)).map(i=>`${i[0]}: ${i[2](S.q)}개`).join('\n')}\n와이파이 이름: ${S.wid||'미입력'}\n와이파이 비밀번호: ${wpw||'미입력'}\n\n거실 ${S.q.living} / 화장실 ${S.q.bath} / 현관문 ${S.q.door}\n합계: ${total()}개`;
+  return {t,m:miss.length?` 확인할 칸: ${miss.join(', ')}`:''};
+}
+// 자동 접수 주소: 안내판 신청용 Apps Script 웹 앱을 배포한 뒤 받은 주소를 넣는다. 비어 있으면 Gmail 창을 연다.
+const API='';
+const AUTO=API&&/(^|\.)hrun\.kr$|\.github\.io$/.test(location.hostname);
+if(AUTO){$('mail').textContent='신청하기';$('mail').removeAttribute('target');$('mail').href='#order';$('how').textContent='버튼을 누르면 에이치런으로 바로 접수됩니다.'}
+let sending=false,sid='';
+$('mail').onclick=async e=>{
+  const {t,m}=form();
+  if(m){e.preventDefault();$('omsg').textContent='먼저 채워 주세요.'+m;return}
+  if(!AUTO){
+    e.currentTarget.href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(MAIL)+'&su='+encodeURIComponent(`[안내판 신청] ${shown()} / ${S.who.trim()}`)+'&body='+encodeURIComponent(t);
+    $('omsg').textContent='메일 창을 열었습니다. 보내기를 눌러야 신청이 끝납니다.';return;
+  }
+  e.preventDefault();if(sending)return;
+  sending=true;sid=sid||'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);$('omsg').textContent='보내는 중…';
+  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),25000);
+  try{
+    const q=await fetch(API,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({id:sid,web:$('web').value,name:S.who.trim(),tel:S.tel.trim(),address:[S.addr.trim(),S.addr2.trim()].filter(Boolean).join(', '),stay:shown(),total:total(),agree:$('agree').checked,text:t})});
+    const o=await q.json();if(!o.ok)throw Error(o.error);
+    sid='';$('omsg').textContent='';$('donet').textContent=`${S.who.trim()}님, 신청해 주셔서 감사합니다. 확인 후 ${S.tel.trim()}로 연락드리겠습니다.`;$('done').hidden=false;$('done').focus();
+  }catch{$('omsg').textContent=`접수를 확인하지 못했습니다. 다시 누르거나, 신청서를 복사해 ${MAIL} 또는 카카오톡으로 보내 주세요.`}
+  clearTimeout(tm);sending=false;
+};
+$('copy').onclick=async()=>{
+  const {t,m}=form();
+  $('omsg').style.whiteSpace='';
+  try{await navigator.clipboard.writeText(t);$('omsg').textContent='신청서를 복사했습니다. 메일이나 카카오톡에 붙여넣어 보내 주세요.'+m}
+  catch{$('omsg').style.whiteSpace='pre-wrap';$('omsg').textContent=t}
+};
+$('save').onclick=async()=>{
+  say('이미지 만드는 중…');
+  try{
+    const k=3543/1134,v=document.createElement('canvas');v.width=3543;v.height=2362;
+    (await paint(v,k))();
+    const b=await new Promise(r=>v.toBlob(r,'image/png'));
+    await dl.save({filename:`이름판_${shown().replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'숙소'}_${color().n}.png`,data:b});
+    say('저장했습니다. 가로 30 × 세로 20cm 인쇄 크기입니다.');
+  }catch(e){say(e&&e.code==='declined'?'저장을 취소했습니다.':'저장하지 못했습니다. 화면을 캡처해 주세요.')}
+};
+const ro=new ResizeObserver(fit);ro.observe($('signs'));document.fonts.ready.then(fit);document.fonts.addEventListener?.('loadingdone',fit);
+if(!window.claude&&/^https?:/.test(location.protocol)){dl={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),9e3)}};$('save').hidden=$('wsave').hidden=false}
+window.claude?.use?.('downloads').then(d=>{dl=d;$('save').hidden=$('wsave').hidden=!d}).catch(()=>{});
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
