@@ -77,7 +77,7 @@ fieldset{border:0;margin:0;padding:0}
 .wf p{margin:0;font-size:15px;color:var(--mute);grid-column:1/-1}.wf p:empty{display:none}
 .s dl{margin:0;display:grid;gap:2px}.s dt{font-size:12px;color:var(--m)}.s dd{margin:0 0 8px;font-weight:700;font-size:18px;line-height:1.3;overflow-wrap:anywhere;word-break:break-all}
 #signs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
-.s{--b:#f1f0ec;--k:#262626;--i:#262626;--l:#c8322b;--m:#4a4a4a;background:var(--b);color:var(--k);border:1px solid #0002;--f:#a81f2a;padding:42px 28px 36px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;aspect-ratio:2/3;font-family:NanumSquare,"Noto Sans KR",sans-serif;position:relative}
+.s{--b:#f1f0ec;--k:#262626;--i:#262626;--l:#c8322b;--m:#4a4a4a;background:var(--b);color:var(--k);border:1px solid #0002;--f:#a81f2a;padding:42px 28px 36px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;aspect-ratio:7/11;font-family:NanumSquare,"Noto Sans KR",sans-serif;position:relative}
 .s.black{--b:#1f1f1f;--k:#fff;--i:#fff;--l:transparent;--m:#dcdcdc}
 .s.beige{--b:#f0e4de;--k:#2a2523;--i:#9a6f35;--l:transparent;--m:#574a43}
 .s.black{--f:#fff}.s.beige{--f:#8a6330}.s::after{content:"";position:absolute;inset:14px;border:6px solid var(--f);border-radius:28px;pointer-events:none}
@@ -86,7 +86,7 @@ fieldset{border:0;margin:0;padding:0}
 .s hr{width:70px;height:3px;border:0;margin:0;background:var(--l)}
 .s.black hr,.s.beige hr{display:none}
 .s b{font-size:17px;line-height:1.4}
-.s p{margin:0;font-size:14px;line-height:1.5;color:var(--m)}
+.s p{margin:0;font-size:15px;line-height:1.5;color:var(--m)}
 .s .g{margin-top:14px;font-weight:700}.s [lang=ja]{font-family:'Noto Sans JP','Noto Sans KR',sans-serif}.s [lang=zh-Hans]{font-family:'Noto Sans SC','Noto Sans KR',sans-serif}.s dl.w dt{font-size:15px}.s dl.w dd{font-size:26px;margin-bottom:16px}
 .s div{margin:auto 0;display:grid;gap:3px;width:100%}.s b,.s p,.s h3{white-space:nowrap}
 .bath{--b:#f1f0ec;--k:#262626;--m:#3d3d3d;--a:#a81f2a;--c:#fff;--n:#c8322b;background:var(--b);color:var(--k);border:1px solid #0002;padding:16px;font-family:NanumSquare,"Noto Sans KR",sans-serif;display:grid}
@@ -103,7 +103,7 @@ fieldset{border:0;margin:0;padding:0}
 @media(max-width:560px){.bath{padding:10px}.fr{padding:16px 14px;border-width:5px}.bath li{padding-inline-start:28px}.bath small{display:block}}
 #signs{grid-auto-flow:dense}
 </style>
-<section class="set"><h2>같이 쓰는 실내 안내판</h2><p>크기 가로 10 × 세로 15cm, 화장실용은 가로 15 × 세로 10cm. 이름판 색과 상관없이 따로 고를 수 있습니다.</p>
+<section class="set"><h2>같이 쓰는 실내 안내판</h2><p>크기 가로 7 × 세로 11cm, 화장실용은 가로 15 × 세로 10cm. 이름판 색과 상관없이 따로 고를 수 있습니다.</p>
 <fieldset class="sc"><legend>안내판 색상</legend><div class="opts sw" id="sets"></div></fieldset>
 <div class="wf"><div><label class="t" for="wid">와이파이 이름 (ID)</label><input type="text" id="wid" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: SUNNY_5G"></div>
 <div><label class="t" for="wpw">와이파이 비밀번호</label><input type="text" id="wpw" maxlength="63" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="대소문자 그대로"></div>
@@ -238,13 +238,13 @@ function inks(){
 function warn(){$('warn').textContent=contrast(nameInk(),color().bg)<2.4?'판과 글씨 색이 비슷해서 잘 안 보입니다. 다른 색을 골라 주세요.':''}
 const wifi=()=>{$('o-wid').textContent=S.wid||'와이파이 이름';$('o-wpw').textContent=wpw||'비밀번호'};
 const SET={white:{b:'#f1f0ec',k:'#262626',i:'#262626',l:'#c8322b',t:'#b3261e',f:'#a81f2a'},black:{b:'#1f1f1f',k:'#ffffff',i:'#ffffff',t:'#c9c9c9',f:'#ffffff'},beige:{b:'#f0e4de',k:'#2a2523',i:'#9a6f35',t:'#7d5826',f:'#8a6330'}};
-// 와이파이 안내판 100x150mm, 300dpi
+// 와이파이 안내판 70x110mm, 300dpi
 async function wifiImage(){
-  const p=SET[S.set],v=document.createElement('canvas');v.width=1181;v.height=1772;
-  const x=v.getContext('2d'),k=1181/454,cjk='"Noto Sans SC","Noto Sans CJK SC","Noto Sans JP","Noto Sans KR",sans-serif',ko='NanumSquare,"Noto Sans KR","Noto Sans SC","Noto Sans JP",sans-serif';
+  const p=SET[S.set],v=document.createElement('canvas');v.width=827;v.height=1299;
+  const x=v.getContext('2d'),k=827/454,cjk='"Noto Sans SC","Noto Sans CJK SC","Noto Sans JP","Noto Sans KR",sans-serif',ko='NanumSquare,"Noto Sans KR","Noto Sans SC","Noto Sans JP",sans-serif';
   try{await Promise.all([document.fonts.load('800 50px NanumSquare','WIFI'),document.fonts.load(`800 30px ${ko}`,S.wid+wpw),document.fonts.load(`400 17px ${ko}`,'ID'),document.fonts.load(`400 17px ${cjk}`,'와이파이 · 无线网络 · ワイファイ')])}catch{}
-  x.scale(k,k);x.fillStyle=p.b;x.fillRect(0,0,454,681);
-  x.strokeStyle=p.f;x.lineWidth=7;x.beginPath();x.roundRect(20,20,414,641,32);x.stroke();
+  x.scale(k,k);x.fillStyle=p.b;x.fillRect(0,0,454,714);
+  x.strokeStyle=p.f;x.lineWidth=7;x.beginPath();x.roundRect(20,20,414,673,32);x.stroke();
   x.save();x.translate(157,56);x.scale(140/120,140/120);x.strokeStyle=x.fillStyle=p.i;x.lineWidth=7;x.lineCap='round';
   x.stroke(new Path2D('M12 48a68 68 0 0 1 96 0M29 66a44 44 0 0 1 62 0M45 83a21 21 0 0 1 30 0'));
   x.beginPath();x.arc(60,98,7.5,0,7);x.fill();x.restore();
@@ -252,8 +252,8 @@ async function wifiImage(){
   T('WIFI',258,'800 50px NanumSquare,sans-serif',p.k);
   if(p.l){x.fillStyle=p.l;x.fillRect(152,286,150,5)}
   const big=(t,y)=>{let z=32;x.font=`800 ${z}px ${ko}`;const w=x.measureText(t).width;if(w>350)z=z*350/w;T(t,y,`800 ${z}px ${ko}`,p.k)};
-  T('ID',385,`400 17px ${ko}`,p.t);big(S.wid,423);T('PASSWORD',479,`400 17px ${ko}`,p.t);big(wpw,517);
-  T('와이파이 · 无线网络 · ワイファイ',595,`400 17px ${cjk}`,p.k);
+  T('ID',392,`400 20px ${ko}`,p.t);big(S.wid,432);T('PASSWORD',494,`400 20px ${ko}`,p.t);big(wpw,534);
+  T('와이파이 · 无线网络 · ワイファイ',622,`400 20px ${cjk}`,p.k);
   return new Promise(r=>v.toBlob(r,'image/png'));
 }
 const total=()=>ITEMS.reduce((a,i)=>a+i[2](S.q),0);
@@ -289,7 +289,7 @@ $('wsave').onclick=async()=>{
   const m=t=>{$('wmsg').textContent=t};
   if(!S.wid.trim()||!wpw.trim())return m('와이파이 이름과 비밀번호를 모두 적어 주세요.');
   m('이미지 만드는 중…');
-  try{await dl.save({filename:`와이파이_${shown().replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'숙소'}.png`,data:await wifiImage()});m('저장했습니다. 가로 10 × 세로 15cm 인쇄 크기입니다.')}
+  try{await dl.save({filename:`와이파이_${shown().replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'숙소'}.png`,data:await wifiImage()});m('저장했습니다. 가로 7 × 세로 11cm 인쇄 크기입니다.')}
   catch(e){m(e&&e.code==='declined'?'저장을 취소했습니다.':'저장하지 못했습니다. 화면을 캡처해 주세요.')}
 };
 $('nums').addEventListener('click',e=>{const d=e.target.dataset;if(!d.d)return;setN(d.k,S.q[d.k]+ +d.d);$('n-'+d.k).value=S.q[d.k]});
@@ -310,7 +310,7 @@ function form(){
   if(!telOk())miss.push('전화번호');
   if(S.addr.trim().length<5)miss.push('배송 주소');
   if(!$('agree').checked)miss.push('개인정보 동의');
-  const t=`[숙소 안내판 신청]\n신청자: ${S.who.trim()||'미입력'}\n전화번호: ${S.tel.trim()||'미입력'}\n배송 주소: ${[S.addr.trim(),S.addr2.trim()].filter(Boolean).join(', ')||'미입력'}\n개인정보 동의: ${$('agree').checked?'동의':'미동의'}\n\n■ 이름판 1개 (가로 30 × 세로 20cm)\n이름: ${shown()}\n글씨체: ${font().n} (${font().f})\n판 색상: ${c.n} (${c.bg})\n글씨 색상: ${ink().n} (${nameInk()})\n위 문구: ${S.top||'없음'}\n아래 문구: ${S.bot||'없음'}\n\n■ 실내 안내판 (${SETN[S.set]}, 가로 10 × 세로 15cm, 화장실용만 가로 15 × 세로 10cm)\n${ITEMS.slice(1).filter(i=>i[2](S.q)).map(i=>`${i[0]}: ${i[2](S.q)}개`).join('\n')}\n와이파이 이름: ${S.wid||'미입력'}\n와이파이 비밀번호: ${wpw||'미입력'}\n\n거실 ${S.q.living} / 화장실 ${S.q.bath} / 현관문 ${S.q.door}\n합계: ${total()}개`;
+  const t=`[숙소 안내판 신청]\n신청자: ${S.who.trim()||'미입력'}\n전화번호: ${S.tel.trim()||'미입력'}\n배송 주소: ${[S.addr.trim(),S.addr2.trim()].filter(Boolean).join(', ')||'미입력'}\n개인정보 동의: ${$('agree').checked?'동의':'미동의'}\n\n■ 이름판 1개 (가로 30 × 세로 20cm)\n이름: ${shown()}\n글씨체: ${font().n} (${font().f})\n판 색상: ${c.n} (${c.bg})\n글씨 색상: ${ink().n} (${nameInk()})\n위 문구: ${S.top||'없음'}\n아래 문구: ${S.bot||'없음'}\n\n■ 실내 안내판 (${SETN[S.set]}, 가로 7 × 세로 11cm, 화장실용만 가로 15 × 세로 10cm)\n${ITEMS.slice(1).filter(i=>i[2](S.q)).map(i=>`${i[0]}: ${i[2](S.q)}개`).join('\n')}\n와이파이 이름: ${S.wid||'미입력'}\n와이파이 비밀번호: ${wpw||'미입력'}\n\n거실 ${S.q.living} / 화장실 ${S.q.bath} / 현관문 ${S.q.door}\n합계: ${total()}개`;
   return {t,m:miss.length?` 확인할 칸: ${miss.join(', ')}`:''};
 }
 // 자동 접수 주소: 안내판 신청용 Apps Script 웹 앱을 배포한 뒤 받은 주소를 넣는다. 비어 있으면 Gmail 창을 연다.
