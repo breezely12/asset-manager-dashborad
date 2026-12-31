@@ -99,11 +99,11 @@ fieldset{border:0;margin:0;padding:0}
 .bath li{counter-increment:n;position:relative;padding-inline-start:36px}.bath li::before{content:counter(n)".";position:absolute;inset-inline-start:0;top:0;font-size:22px;line-height:1.1;font-weight:800}
 .bath li b{display:block;font-size:16.5px;line-height:1.4;font-weight:800;white-space:nowrap}.bath small{font-size:12.5px}.bath li p{font-size:12.5px;line-height:1.42;color:var(--m);white-space:nowrap}.bath em{font-style:normal;color:var(--n);font-weight:800}
 .bath [lang=ja]{font-family:'Noto Sans JP','Noto Sans CJK JP',sans-serif}.bath [lang=zh-Hans]{font-family:'Noto Sans SC','Noto Sans CJK SC',sans-serif}
-@media(min-width:800px){.bath{grid-column:span 2}.fr{grid-template-columns:190px minmax(0,1fr)}.bath ol{padding:0 0 0 20px;border-top:0;border-inline-start:2px solid var(--k)}}
+@media(min-width:800px){.bath{grid-column:span 2;align-self:start;container-type:inline-size;aspect-ratio:3/2;padding:0}.fr{margin:1.587cqw;border-width:0.882cqw;border-radius:4.233cqw;padding:2.293cqw 1.764cqw 2.293cqw 2.822cqw;gap:1.940cqw;grid-template-columns:21.869cqw minmax(0,1fr)}.bath header i{width:7.055cqw;height:7.055cqw;margin-bottom:1.764cqw}.bath svg{width:4.586cqw}.bath header strong{font-size:2.646cqw}.bath h3{font-size:2.998cqw;line-height:1.3;margin:0.705cqw 0}.bath header p{font-size:1.852cqw}.bath ol{padding:0 0 0 1.940cqw;border-top:0;border-inline-start:2px solid var(--k);gap:0}.bath li{padding-inline-start:3.880cqw}.bath li::before{font-size:2.646cqw}.bath li b{font-size:2.381cqw;line-height:1.35}.bath small{font-size:1.764cqw}.bath li p{font-size:1.852cqw;line-height:1.32}}
 @media(max-width:560px){.bath{padding:10px}.fr{padding:16px 14px;border-width:5px}.bath li{padding-inline-start:28px}.bath small{display:block}}
 #signs{grid-auto-flow:dense}
 </style>
-<section class="set"><h2>같이 쓰는 실내 안내판</h2><p>크기 가로 10 × 세로 15cm, 화장실용은 가로 21 × 세로 15cm. 이름판 색과 상관없이 따로 고를 수 있습니다.</p>
+<section class="set"><h2>같이 쓰는 실내 안내판</h2><p>크기 가로 10 × 세로 15cm, 화장실용은 가로 15 × 세로 10cm. 이름판 색과 상관없이 따로 고를 수 있습니다.</p>
 <fieldset class="sc"><legend>안내판 색상</legend><div class="opts sw" id="sets"></div></fieldset>
 <div class="wf"><div><label class="t" for="wid">와이파이 이름 (ID)</label><input type="text" id="wid" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: SUNNY_5G"></div>
 <div><label class="t" for="wpw">와이파이 비밀번호</label><input type="text" id="wpw" maxlength="63" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="대소문자 그대로"></div>
@@ -172,7 +172,7 @@ const SIGNS=[
  ['WATCH YOUR STEP','<circle cx="36" cy="26" r="9" fill="currentColor" stroke-width="3"/><path d="M42 44l14 28" stroke-width="13"/><path d="M44 46l24-8 12-14M40 48l-18 12-2 18M12 106h96"/><path d="M56 74l24-6 22-14M56 74l22 14 24-4" stroke-width="9"/>','낙상 주의','Slippery floor','낙상 사고에 대해 호스트는 책임지지 않습니다',['小心地滑', '足元注意', 'The host is not responsible for falls', '如发生滑倒摔伤，房东概不负责', '転倒事故について、ホストは責任を負いません']],
  ['NO SMOKING','<circle cx="60" cy="60" r="50"/><path d="M28 66h48v12H28zM85 66v12M84 56c0-8-10-6-10-14 0-5 4-7 4-11" stroke-width="5"/><path d="M25 25l70 70"/>','실내 금연','No smoking indoors','전자담배 포함',['室内禁止吸烟', '室内禁煙', 'E-cigarettes included', '包括电子烟', '電子タバコを含む']],
  ['QUIET HOURS','<path d="M14 48h18l26-22v68L32 72H14zM76 48l26 26M102 48L76 74"/>','21:00 – 08:00 밤에는 조용히 해 주세요','Please keep quiet at night','이웃이 함께 사는 건물입니다',['夜间请保持安静', '夜間はお静かに', 'Neighbors live in this building', '本楼有邻居居住', '近隣の方が住んでいます']]];
-// 화장실 이용 안내 (가로 21 × 세로 15cm). {…}는 강조하는 금액
+// 화장실 이용 안내 (가로 15 × 세로 10cm). {…}는 강조하는 금액
 const BATH=[["변기에 아무것도 버리지 마세요", "화장지, 물티슈, 생리대는 휴지통에", "Nothing in the toilet, not even toilet paper. Please use the bin.", "紙も流さず、すべてゴミ箱へ捨ててください。", "请勿向马桶丢任何东西，厕纸也请扔进垃圾桶。"],
  ["막히면 물을 다시 내리지 마세요", "바로 호스트에게 메시지", "If blocked, do not flush again. Message your host right away.", "詰まったら再度流さず、すぐホストへご連絡ください。", "堵塞时请勿再次冲水，请立即联系房东。"],
  ["겨울에는 물을 한 방울씩 틀어 두세요", "12월~1월 동파 방지", "Dec–Jan: keep the tap dripping so the pipes do not freeze.", "12月〜1月は凍結防止のため、水を少し出したままに。", "12月至1月请让水龙头保持滴水，防止水管冻裂。"],
@@ -310,7 +310,7 @@ function form(){
   if(!telOk())miss.push('전화번호');
   if(S.addr.trim().length<5)miss.push('배송 주소');
   if(!$('agree').checked)miss.push('개인정보 동의');
-  const t=`[숙소 안내판 신청]\n신청자: ${S.who.trim()||'미입력'}\n전화번호: ${S.tel.trim()||'미입력'}\n배송 주소: ${[S.addr.trim(),S.addr2.trim()].filter(Boolean).join(', ')||'미입력'}\n개인정보 동의: ${$('agree').checked?'동의':'미동의'}\n\n■ 이름판 1개 (가로 30 × 세로 20cm)\n이름: ${shown()}\n글씨체: ${font().n} (${font().f})\n판 색상: ${c.n} (${c.bg})\n글씨 색상: ${ink().n} (${nameInk()})\n위 문구: ${S.top||'없음'}\n아래 문구: ${S.bot||'없음'}\n\n■ 실내 안내판 (${SETN[S.set]}, 가로 10 × 세로 15cm, 화장실용만 가로 21 × 세로 15cm)\n${ITEMS.slice(1).filter(i=>i[2](S.q)).map(i=>`${i[0]}: ${i[2](S.q)}개`).join('\n')}\n와이파이 이름: ${S.wid||'미입력'}\n와이파이 비밀번호: ${wpw||'미입력'}\n\n거실 ${S.q.living} / 화장실 ${S.q.bath} / 현관문 ${S.q.door}\n합계: ${total()}개`;
+  const t=`[숙소 안내판 신청]\n신청자: ${S.who.trim()||'미입력'}\n전화번호: ${S.tel.trim()||'미입력'}\n배송 주소: ${[S.addr.trim(),S.addr2.trim()].filter(Boolean).join(', ')||'미입력'}\n개인정보 동의: ${$('agree').checked?'동의':'미동의'}\n\n■ 이름판 1개 (가로 30 × 세로 20cm)\n이름: ${shown()}\n글씨체: ${font().n} (${font().f})\n판 색상: ${c.n} (${c.bg})\n글씨 색상: ${ink().n} (${nameInk()})\n위 문구: ${S.top||'없음'}\n아래 문구: ${S.bot||'없음'}\n\n■ 실내 안내판 (${SETN[S.set]}, 가로 10 × 세로 15cm, 화장실용만 가로 15 × 세로 10cm)\n${ITEMS.slice(1).filter(i=>i[2](S.q)).map(i=>`${i[0]}: ${i[2](S.q)}개`).join('\n')}\n와이파이 이름: ${S.wid||'미입력'}\n와이파이 비밀번호: ${wpw||'미입력'}\n\n거실 ${S.q.living} / 화장실 ${S.q.bath} / 현관문 ${S.q.door}\n합계: ${total()}개`;
   return {t,m:miss.length?` 확인할 칸: ${miss.join(', ')}`:''};
 }
 // 자동 접수 주소: 안내판 신청용 Apps Script 웹 앱을 배포한 뒤 받은 주소를 넣는다. 비어 있으면 Gmail 창을 연다.
