@@ -27,7 +27,7 @@ button,input{font:inherit;color:inherit}
 <style>
 main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr)}
 .stage{background:var(--wall);display:grid;place-items:center;padding:clamp(20px,4vw,64px);min-height:min(78vh,720px)}
-canvas{width:100%;max-width:760px;aspect-ratio:3/2;filter:drop-shadow(0 3px 3px #0005) drop-shadow(0 18px 24px #0004)}
+canvas{width:100%;max-width:680px;aspect-ratio:5/4;filter:drop-shadow(0 3px 3px #0005) drop-shadow(0 18px 24px #0004)}
 .ctl{padding:clamp(20px,3vw,40px);display:grid;gap:22px;align-content:center}
 .ctl h2{font-size:26px}.sz{margin:4px 0 0;color:var(--mute)}
 .hd{background:#961e28;color:#fff;padding:18px clamp(16px,4vw,64px);display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline}.hd h1{font-size:clamp(24px,3.4vw,34px)}.hd p{margin:0;font-size:16px}.hd .free{margin-inline-start:auto;background:#fff;color:#961e28;font-weight:700;padding:4px 14px;border-radius:99px}@media(max-width:600px){.hd .free{margin-inline-start:0}}
@@ -57,9 +57,9 @@ fieldset{border:0;margin:0;padding:0}
 </style>
 <header class="hd"><h1>에이치런 컨설팅 무료서비스</h1><p>숙소 이름판·안내판 신청</p><p class="free">제작비·배송비 모두 무료</p></header>
 <main>
-  <div class="stage"><canvas id="cv" width="1134" height="756" role="img" aria-label="이름판 미리보기"></canvas></div>
+  <div class="stage"><canvas id="cv" width="945" height="756" role="img" aria-label="이름판 미리보기"></canvas></div>
   <div class="ctl">
-    <div><h2>숙소 이름판 고르기</h2><p class="sz">크기 가로 30 × 세로 20cm</p></div>
+    <div><h2>숙소 이름판 고르기</h2><p class="sz">크기 가로 25 × 세로 20cm</p></div>
     <fieldset><legend>이름판 문구</legend><div class="tx"><label>위 문구<input type="text" id="top" maxlength="40" autocomplete="off" placeholder="비워 두면 안 나옵니다"></label><label>숙소 이름<input type="text" id="name" maxlength="24" autocomplete="off" placeholder="한글이나 영문으로 적어 주세요"></label><label>아래 문구<input type="text" id="bot" maxlength="40" autocomplete="off" placeholder="비워 두면 안 나옵니다"></label></div></fieldset>
     <fieldset><legend>글씨체</legend><div class="opts" id="fonts"></div></fieldset>
     <fieldset><legend>판 색상</legend><div class="opts sw" id="colors"></div></fieldset>
@@ -200,17 +200,17 @@ async function paint(cv,k){
   const nf=s=>`${f.w} ${s}px "${f.f}","Noto Sans KR",sans-serif`,sf='600 34px Barlow,"Noto Sans KR",sans-serif';
   try{await Promise.all([document.fonts.load(nf(60),name),document.fonts.load(sf,S.top+S.bot+'A')])}catch{}
   return ()=>{
-    x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,1134,756);
-    x.fillStyle=c.bg;x.beginPath();x.roundRect(0,0,1134,756,56);x.fill();
+    x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,945,756);
+    x.fillStyle=c.bg;x.beginPath();x.roundRect(0,0,945,756,56);x.fill();
     x.textAlign='center';x.textBaseline='alphabetic';
     x.fillStyle=si;x.font=sf;
     if('letterSpacing' in x)x.letterSpacing='1.4px';
-    x.fillText(S.top,567,118,960);x.fillText(S.bot,567,662,960);
+    x.fillText(S.top,472.5,118,800);x.fillText(S.bot,472.5,662,800);
     if('letterSpacing' in x)x.letterSpacing='0px';
     let s=f.max;x.font=nf(s);const w=x.measureText(name).width;
-    if(w>900){s=Math.max(40,s*900/w);x.font=nf(s)}
+    if(w>770){s=Math.max(34,s*770/w);x.font=nf(s)}
     const m=x.measureText(name);
-    x.save();x.translate(567,378);x.rotate(f.tilt*Math.PI/180);x.fillStyle=ni;
+    x.save();x.translate(472.5,378);x.rotate(f.tilt*Math.PI/180);x.fillStyle=ni;
     x.fillText(name,0,(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);x.restore();
   };
 }
@@ -310,7 +310,7 @@ function form(){
   if(!telOk())miss.push('전화번호');
   if(S.addr.trim().length<5)miss.push('배송 주소');
   if(!$('agree').checked)miss.push('개인정보 동의');
-  const t=`[숙소 안내판 신청]\n신청자: ${S.who.trim()||'미입력'}\n전화번호: ${S.tel.trim()||'미입력'}\n배송 주소: ${[S.addr.trim(),S.addr2.trim()].filter(Boolean).join(', ')||'미입력'}\n개인정보 동의: ${$('agree').checked?'동의':'미동의'}\n\n■ 이름판 1개 (가로 30 × 세로 20cm)\n이름: ${shown()}\n글씨체: ${font().n} (${font().f})\n판 색상: ${c.n} (${c.bg})\n글씨 색상: ${ink().n} (${nameInk()})\n위 문구: ${S.top||'없음'}\n아래 문구: ${S.bot||'없음'}\n\n■ 실내 안내판 (${SETN[S.set]}, 가로 7 × 세로 11cm, 화장실용만 가로 15 × 세로 10cm)\n${ITEMS.slice(1).filter(i=>i[2](S.q)).map(i=>`${i[0]}: ${i[2](S.q)}개`).join('\n')}\n와이파이 이름: ${S.wid||'미입력'}\n와이파이 비밀번호: ${wpw||'미입력'}\n\n거실 ${S.q.living} / 화장실 ${S.q.bath} / 현관문 ${S.q.door}\n합계: ${total()}개`;
+  const t=`[숙소 안내판 신청]\n신청자: ${S.who.trim()||'미입력'}\n전화번호: ${S.tel.trim()||'미입력'}\n배송 주소: ${[S.addr.trim(),S.addr2.trim()].filter(Boolean).join(', ')||'미입력'}\n개인정보 동의: ${$('agree').checked?'동의':'미동의'}\n\n■ 이름판 1개 (가로 25 × 세로 20cm)\n이름: ${shown()}\n글씨체: ${font().n} (${font().f})\n판 색상: ${c.n} (${c.bg})\n글씨 색상: ${ink().n} (${nameInk()})\n위 문구: ${S.top||'없음'}\n아래 문구: ${S.bot||'없음'}\n\n■ 실내 안내판 (${SETN[S.set]}, 가로 7 × 세로 11cm, 화장실용만 가로 15 × 세로 10cm)\n${ITEMS.slice(1).filter(i=>i[2](S.q)).map(i=>`${i[0]}: ${i[2](S.q)}개`).join('\n')}\n와이파이 이름: ${S.wid||'미입력'}\n와이파이 비밀번호: ${wpw||'미입력'}\n\n거실 ${S.q.living} / 화장실 ${S.q.bath} / 현관문 ${S.q.door}\n합계: ${total()}개`;
   return {t,m:miss.length?` 확인할 칸: ${miss.join(', ')}`:''};
 }
 // 자동 접수 주소: 안내판 신청용 Apps Script 웹 앱을 배포한 뒤 받은 주소를 넣는다. 비어 있으면 Gmail 창을 연다.
@@ -344,11 +344,11 @@ $('copy').onclick=async()=>{
 $('save').onclick=async()=>{
   say('이미지 만드는 중…');
   try{
-    const k=3543/1134,v=document.createElement('canvas');v.width=3543;v.height=2362;
+    const k=2953/945,v=document.createElement('canvas');v.width=2953;v.height=2362;
     (await paint(v,k))();
     const b=await new Promise(r=>v.toBlob(r,'image/png'));
     await dl.save({filename:`이름판_${shown().replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'숙소'}_${color().n}.png`,data:b});
-    say('저장했습니다. 가로 30 × 세로 20cm 인쇄 크기입니다.');
+    say('저장했습니다. 가로 25 × 세로 20cm 인쇄 크기입니다.');
   }catch(e){say(e&&e.code==='declined'?'저장을 취소했습니다.':'저장하지 못했습니다. 화면을 캡처해 주세요.')}
 };
 const ro=new ResizeObserver(fit);ro.observe($('signs'));document.fonts.ready.then(fit);document.fonts.addEventListener?.('loadingdone',fit);
